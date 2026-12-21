@@ -1,6 +1,6 @@
 {
-  "host": "CONFIGURE_DEVICE_HOST",
-  "serial_from_verified_running_owner": "CONFIGURE_DEVICE_SERIAL",
+  "host": "CONFIGURE_DEVICE_IDENTITY",
+  "serial_from_verified_running_owner": "CONFIGURE_DEVICE_IDENTITY",
   "boot_id": "CONFIGURE_SITE_BOOT_ID",
   "wall_s": 1797144340.915418,
   "installed_sdk_version": "1.0.9",

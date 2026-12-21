@@ -20,7 +20,7 @@ from contextlib import contextmanager
 
 from sdk65_recording import CAMERAS, SERIAL, Take
 
-HOST = "CONFIGURE_DEVICE_HOST"
+HOST = "CONFIGURE_DEVICE_IDENTITY"
 BASE = Path.home() / "cap_runs"
 ROOT = BASE / ".sdk65"
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")

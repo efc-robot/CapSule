@@ -9,7 +9,7 @@ import json
 import os
 import pickle
 
-SERIAL = "CONFIGURE_DEVICE_SERIAL"
+SERIAL = "CONFIGURE_DEVICE_IDENTITY"
 CAMERAS = {"head": "head_camera", "left_arm": "left_arm_camera", "right_arm": "right_arm_camera"}
 
 

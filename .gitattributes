@@ -1,3 +1,5 @@
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.mov filter=lfs diff=lfs merge=lfs -text
 docs/inventory/full-source-archive.json filter=lfs diff=lfs merge=lfs -text
 library/source-assets.json filter=lfs diff=lfs merge=lfs -text
 scenes/sim/ex001-tower-65/1.0.0/models/ex001-g-gripper-usd.tgz filter=lfs diff=lfs merge=lfs -text

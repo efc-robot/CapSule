@@ -1,11 +1,79 @@
 {
-  "scope": "structural",
+  "scope": "offline-mock-contract",
   "source": {
     "archive_path": "archive/source/65-real/sdk65_sol_client.py",
     "symbol": "SolClient.status",
     "public_sha256": "4338774cac82e83c229259a93828fcc68688de8b49a8a30522e8cd915a77d439",
     "superseded_public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
   },
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "runtime_verified": false,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/real/ex00165-sdk-status/0.1.0/example.py",
+    "python -B -O skills/real/ex00165-sdk-status/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch2_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic owner mode, generation [1,2], motor_api=true; status omits session, actual client rejects changed generation with stale client."
+  ],
+  "observed_output": {
+    "passed": true,
+    "status": {
+      "mode": "owner",
+      "session": "synthetic-session",
+      "generation": [
+        1,
+        2
+      ],
+      "motor_api": true,
+      "motion_locked": false,
+      "state": {
+        "serial": "test_offline_device",
+        "recording": "synthetic-take",
+        "recording_healthy": true
+      }
+    },
+    "rejected": "stale client"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "status": {
+      "mode": "owner",
+      "session": "synthetic-session",
+      "generation": [
+        1,
+        2
+      ],
+      "motor_api": true,
+      "motion_locked": false,
+      "state": {
+        "serial": "test_offline_device",
+        "recording": "synthetic-take",
+        "recording_healthy": true
+      }
+    },
+    "rejected": "stale client"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Normal and optimized exit 0 with identical JSON",
+    "Current source digest matches the manifest; wrong digest rejected by capsule_loader.verified_source",
+    "Entry delegates to actual digest-pinned SolClient with offline reply transport; no actual owner service"
+  ],
+  "untested": [
+    "Real SDK, Unix socket, server implementation, station identity, recording, feedback and motion.",
+    "Actual generation changes, status completeness, service health and device state."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

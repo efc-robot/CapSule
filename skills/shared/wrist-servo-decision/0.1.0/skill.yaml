@@ -3,33 +3,30 @@
   "version": "0.1.0",
   "environment": "shared",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Choose the next alignment step from paired wrist readings",
   "description_zh": "从双腕读数选择下一步对中动作",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "readings: Sequence[Reading], z_mm: Sequence[float], angles: Sequence[float], cfg: dict"
+    "readings: length-two Reading-like objects in left/right order, with px signed center offset (px), dx_mm fused transverse estimate (mm), projected_mm and edges_mm (mm), scale (px/mm), gap_px (px). z_mm: two TCP heights above table in mm; angles: two pad tilt angles in rad.",
+    "cfg: gap_min_px=6, center_px=17, edge_off_mm=4, level_rad=.024, tilt_step_rad=.034, close_below_mm=18, work_height_mm=16.4, servo_gain=.35, servo_bound_high_mm=2, servo_bound_low_mm=1, bound_switch_mm=27, descend_max_mm=3, recover_side_mm=1.5, recover_up_mm=1.5 (source defaults)."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Caller provides fresh finite readings, valid height/tilt calibration and required cfg keys. Arm order left/right, +dz up and −dz down. Signed dx/tilt use source wrist/control convention, no world-frame transform."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Returns Step dataclass stage, dx_mm, dz_mm, tilt_rad (two elements each), kind (optional deviation), note. Possible stages from this function: reobserve, recover, close, servo, down.",
+    "Smallest gap ≤ gap_min triggers reobserve if both gaps small or direction unclear, else recover side/up. Centered and level with max height below close threshold gives close. Servo clips tilt and dx by height bounds and remaining projected clearance; down clips descent to work height."
   ],
   "dependencies": [
-    "__future__",
-    "collections",
-    "dataclasses",
-    "math",
-    "recovery",
-    "typing",
-    "PyYAML==6.0.1"
+    "PyYAML==6.0.1",
+    "bundled archive module: tower.recovery"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -43,5 +40,20 @@
   "ownership": "original",
   "description_en": "Choose the next alignment step from paired wrist readings",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Synthetic centered low height gives close; heights [20,18] yield down [−3,−1.6] mm; tilted/off-center left servo limited to dx=1 mm and tilt [.034,−.02] rad.",
+      "One small gap with clear left direction yields recover [−1.5,0] dx, [1.5,0] dz; both small yields reobserve/unclear."
+    ],
+    "untested": [
+      "Native wrist image/edge acquisition, actual Reading-to-controller integration, closed-loop recovery/run, arm kinematics/collision/forces and real/sim grasp."
+    ]
+  },
+  "strengths": [
+    "Deterministic single-step decision with explicit projected clearance priority and per-arm clipped offsets."
+  ],
+  "limitations": [
+    "Only one decision from caller-provided readings; does not issue commands or validate calibration, physical clearances or outcomes. Duck-typed synthetic readings test the used attributes."
+  ]
 }

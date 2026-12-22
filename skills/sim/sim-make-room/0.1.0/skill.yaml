@@ -11,33 +11,25 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "ctx, poses, arms=None, path=False"
+    "ctx: Table-1000 expert context; ctx.skills() exposes scene Skills and ctx.solver(arm) motion solver; arm, object/part/body names must match scene.",
+    "make_room(ctx,poses,arms=None,path=False): world 4×4 TCP pose candidates/path groups, optional arms list, path indicates path feasibility. Native Base.make_room also accepts need,touch,relocate,evaluate; public wrapper does not expose them."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Reject braced; no base returns; base_for proposes reachable-margin base (x,y m,yaw rad); no chosen returns. BASE_TOLERANCE=(.005m,1°), skip if both travel and combined turns below twice tolerance."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "drive turns, travels forward/backward then turns; base_route checks full robot/payload, retries after ready of empty arms if needed. move_base each waypoint according to tolerance; records room/route/relocated, returns None.",
+    "braced or no clear route ctx.fail; no base/no chosen/tiny move return None without reach guarantee; execution errors propagate."
   ],
   "dependencies": [
-    "dataclasses",
-    "numpy",
-    "table_1000.experts.audit.trace",
-    "table_1000.experts.context",
-    "table_1000.experts.skills.base",
-    "table_1000.experts.skills.chain",
-    "table_1000.experts.skills.common",
-    "table_1000.experts.skills.hold.frames",
-    "table_1000.experts.skills.hold.handover",
-    "table_1000.experts.skills.hold.pick",
-    "table_1000.experts.skills.hold.targets",
-    "table_1000.experts.skills.hold.thin",
-    "table_1000.experts.skills.place.strict",
-    "table_1000.experts.skills.push.motion",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "PyYAML==6.0.1",
+    "mplib (native planner; source host version)",
+    "table_1000.experts context, solver, skills, audit and Isaac host"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -51,5 +43,21 @@
   "ownership": "original",
   "description_en": "Make workspace available for candidate poses",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Actual Base.make_room/drive, synthetic base_for x=.1m, right/path=true, one .1m travel; braced refusal."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+      "Actual mobile-base navigation, payload sweep and reach."
+    ]
+  },
+  "strengths": [
+    "Original retry with free arms ready and braced movement veto."
+  ],
+  "limitations": [
+    "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+    "base_for/base_route/move_base are stubs."
+  ]
 }

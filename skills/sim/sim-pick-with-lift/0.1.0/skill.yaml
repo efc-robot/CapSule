@@ -11,33 +11,26 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "ctx, obj, part=None, *, arm=None, shape=None, offset=None, body=None, point=None, approach=None, height=LIFT, max_angle=None, need=None, base=True"
+    "ctx: Table-1000 expert context; ctx.skills() exposes scene Skills and ctx.solver(arm) motion solver; arm, object/part/body names must match scene.",
+    "obj scene object name, optional part/body geometric component, shape/offset explicit geometry and body-relative rigid transform; world positions/heights in m, joints and angle parameters mostly rad.",
+    "pick(ctx,obj,part=None,*,arm=None,shape=None,offset=None,body=None,point=None,approach=None,height=.10,max_angle=None,need=None,base=True); height m, angle rad, need future InHand constraints, base enables base motion."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Ordinary target calls grasp(...,then=(0,0,height),closure_only_record=True), plate may try narrow features before edge preparation, other thin routes disallow point/approach/max_angle overrides; upright need prefers whole body, specific gravity_release/hanging fallback. height>0 required by lift_grasp."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Use held target, prepare_thin_lift when needed; native lift_grasp probes min(.02,height)m then remaining lift, hold .2s per segment, actual rise≥min(.05,requested/2)m with opposing pad contact and held-point slip≤.010m; failure cleans/releases. Grasp result plus rise,lift_check,finger_gap,tcp_object etc.",
+    "Incompatible thin overrides/nonpositive height ValueError; unreachable/need unmet, insufficient lift or lost hold fail via host."
   ],
   "dependencies": [
-    "dataclasses",
-    "numpy",
-    "table_1000.experts.audit.trace",
-    "table_1000.experts.context",
-    "table_1000.experts.skills.base",
-    "table_1000.experts.skills.chain",
-    "table_1000.experts.skills.common",
-    "table_1000.experts.skills.hold.frames",
-    "table_1000.experts.skills.hold.handover",
-    "table_1000.experts.skills.hold.pick",
-    "table_1000.experts.skills.hold.targets",
-    "table_1000.experts.skills.hold.thin",
-    "table_1000.experts.skills.place.strict",
-    "table_1000.experts.skills.push.motion",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "PyYAML==6.0.1",
+    "mplib (native planner; source host version)",
+    "table_1000.experts context, solver, skills, audit and Isaac host"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -51,5 +44,21 @@
   "ownership": "original",
   "description_en": "Pick the target and verify actual lift",
   "arm_count": 1,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Actual Grasping.pick with stub grasp/lift_grasp, height=.06,base=false returns synthetic rise=.06; actual thin route rejects point override."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+      "Actual proof lift, pad contact/lost hold, thin preparation and trajectory."
+    ]
+  },
+  "strengths": [
+    "Public entry distinguishes thin preparation and required lift proof."
+  ],
+  "limitations": [
+    "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+    "lift_grasp here is a stub, no proof of physical rise/contact gates."
+  ]
 }

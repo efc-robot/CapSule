@@ -1,11 +1,72 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/rightmost_target.py",
     "symbol": "compute_target",
     "public_sha256": "919f0bb151c2dd339f512de74aeb17bd2ee7b3389e3fe3dc0b4c47388682e935",
     "superseded_public_sha256": "5e86188eda7093d3febab30c2a8afcb5d96fb1cafc5642d3e01e3e16e82045dd"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/sim/mahjong-target-placement-geometry/0.1.0/example.py",
+    "python -B -O skills/sim/mahjong-target-placement-geometry/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch3_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Fourteen synthetic tiles spaced .04 in x: goal [.548,-.12,.8,wxyz], rightmost mahjong4_1, gap .008, native diagnostic outside threshold without goal change; negative gap rejected."
+  ],
+  "observed_output": {
+    "passed": true,
+    "goal": [
+      0.548,
+      -0.12,
+      0.8,
+      0.707106781,
+      0.707106781,
+      0.0,
+      0.0
+    ],
+    "rightmost": "mahjong4_1",
+    "gap_m": 0.008,
+    "outside_native": true,
+    "rejected": "invalid placement spacing"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "goal": [
+      0.548,
+      -0.12,
+      0.8,
+      0.707106781,
+      0.707106781,
+      0.0,
+      0.0
+    ],
+    "rightmost": "mahjong4_1",
+    "gap_m": 0.008,
+    "outside_native": true,
+    "rejected": "invalid placement spacing"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archive SHA-256 and manifest match; wrong digest rejected by capsule_loader.verified_source",
+    "Public entry rejected wrong manifest digest and restored archive module aliases, sys.path and bytecode setting"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+    "Actual category collision bounds, scene label bindings and placing."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

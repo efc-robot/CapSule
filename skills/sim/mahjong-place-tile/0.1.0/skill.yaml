@@ -11,30 +11,25 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "env, emit_action, out, receiver_reference, expected_job_id"
+    "run_place(env,emit_action,out,receiver_reference,expected_job_id); receiver_reference dict/JSON path with schema=immutable_receiver_reference_v1, arm_tag=right_arm, object_label=mahjong9_0, nonempty evidence_id, object_in_link6 4×4/flat16. out same-job command boundary.",
+    "env_idx=0, world xyz(m),wxyz pose, six-joint radians, normalized grip [0,1]. emit_action(command,metadata) advances exactly one native step and owns native reward/recording; live host requires provenance and scene guards."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Homogeneous ref, orthonormal atol1e-5, det≥.999; single env,600 steps, nonterminal, target/other Zup<30°/Yup<7°, first reward consumed; current fixed-ref error≤.010 m/10°; fresh runtime_target, upright peer, slot AABB margin .0015 m, same-job grip commands."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Prefer combined transit to goal+20 mm then .003 m descent; finite high transit fallback (at least goal+80 mm or max box top+corner radius+2 mm), continuous translation/SLERP AABB enclosure with eight subarcs on rejection, .001 m margin, held tile vs hand boxes only. Budget precheck, max100 actions, legal IK change≤.20 rad, tool≤.015 m/12°, idle left≤.08 rad, target drift≤.002 m, reference≤.010 m/10°.",
+    "Gradual both-hand opening steps max(1,ceil(max(1−rg,1−lg)/.15)), then one observation. Support diagnostic bottom error<.003 m, Yup<7°, XY error<.015 m, not an opening gate. Returns status,counts_as_success,native_begin/end,place_actions,remaining_budget,released,native_terminal_success,extra; only host end and success counts official success; writes mahjong_rightmost_place/ logs.",
+    "Invalid reference/scene/slot/budget, sweep recheck, IK/tracking/slip reject by status; try exceptions place_exception."
   ],
   "dependencies": [
-    "finish_primitives",
-    "grip_continuity",
-    "hashlib",
-    "json",
-    "json_safety",
-    "legal_joint_representative",
-    "math",
-    "numpy",
-    "pathlib",
-    "re",
-    "rightmost_target",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "PyYAML==6.0.1",
+    "bundled mahjong_cap sibling modules",
+    "RoboDojo single-environment robot/layout/reward host and action emitter"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -48,5 +43,22 @@
   "ownership": "original",
   "description_en": "Place a bonus tile using same-job held-object evidence",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Synthetic bboxes, same-job, ideal IK/object following,19 actions, supported_release_observed, released=true, native_terminal_success=false; invalid certificate zero-action rejection."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual contact/support, force, collision, reward and terminal success."
+    ]
+  },
+  "strengths": [
+    "Fixed reference, measured rightmost target and continuous geometry rechecks, native success authority retained."
+  ],
+  "limitations": [
+    "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+    "Archive lacks adjacent assets; example resolves published robodojo-mahjong NPZ by actual digest to archived names. Missing enabled_collision_bounds.json is substituted only with explicit synthetic bounds; real runtime requires actual asset data.",
+    "Object-box sweep does not cover gripper/full robot; support observation is not force evidence."
+  ]
 }

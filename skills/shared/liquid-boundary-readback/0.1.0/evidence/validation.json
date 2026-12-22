@@ -1,11 +1,103 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/85-sim-pour/liquid_state_audit.py",
     "symbol": "validate_boundary",
     "public_sha256": "7bd334b79b0f6a70693f757a623560ea05012347c51b14e8ab86850a8ab09faa",
     "superseded_public_sha256": "559d3568862e8798460d443b66aec3424a7f323f0f1325c0bee3d7dea90e8276"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/shared/liquid-boundary-readback/0.1.0/example.py",
+    "python -B -O skills/shared/liquid-boundary-readback/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_shared_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic step 20 resolves rigid row 1 and fluid row 1, one fluid/two particles, optional record flags absent or present. Reject duplicate rigid step, missing fluid step, empty names, zero particles and NaN in selected boundary."
+  ],
+  "observed_output": {
+    "passed": true,
+    "boundary": {
+      "step": 20,
+      "rigid_row": 1,
+      "fluid_row": 1,
+      "fluid_names": [
+        "water"
+      ],
+      "fluid_velocity_recorded": false,
+      "reward_history_recorded": false,
+      "full_original_state_proven": false
+    },
+    "with_optional_records": {
+      "step": 20,
+      "rigid_row": 1,
+      "fluid_row": 1,
+      "fluid_names": [
+        "water"
+      ],
+      "fluid_velocity_recorded": true,
+      "reward_history_recorded": true,
+      "full_original_state_proven": false
+    },
+    "rejected": [
+      "step_idx: step 20 has 2 matches; exact unique match required",
+      "fluid_step_idx: step 20 has 0 matches; exact unique match required",
+      "Fluid identity missing or duplicated",
+      "fluid_0_particles: invalid particle data for water",
+      "fluid_0_particles: nonfinite particle boundary"
+    ]
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "boundary": {
+      "step": 20,
+      "rigid_row": 1,
+      "fluid_row": 1,
+      "fluid_names": [
+        "water"
+      ],
+      "fluid_velocity_recorded": false,
+      "reward_history_recorded": false,
+      "full_original_state_proven": false
+    },
+    "with_optional_records": {
+      "step": 20,
+      "rigid_row": 1,
+      "fluid_row": 1,
+      "fluid_names": [
+        "water"
+      ],
+      "fluid_velocity_recorded": true,
+      "reward_history_recorded": true,
+      "full_original_state_proven": false
+    },
+    "rejected": [
+      "step_idx: step 20 has 2 matches; exact unique match required",
+      "fluid_step_idx: step 20 has 0 matches; exact unique match required",
+      "Fluid identity missing or duplicated",
+      "fluid_0_particles: invalid particle data for water",
+      "fluid_0_particles: nonfinite particle boundary"
+    ]
+  },
+  "checks_passed": [
+    "Explicit numeric and structural checks in example.py",
+    "Normal and optimized execution both exit 0 with identical JSON output",
+    "Current archived source SHA-256 matches the manifest and evidence",
+    "Optimized adapter invocation restores pre-existing module aliases, sys.path and bytecode setting; mismatched source SHA-256 raises ValueError"
+  ],
+  "untested": [
+    "Original simulation state, actual rigid/joint values and all particle steps, compare_readback, velocity/reward contents, solver/contact continuity and native success."
+  ],
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

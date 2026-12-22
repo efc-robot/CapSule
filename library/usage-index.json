@@ -8,8 +8,8 @@
       "id": "ex001-post-home-controller-check",
       "environment": "real",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [
         "ex001"
@@ -20,9 +20,6 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/post_home_recovery.py",
       "declared_dependencies": [
-        "dataclasses",
-        "math",
-        "time",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -30,21 +27,27 @@
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "math",
         "pathlib",
+        "skill",
         "sys",
         "time",
+        "types",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/65-real/post_home_recovery.py",
+        "skills/real/ex001-post-home-controller-check/0.1.0/example.py",
         "skills/real/ex001-post-home-controller-check/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Supply a length-bearing numeric angles sequence and numeric lift_m. Timestamp, controller state and joint ordering are not checked here."
       ],
-      "limitations": [],
+      "limitations": [
+        "Numeric predicate only; safe controller transition requires the additional evidence in restore_after_homing."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -108,31 +111,37 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/paired_feedback_lean.py",
       "declared_dependencies": [
-        "math",
-        "numpy",
-        "time",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "caller-provided live readback, guarded command sender, record and require callbacks"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "importlib",
         "importlib.util",
+        "json",
         "math",
         "numpy",
         "pathlib",
+        "skill",
         "sys",
         "time",
+        "unittest.mock",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/65-real/paired_feedback_lean.py",
+        "skills/real/ex00165-gripper-feedback/0.1.0/example.py",
         "skills/real/ex00165-gripper-feedback/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Finite path within 0.001 rad margin of lower [-2.7925,0,-2.7925,-1.5708,-1.5708,-1.9199] and upper [2.7925,3.6652,0,1.5708,1.5708,1.9199]; 0.012≤speed≤0.10; 0.30<grip_min<grip_max<0.68; initial joint deviation <0.035 rad.",
+        "Nominal relative hand displacement variation <5 mm; mean TCP segment displacement 0.001<length<0.32 m. Live caller supplies independent scene, collision, controller and session checks."
       ],
-      "limitations": [],
+      "limitations": [
+        "Requires live current/send/stamp/require adapters; ideal tracking fixture does not establish physical hold."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -154,7 +163,8 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/sdk65_sol_client.py",
       "declared_dependencies": [
-        "configured original EX001 owner client and Unix socket"
+        "configured original EX001 owner client and private Unix socket",
+        "trusted local plan review callback"
       ],
       "skill_dependencies": [
         "real/ex00165-sdk-session@0.1.0"
@@ -164,20 +174,29 @@
         "json",
         "os",
         "pathlib",
+        "scripts.sdk65_offline_fixture",
         "sdk65_motion",
         "sdk65_runtime",
+        "skill",
+        "sys",
         "time",
         "uuid"
       ],
       "inspected_source_files": [
         "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-motion-guard/0.1.0/example.py",
         "skills/real/ex00165-motion-guard/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Live use requires a compatible supervised single local owner session; the client creates no vendor SDK, retry or heartbeat.",
+        "Status recording healthy and motion unlocked; command supports home_exit/home/sdk/joint_mode/lift/head/grip/trajectory. Lift meters in [0,.78], head two degrees values, grip radians [0,.80] and accepted bounds [-.02,.87]; trajectory 2..2000 12-axis rows, period_s .025..05, active margin .03 rad, increments≤period×.30, idle arm fixed.",
+        "review returns current plan_sha256, wall (seconds, issued≤wall≤now and age≤3 s), checks (identity,fresh_scene,stationary,health,isolation,estop_supervision,controller_generation,no_pending_targets,swept_volume,cables,payload, all true), and nonempty geometry/health/clearance/controller dicts. Owner checks additional kind-specific conditions (e.g. empty_jaws for lift)."
       ],
-      "limitations": [],
+      "limitations": [
+        "Offline example uses the actual digest-pinned archived client and an in-memory transport stub; owner refusals are stub replies, actual owner/SDK are not run.",
+        "Synthetic review contents only establish client-side validation/delegation structure."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -187,8 +206,8 @@
       "id": "ex00165-observation-clock-check",
       "environment": "real",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [
         "ex001"
@@ -199,14 +218,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/sdk_observation.py",
       "declared_dependencies": [
-        "PIL",
-        "json",
-        "numpy",
-        "pathlib",
-        "robot",
-        "scipy.ndimage",
-        "scipy.spatial.transform",
-        "vision",
+        "numpy==1.26.4",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -221,19 +233,23 @@
         "robot",
         "scipy.ndimage",
         "scipy.spatial.transform",
+        "skill",
         "sys",
         "vision",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/65-real/sdk_observation.py",
+        "skills/real/ex00165-observation-clock-check/0.1.0/example.py",
         "skills/real/ex00165-observation-clock-check/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "All times finite, source times >0; max(stamps)≤now, age≤max_age, spread≤max_skew; after first frame each stream strictly exceeds previous."
       ],
-      "limitations": [],
+      "limitations": [
+        "Adapter loads only pinned SERIAL/STREAMS/ObservationFault/Readback definitions, avoiding missing robot/vision calibration; source identity is a placeholder, real station requires separately configured and verified identity."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -255,7 +271,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/sdk65_sol_client.py",
       "declared_dependencies": [
-        "configured original EX001 owner client and Unix socket"
+        "configured original EX001 owner client and private Unix socket"
       ],
       "skill_dependencies": [
         "real/ex00165-sdk-session@0.1.0"
@@ -265,20 +281,27 @@
         "json",
         "os",
         "pathlib",
+        "scripts.sdk65_offline_fixture",
         "sdk65_motion",
         "sdk65_runtime",
+        "skill",
+        "sys",
         "time",
         "uuid"
       ],
       "inspected_source_files": [
         "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-readback-observe/0.1.0/example.py",
         "skills/real/ex00165-readback-observe/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Live use requires a compatible supervised single local owner session; the client creates no vendor SDK, retry or heartbeat.",
+        "Original owner.checked() validates generation, identity and recording health; required joint values must be finite."
       ],
-      "limitations": [],
+      "limitations": [
+        "Offline example uses the actual digest-pinned archived client and an in-memory transport stub; owner refusals are stub replies, actual owner/SDK are not run."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -300,7 +323,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/sdk65_sol_client.py",
       "declared_dependencies": [
-        "configured original EX001 owner client and Unix socket"
+        "configured original EX001 owner client and private Unix socket"
       ],
       "skill_dependencies": [
         "real/ex00165-sdk-session@0.1.0"
@@ -310,20 +333,27 @@
         "json",
         "os",
         "pathlib",
+        "scripts.sdk65_offline_fixture",
         "sdk65_motion",
         "sdk65_runtime",
+        "skill",
+        "sys",
         "time",
         "uuid"
       ],
       "inspected_source_files": [
         "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-read/0.1.0/example.py",
         "skills/real/ex00165-sdk-read/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Live use requires a compatible supervised single local owner session; the client creates no vendor SDK, retry or heartbeat.",
+        "Server registry must contain method with route=read, owner.checked() passes; original API timeout 1.5 s."
       ],
-      "limitations": [],
+      "limitations": [
+        "Offline example uses the actual digest-pinned archived client and an in-memory transport stub; owner refusals are stub replies, actual owner/SDK are not run."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -345,7 +375,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/sdk65_sol_client.py",
       "declared_dependencies": [
-        "configured original EX001 owner client and Unix socket"
+        "configured original EX001 owner client and private Unix socket"
       ],
       "skill_dependencies": [
         "real/ex00165-sdk-session@0.1.0"
@@ -355,20 +385,27 @@
         "json",
         "os",
         "pathlib",
+        "scripts.sdk65_offline_fixture",
         "sdk65_motion",
         "sdk65_runtime",
+        "skill",
+        "sys",
         "time",
         "uuid"
       ],
       "inspected_source_files": [
         "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-release/0.1.0/example.py",
         "skills/real/ex00165-sdk-release/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Live use requires a compatible supervised single local owner session; the client creates no vendor SDK, retry or heartbeat.",
+        "Original service requires no busy stage, motion.used=False, take=None, controller=None, no fault, passing owner.checked() and observed mode UNSET."
       ],
-      "limitations": [],
+      "limitations": [
+        "Offline example uses the actual digest-pinned archived client and an in-memory transport stub; owner refusals are stub replies, actual owner/SDK are not run."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -390,7 +427,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/sdk65_sol_client.py",
       "declared_dependencies": [
-        "configured original EX001 owner client and Unix socket"
+        "configured original EX001 owner client and private Unix socket"
       ],
       "skill_dependencies": [
         "real/ex00165-sdk-session@0.1.0"
@@ -400,20 +437,27 @@
         "json",
         "os",
         "pathlib",
+        "scripts.sdk65_offline_fixture",
         "sdk65_motion",
         "sdk65_runtime",
+        "skill",
+        "sys",
         "time",
         "uuid"
       ],
       "inspected_source_files": [
         "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-result/0.1.0/example.py",
         "skills/real/ex00165-sdk-result/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Live use requires a compatible supervised single local owner session; the client creates no vendor SDK, retry or heartbeat.",
+        "Result file exists, is not a symlink and belongs to the same session; after disconnect query prior ID."
       ],
-      "limitations": [],
+      "limitations": [
+        "Offline example uses the actual digest-pinned archived client and an in-memory transport stub; owner refusals are stub replies, actual owner/SDK are not run."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -435,7 +479,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/sdk65_sol_client.py",
       "declared_dependencies": [
-        "configured original EX001 owner client and Unix socket"
+        "configured original EX001 owner client and private Unix socket"
       ],
       "skill_dependencies": [
         "real/ex00165-sdk-session@0.1.0"
@@ -445,20 +489,27 @@
         "json",
         "os",
         "pathlib",
+        "scripts.sdk65_offline_fixture",
         "sdk65_motion",
         "sdk65_runtime",
+        "skill",
+        "sys",
         "time",
         "uuid"
       ],
       "inspected_source_files": [
         "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-rgbd/0.1.0/example.py",
         "skills/real/ex00165-sdk-rgbd/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Live use requires a compatible supervised single local owner session; the client creates no vendor SDK, retry or heartbeat.",
+        "owner.checked() passes; camera stamp seconds, age at receipt 0..0.30 s, four-stream skew≤0.10 s and oldest age≤0.30 s. Depth is 16-bit PNG, RGB JPEG."
       ],
-      "limitations": [],
+      "limitations": [
+        "Offline example uses the actual digest-pinned archived client and an in-memory transport stub; owner refusals are stub replies, actual owner/SDK are not run."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -480,7 +531,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/sdk65_sol_client.py",
       "declared_dependencies": [
-        "configured original EX001 owner client and Unix socket"
+        "configured original EX001 owner client and private Unix socket"
       ],
       "skill_dependencies": [
         "real/ex00165-sdk-session@0.1.0"
@@ -490,20 +541,27 @@
         "json",
         "os",
         "pathlib",
+        "scripts.sdk65_offline_fixture",
         "sdk65_motion",
         "sdk65_runtime",
+        "skill",
+        "sys",
         "time",
         "uuid"
       ],
       "inspected_source_files": [
         "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-run-reviewed/0.1.0/example.py",
         "skills/real/ex00165-sdk-run-reviewed/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Live use requires a compatible supervised single local owner session; the client creates no vendor SDK, retry or heartbeat.",
+        "Owner requires same session, no prior result file, valid reviewed plan and matching digest, still-valid scene state; issue once."
       ],
-      "limitations": [],
+      "limitations": [
+        "Offline example uses the actual digest-pinned archived client and an in-memory transport stub; owner refusals are stub replies, actual owner/SDK are not run."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -525,8 +583,9 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/sdk65_sol_client.py",
       "declared_dependencies": [
-        "configured original EX001 owner client and Unix socket",
-        "PyYAML==6.0.1"
+        "configured original EX001 owner client and private Unix socket",
+        "PyYAML==6.0.1",
+        "matching original sdk65_runtime/sdk65_motion and local calibration"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -535,8 +594,10 @@
         "json",
         "os",
         "pathlib",
+        "scripts.sdk65_offline_fixture",
         "sdk65_motion",
         "sdk65_runtime",
+        "skill",
         "sys",
         "time",
         "uuid",
@@ -544,13 +605,17 @@
       ],
       "inspected_source_files": [
         "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-session/0.1.0/example.py",
         "skills/real/ex00165-sdk-session/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "expected_serial nonempty and not CONFIGURE_ prefixed; source_root exists, client public digest matches manifest, module SERIAL matches expected_serial, status mode=owner, state.serial matches and motor_api=True. Requires matching local calibration and existing service."
       ],
-      "limitations": [],
+      "limitations": [
+        "Offline example uses the actual digest-pinned archived client and an in-memory transport stub; owner refusals are stub replies, actual owner/SDK are not run.",
+        "Example substitutes synthetic runtime identity and missing calibration, no socket created."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -572,7 +637,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/sdk65_sol_client.py",
       "declared_dependencies": [
-        "configured original EX001 owner client and Unix socket"
+        "configured original EX001 owner client and private Unix socket"
       ],
       "skill_dependencies": [
         "real/ex00165-sdk-session@0.1.0"
@@ -582,20 +647,27 @@
         "json",
         "os",
         "pathlib",
+        "scripts.sdk65_offline_fixture",
         "sdk65_motion",
         "sdk65_runtime",
+        "skill",
+        "sys",
         "time",
         "uuid"
       ],
       "inspected_source_files": [
         "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-status/0.1.0/example.py",
         "skills/real/ex00165-sdk-status/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Live use requires a compatible supervised single local owner session; the client creates no vendor SDK, retry or heartbeat.",
+        "SolClient already stores session/generation, both must equal status reply."
       ],
-      "limitations": [],
+      "limitations": [
+        "Offline example uses the actual digest-pinned archived client and an in-memory transport stub; owner refusals are stub replies, actual owner/SDK are not run."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -1264,27 +1336,33 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/85-real-scan/native_home85.py",
       "declared_dependencies": [
-        "x2robot.sdk",
-        "PyYAML==6.0.1"
+        "PyYAML==6.0.1",
+        "caller-provided guarded SDK-like r, guard/bus/obs callbacks and local site state"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "importlib",
         "importlib.util",
+        "json",
         "pathlib",
+        "skill",
         "sys",
+        "types",
         "x2robot.sdk",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/85-real-scan/native_home85.py",
+        "skills/real/ex00185-home-check/0.1.0/example.py",
         "skills/real/ex00185-home-check/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "First guard and bus; identity equals the public source placeholder CONFIGURE_DEVICE_SERIAL; every expected joint difference <.005 rad; abs(lift_m−.5)<.002 m; both jaws abs(q)<.02 rad; min(counts)>10."
       ],
-      "limitations": [],
+      "limitations": [
+        "Public source has a fixed placeholder identity; direct import is unsuitable as a live homing tool. Real identity and all callbacks need separate reviewed adaptation. This entry does not home."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -1388,8 +1466,8 @@
       "id": "ex00185-pen-label-error",
       "environment": "real",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [
         "ex001"
@@ -1400,10 +1478,6 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/85-real-pen/offline_visual_servo85.py",
       "declared_dependencies": [
-        "argparse",
-        "json",
-        "math",
-        "pathlib",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -1414,18 +1488,22 @@
         "json",
         "math",
         "pathlib",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/85-real-pen/offline_visual_servo85.py",
+        "skills/real/ex00185-pen-label-error/0.1.0/example.py",
         "skills/real/ex00185-pen-label-error/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Caller supplies finite numeric labels in one image with positive w,h; original entry does not explicitly validate all numbers."
       ],
-      "limitations": [],
+      "limitations": [
+        "No angle or physical scale estimation; limited input validation, not a site motion command."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -1447,14 +1525,10 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/85-real-scan/whole85.py",
       "declared_dependencies": [
-        "ast",
-        "hashlib",
-        "json",
-        "math",
-        "numpy",
-        "pathlib",
-        "time",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "bundled archive/source/65-real/sdk65_lean.py",
+        "caller-provided independent review and guarded executor"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -1467,19 +1541,24 @@
         "numpy",
         "openpath85",
         "pathlib",
+        "skill",
         "sys",
         "time",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/85-real-scan/whole85.py",
+        "skills/real/ex00185-reviewed-approach/0.1.0/example.py",
         "skills/real/ex00185-reviewed-approach/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Finite path shape=(len(targets)+1,6), strict axis bounds [-.02,0,-2.1,-.02,-.15,-.02] and [.3,2.2,0,1.1,.05,.25]; max adjacent change≤.24 rad; original interpolator requires 2..20 nodes.",
+        "Archived _execute_segment uses quintic interpolation, speed=.15 rad/s, period=.025 s; right arm fixed at every sample, left step≤.00375001 rad."
       ],
-      "limitations": [],
+      "limitations": [
+        "Adapter resolves the missing historical path to bundled sdk65_lean.py and uses original _execute_segment; host must establish review and execution, sample uses mocks."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -1489,8 +1568,8 @@
       "id": "ex00185-wrist-observation",
       "environment": "real",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [
         "ex001"
@@ -1501,25 +1580,30 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/85-real-scan/wrist85.py",
       "declared_dependencies": [
-        "numpy",
-        "opencv-python-headless"
+        "numpy==1.26.4",
+        "opencv-python-headless==4.10.0.84"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "cv2",
         "hover85",
+        "json",
         "numpy",
-        "scipy.optimize"
+        "scipy.optimize",
+        "skill"
       ],
       "inspected_source_files": [
         "archive/source/85-real-scan/wrist85.py",
+        "skills/real/ex00185-wrist-observation/0.1.0/example.py",
         "skills/real/ex00185-wrist-observation/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching local calibration and the configured, supervised owner session for live calls."
+        "Valid floating-point pixels, calibration, rotation and plane; n=[-cf[0],-cf[1],1], target plane n·X=h, cf[2] is unused by this entry."
       ],
-      "limitations": [],
+      "limitations": [
+        "Intersection only; does not fully validate finiteness, rotation orthogonality or intersections in front of the camera; caller supplies calibration."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -1529,8 +1613,8 @@
       "id": "ex001-board-relative-height",
       "environment": "shared",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [
         "ex001"
@@ -1541,10 +1625,9 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/boardheight.py",
       "declared_dependencies": [
-        "cv2",
-        "numpy",
-        "scipy.optimize",
-        "scipy.spatial.transform",
+        "numpy==1.26.4",
+        "opencv-python-headless==4.10.0.84",
+        "scipy==1.13.1",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -1552,22 +1635,29 @@
         "cv2",
         "importlib",
         "importlib.util",
+        "json",
+        "math",
         "numpy",
         "pathlib",
         "scipy.optimize",
         "scipy.spatial.transform",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/65-real/boardheight.py",
+        "skills/shared/ex001-board-relative-height/0.1.0/example.py",
         "skills/shared/ex001-board-relative-height/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Caller supplies a motion_reference-compatible bracket: 150 < lo < hi < 340 mm, 35 ≤ hi−lo ≤ 80 mm, 0.80 < scale < 1.2; side and signature must match. relative_height does not independently revalidate bracket construction.",
+        "0 ≤ drift_mm < 4, 0 ≤ rotation_deg < 2, 0 ≤ opening_change_rad < 0.015; each long-board measurement has 0 ≤ threshold_span_mm ≤ 12, 0 ≤ p90 ≤ 4, 0 ≤ angle_deg ≤ 10, tests ≥ 2; heights finite, spread ≤ 7 mm and median within inclusive bracket."
       ],
-      "limitations": [],
+      "limitations": [
+        "Only long-board measurements from one stationary pose; cannot extrapolate or infer clearance. Imports OpenCV/SciPy for the archived module although the selected function uses NumPy."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -1577,8 +1667,8 @@
       "id": "ex001-paired-feedback-phase",
       "environment": "shared",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [
         "ex001"
@@ -1589,31 +1679,34 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/paired_feedback_lean.py",
       "declared_dependencies": [
-        "math",
-        "numpy",
-        "time",
+        "numpy==1.26.4",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "importlib",
         "importlib.util",
+        "json",
         "math",
         "numpy",
         "pathlib",
+        "skill",
         "sys",
         "time",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/65-real/paired_feedback_lean.py",
+        "skills/shared/ex001-paired-feedback-phase/0.1.0/example.py",
         "skills/shared/ex001-paired-feedback-phase/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Finite scalars in the stated range, length positive and error nonnegative. The original run enforces .001 < length < .32 m and computes progress/error from paired kinematics; choose_phase itself does not validate inputs."
       ],
-      "limitations": [],
+      "limitations": [
+        "Only phase selection. The original run owns joint/trajectory limits, kinematics, checks and callbacks. Invalid phase ranges are a caller error."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -1623,8 +1716,8 @@
       "id": "joint-angle-legal-representative",
       "environment": "shared",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -1633,31 +1726,35 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/legal_joint_representative.py",
       "declared_dependencies": [
-        "math",
-        "numpy",
-        "xml.etree.ElementTree",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "bundled archive module: table_1000.experts.robodojo_tower.tower_cap.rightmost_target"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "importlib",
         "importlib.util",
+        "json",
         "math",
         "numpy",
         "pathlib",
+        "skill",
         "sys",
         "xml.etree.ElementTree",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/legal_joint_representative.py",
+        "skills/shared/joint-angle-legal-representative/0.1.0/example.py",
         "skills/shared/joint-angle-legal-representative/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Same vector shape, matching N×2 limits, finite raw/current, no NaN in limits, types length N. Intersection lo=max of three lowers, hi=min of three uppers for each joint."
       ],
-      "limitations": [],
+      "limitations": [
+        "Independent per-joint normalization only; does not verify collision or trajectory feasibility. Caller supplies correct joint types, units, array length and limits."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -1667,8 +1764,8 @@
       "id": "liquid-boundary-readback",
       "environment": "shared",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -1677,8 +1774,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/85-sim-pour/liquid_state_audit.py",
       "declared_dependencies": [
-        "json",
-        "numpy",
+        "numpy==1.26.4",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -1688,18 +1784,22 @@
         "json",
         "numpy",
         "pathlib",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/85-sim-pour/liquid_state_audit.py",
+        "skills/shared/liquid-boundary-readback/0.1.0/example.py",
         "skills/shared/liquid-boundary-readback/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Exactly one match for step in each step array, unique fluid identities, nonempty particle axis and finite coordinates for the selected fluid row."
       ],
-      "limitations": [],
+      "limitations": [
+        "Only reads one fluid boundary. Rigid row is located but rigid fields are not checked, optional record contents are not checked, and no original physical state equivalence is proven."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -1748,8 +1848,8 @@
       "id": "parallel-grasp-edge-measure",
       "environment": "shared",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -1758,10 +1858,8 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/parallel_grasp.py",
       "declared_dependencies": [
-        "cv2",
-        "dataclasses",
-        "itertools",
-        "numpy",
+        "numpy==1.26.4",
+        "opencv-python-headless==4.10.0.84",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -1771,20 +1869,26 @@
         "importlib",
         "importlib.util",
         "itertools",
+        "json",
+        "math",
         "numpy",
         "pathlib",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/65-real/parallel_grasp.py",
+        "skills/shared/parallel-grasp-edge-measure/0.1.0/example.py",
         "skills/shared/parallel-grasp-edge-measure/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Metric rectification and center alignment must already be correct. Candidate segments are near image vertical, projected segment length ≥20% jaw span. Opposing edges straddle origin, width ≤ jaw span, orientation difference ≤6°, shared overlap ≥max(half width,20% jaw span), overlap close to center."
       ],
-      "limitations": [],
+      "limitations": [
+        "Local visible-section geometry only, no depth estimation or world-frame conversion, no actuation. Image and scale quality are caller responsibility."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -1946,8 +2050,8 @@
       "id": "tower-contact-veto",
       "environment": "shared",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "source-only",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -1959,19 +2063,24 @@
       "skill_dependencies": [],
       "observed_imports": [
         "cv2",
+        "json",
         "math",
         "numpy",
-        "robot"
+        "robot",
+        "skill"
       ],
       "inspected_source_files": [
         "archive/source/65-real/align_contact.py",
+        "skills/shared/tower-contact-veto/0.1.0/example.py",
         "skills/shared/tower-contact-veto/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Present contact mappings must contain status. Caller provides measured evidence; this entry does not compute image geometry or require both sides."
       ],
-      "limitations": [],
+      "limitations": [
+        "An empty adjust list is not evidence of successful closure. No side count, value vocabulary, physical unit or coordinate validation. Local extracted implementation avoids importing archived robot modules."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -1981,8 +2090,8 @@
       "id": "tower-evidence-packet-check",
       "environment": "shared",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "source-only",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -1991,23 +2100,28 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/evidence.py",
       "declared_dependencies": [
-        "numpy"
+        "numpy==1.26.4"
       ],
       "skill_dependencies": [],
       "observed_imports": [
+        "json",
         "numpy",
         "robot",
+        "skill",
         "vision"
       ],
       "inspected_source_files": [
         "archive/source/65-real/evidence.py",
+        "skills/shared/tower-evidence-packet-check/0.1.0/example.py",
         "skills/shared/tower-evidence-packet-check/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Every frame has 3 channels and sampled standard deviation frame[::8,::8].std() ≥3. Depth has ≥5000 nonzero pixels. q is within lower−.01 and upper+.01 rad inclusive. With previous, each seq/stamp/published must increase strictly."
       ],
-      "limitations": [],
+      "limitations": [
+        "Does not check exact image resolution, depth magnitude, grip aperture bounds, cross-frame synchronization or absolute time. Synthetic pass is not operational permission."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2017,8 +2131,8 @@
       "id": "tower-grip-aperture-check",
       "environment": "shared",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "source-only",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -2027,23 +2141,29 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/65-real/evidence.py",
       "declared_dependencies": [
-        "numpy"
+        "numpy==1.26.4"
       ],
       "skill_dependencies": [],
       "observed_imports": [
+        "json",
         "numpy",
         "robot",
+        "skill",
         "vision"
       ],
       "inspected_source_files": [
         "archive/source/65-real/evidence.py",
+        "skills/shared/tower-grip-aperture-check/0.1.0/example.py",
         "skills/shared/tower-grip-aperture-check/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "long/short must select both 0 and 1, other kinds exactly one arm. Bounds inclusive: long/short .40–.66, post .24–.46, cap .31–.49, roof .28–.46 rad. Selected readings finite.",
+        "Board aperture difference ≤.085 rad; when close_reference given, selected reference finite and max absolute drift ≤.045 rad."
       ],
-      "limitations": [],
+      "limitations": [
+        "Original envelopes are provisional for printed set and G fingers; no proof of holding intended object. Does not validate overall array shape or nonnegative in-range indices beyond its indexing/arm count checks."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2053,8 +2173,8 @@
       "id": "trajectory-rrt-parameterize",
       "environment": "shared",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -2063,28 +2183,34 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/planning/rrt.py",
       "declared_dependencies": [
-        "numpy",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "caller-supplied planner.TOPP and collision checker (native MPlib integration not verified)"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "importlib",
         "importlib.util",
+        "json",
         "mplib.planning.ompl",
         "numpy",
         "pathlib",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/planning/rrt.py",
+        "skills/shared/trajectory-rrt-parameterize/0.1.0/example.py",
         "skills/shared/trajectory-rrt-parameterize/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Caller supplies correctly shaped path and planner/collision checker with consistent joint order and limits. Raw path must be finite, within limits and collision free according to check. Caller-supplied simplify/check must accurately preserve/inspect geometry."
       ],
-      "limitations": [],
+      "limitations": [
+        "This offline example tests the wrapper orchestration with a fake planner and collision callback, not the actual TOPP algorithm. Real planner/scene adapter required for actual motion. No guarantee about continuous collision or dynamics beyond supplied checker."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2094,8 +2220,8 @@
       "id": "wrist-servo-decision",
       "environment": "shared",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -2104,13 +2230,8 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
       "declared_dependencies": [
-        "__future__",
-        "collections",
-        "dataclasses",
-        "math",
-        "recovery",
-        "typing",
-        "PyYAML==6.0.1"
+        "PyYAML==6.0.1",
+        "bundled archive module: tower.recovery"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -2120,21 +2241,27 @@
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "math",
         "pathlib",
+        "skill",
         "sys",
+        "types",
         "typing",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
+        "skills/shared/wrist-servo-decision/0.1.0/example.py",
         "skills/shared/wrist-servo-decision/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Caller provides fresh finite readings, valid height/tilt calibration and required cfg keys. Arm order left/right, +dz up and −dz down. Signed dx/tilt use source wrist/control convention, no world-frame transform."
       ],
-      "limitations": [],
+      "limitations": [
+        "Only one decision from caller-provided readings; does not issue commands or validate calibration, physical clearances or outcomes. Duck-typed synthetic readings test the used attributes."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2144,8 +2271,8 @@
       "id": "wrist-servo-reading-fusion",
       "environment": "shared",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -2154,13 +2281,8 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
       "declared_dependencies": [
-        "__future__",
-        "collections",
-        "dataclasses",
-        "math",
-        "recovery",
-        "typing",
-        "PyYAML==6.0.1"
+        "PyYAML==6.0.1",
+        "bundled archive module: tower.recovery"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -2170,21 +2292,26 @@
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "math",
         "pathlib",
+        "skill",
         "sys",
         "typing",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
+        "skills/shared/wrist-servo-reading-fusion/0.1.0/example.py",
         "skills/shared/wrist-servo-reading-fusion/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Caller supplies proper side, finite edge estimates, scale and calibrated cue with consistent wrist convention. Function explicitly tests cue/edges/projected presence and projected finiteness only."
       ],
-      "limitations": [],
+      "limitations": [
+        "Only selected measurement fusion. Invalid side falls into non-right sign branch; edge values, cue numbers and scale are not comprehensively validated. No actuator or coordinate transformation."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2194,8 +2321,8 @@
       "id": "bowls-pregrasp-geometry",
       "environment": "sim",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -2204,10 +2331,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/approach_geometry.py",
       "declared_dependencies": [
-        "hashlib",
-        "json",
-        "numpy",
-        "pathlib",
+        "numpy==1.26.4",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -2218,18 +2342,22 @@
         "json",
         "numpy",
         "pathlib",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/approach_geometry.py",
+        "skills/sim/bowls-pregrasp-geometry/0.1.0/example.py",
         "skills/sim/bowls-pregrasp-geometry/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Finite rigid poses, last row [0,0,0,1], orthonormal rotations det>0; bbox max>min per axis; flat table quaternion [1,0,0,0], positive size; installation rotation [0,0,0], retreat −grasp X axis requires z>0."
       ],
-      "limitations": [],
+      "limitations": [
+        "20 mm is an experimental hypothesis, 1e-9 merely breaks numerical tangency; entry accepts hand_geometry directly, does not run load_hand_geometry source-hash check."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2239,8 +2367,8 @@
       "id": "bowls-table-clearance",
       "environment": "sim",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -2249,9 +2377,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/table_lift_evidence.py",
       "declared_dependencies": [
-        "copy",
-        "hashlib",
-        "numpy",
+        "numpy==1.26.4",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -2260,21 +2386,26 @@
         "hashlib",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
         "pxr",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/table_lift_evidence.py",
+        "skills/sim/bowls-table-clearance/0.1.0/example.py",
         "skills/sim/bowls-table-clearance/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "T shape 4×4, origin length 3 finite; caller supplies nonempty finite vertices and correct transform. Source explicitly checks only T/origin, not all vertices or rotation rigidity."
       ],
-      "limitations": [],
+      "limitations": [
+        "Source geometry clearance only; no physical support, collision skin or payload inference."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2284,8 +2415,8 @@
       "id": "bowls-transfer-order",
       "environment": "sim",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -2294,27 +2425,31 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/order_selector.py",
       "declared_dependencies": [
-        "math",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "importlib",
         "importlib.util",
+        "json",
         "math",
         "pathlib",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/order_selector.py",
+        "skills/sim/bowls-transfer-order/0.1.0/example.py",
         "skills/sim/bowls-transfer-order/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "All pairs length 2, finite and convertible to float; string label ordering breaks ties."
       ],
-      "limitations": [],
+      "limitations": [
+        "Distance proxy does not force actual arm choice or establish reach/collision clearance."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2324,8 +2459,8 @@
       "id": "bowls-wall-aligned-frame",
       "environment": "sim",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -2334,27 +2469,32 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/rim_frames.py",
       "declared_dependencies": [
-        "numpy",
+        "numpy==1.26.4",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/rim_frames.py",
+        "skills/sim/bowls-wall-aligned-frame/0.1.0/example.py",
         "skills/sim/bowls-wall-aligned-frame/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Norm≥1e-10, outer·inner<0; closing=unit(outer−inner) signed toward radial; local down=[0,0,-1] projected orthogonal to closing must be nondegenerate; object_rotation orthonormal det>0."
       ],
-      "limitations": [],
+      "limitations": [
+        "Local down is object −Z; no position, force or gripper gap estimation."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2625,8 +2765,8 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/sim/isaaclab/contacts.py",
       "declared_dependencies": [
-        "contextlib",
-        "PyYAML==6.0.1"
+        "PyYAML==6.0.1",
+        "Isaac Sim carb/omni.physx/pxr; GPU omni.usd/isaacsim.core.simulation_manager and NumPy"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -2635,23 +2775,31 @@
         "importlib",
         "importlib.util",
         "isaacsim.core.simulation_manager",
+        "json",
         "numpy",
         "omni.physx",
         "omni.usd",
         "pathlib",
         "pxr",
+        "skill",
         "sys",
+        "types",
+        "unittest.mock",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/sim/isaaclab/contacts.py",
+        "skills/sim/isaac-contact-observer/0.1.0/example.py",
         "skills/sim/isaac-contact-observer/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Host needs carb/omni.physx, CPU callback pxr.PhysicsSchemaTools; GPU needs omni.usd, UsdPhysics and SimulationManager. Environment 0 bodies, enables contact processing and subscribes report/step events."
       ],
-      "limitations": [],
+      "limitations": [
+        "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+        "Label-pair aggregation, actual contact coverage/physics and GPU need host evidence."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2661,8 +2809,8 @@
       "id": "isaac-depth-image",
       "environment": "sim",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "source-only",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -2671,7 +2819,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/sim/isaaclab/cameras.py",
       "declared_dependencies": [
-        "numpy"
+        "numpy==1.26.4"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -2679,20 +2827,25 @@
         "isaaclab.sensors",
         "isaaclab.sim",
         "isaaclab.utils",
+        "json",
         "numpy",
         "pxr",
         "scipy.spatial.transform",
+        "skill",
         "table_1000.robots.cameras"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/sim/isaaclab/cameras.py",
+        "skills/sim/isaac-depth-image/0.1.0/example.py",
         "skills/sim/isaac-depth-image/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Caller supplies 2D array and finite positive far; no explicit far/shape validation."
       ],
-      "limitations": [],
+      "limitations": [
+        "8-bit visualization cannot recover exact depth; no camera-frame/occlusion check."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2712,12 +2865,11 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/sim/isaaclab/replay.py",
       "declared_dependencies": [
+        "PyYAML==6.0.1",
         "h5py",
-        "json",
-        "table_1000.common.serialization",
-        "table_1000.scenes.recordings",
         "torch",
-        "PyYAML==6.0.1"
+        "bundled table_1000.common.serialization/scenes.recordings",
+        "Isaac Sim omni.physx and RobotEnv"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -2728,21 +2880,28 @@
         "numpy",
         "omni.physx",
         "pathlib",
+        "skill",
         "sys",
         "table_1000.common.serialization",
         "table_1000.scenes.recordings",
         "torch",
+        "types",
+        "unittest.mock",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/sim/isaaclab/replay.py",
+        "skills/sim/isaac-episode-state-replay/0.1.0/example.py",
         "skills/sim/isaac-episode-state-replay/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Host provides compatible scene, relative state tree and omni.physx interface; entry does not read HDF5 or validate state shape/assets."
       ],
-      "limitations": [],
+      "limitations": [
+        "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+        "Original module imports h5py/torch; example provides import stubs and .to callback."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2762,43 +2921,51 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/85-sim-pour/liquid_semantic_skill.py",
       "declared_dependencies": [
-        "json",
-        "numpy",
-        "pathlib",
-        "scipy.spatial.transform",
-        "time",
-        "tower_cap.finish_primitives",
-        "tower_cap.legal_joint_representative",
-        "tower_cap.motion",
-        "tower_cap.rightmost_target",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "bundled tower_cap.finish_primitives/legal_joint_representative/motion/rightmost_target and slow_pour_schedule",
+        "external single RoboDojo/Isaac host and native emitter"
       ],
       "skill_dependencies": [],
       "observed_imports": [
+        "builtins",
         "importlib",
         "importlib.util",
         "json",
         "numpy",
+        "os",
         "pathlib",
         "scipy.spatial.transform",
+        "skill",
         "slow_pour_schedule",
         "sys",
+        "tempfile",
         "time",
         "tower_cap.finish_primitives",
         "tower_cap.legal_joint_representative",
         "tower_cap.motion",
         "tower_cap.rightmost_target",
+        "types",
+        "unittest.mock",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/85-sim-pour/liquid_semantic_skill.py",
+        "skills/sim/liquid-observed-pour-sequence/0.1.0/example.py",
         "skills/sim/liquid-observed-pour-sequence/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "T=max(1,E−25), current step=post_pickup_step or T, native_total_limit=step_lim=400; usual grip .63...82 normalized command, source alternatives have explicit ranges; source joint max deviation≤.025 rad, restored object position≤.004 m and rotation≤5° (screened attachment exception).",
+        "Usual entry tilt 62..100°; exact stages continue_angled_side_approach / continue_controlled_pour / coupled_side_retreat; count matches modeled budget, nearest_legal target difference<1e-6 rad and adjacent≤.20 rad, host supplies real limits/readback.",
+        "Post-pickup needs slow_pour=true, no proof_lift and post_pickup_step>T. post_regrasp_tilt_deg only for designated clean2_pour_liquid_into_cup_s1_l7 case, 62..100° and observed error≤3°; otherwise absent verified_inherited_tilt_deg requires entry≤12°, provided value must be 0≤value<62° with error≤3°. centered_closure_gripper_command requires post-pickup and .82<grip≤.94; opposed_contact_gripper_command requires designated s0_l54, no centered, post-pickup, .74≤grip≤.94; both must equal observed command.",
+        "source_streaming_tilt_deg only for designated clean2_pour_liquid_into_cup_s0_l7 case, slow, no proof_lift, 135..145° with error≤3°, two source_jaws_m within .001 m. screened_source_attachments requires same case and stream tilt; a screened position/quaternion within .002 m/1.5° may substitute the default bottle rotation gate. proof_lift needs slow, entry≤12°, stage=verify_inherited_lift and nonempty joint_commands_rad, observed bottle lift≥.035 m.",
+        "passive_cup_support only designated clean1_pour_liquid_into_cup_s1_l47 / clean2_pour_liquid_into_cup_s2_l42 left-arm slow proof_lift branches, 1..70 support actions, reserve 80 dwell and five completion, cup source error≤1 mm/1°, right initial joints within .012 rad, open jaws .044±.001 m, step≤.075 rad. Support motion cup drift≤2 mm/2°, parked arm within .020 rad with unchanged jaws."
       ],
-      "limitations": [],
+      "limitations": [
+        "Host scene and emitter are not reproduced offline; example tests the ordinary pretilted branch and refusal only, mock predicate does not prove pouring. Native Motion needs configured environment."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2818,15 +2985,10 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_handover.py",
       "declared_dependencies": [
-        "hashlib",
-        "json",
-        "json_safety",
-        "math",
-        "numpy",
-        "pathlib",
-        "rightmost_target",
-        "xml.etree.ElementTree",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "bundled mahjong_cap sibling modules",
+        "RoboDojo single-environment robot/layout/reward host and action emitter"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -2839,19 +3001,26 @@
         "math",
         "numpy",
         "pathlib",
+        "scripts.mahjong_offline_fixture",
+        "skill",
         "sys",
         "xml.etree.ElementTree",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_handover.py",
+        "skills/sim/mahjong-bonus-handover/0.1.0/example.py",
         "skills/sim/mahjong-bonus-handover/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Single env, 600 steps, original pickup name and certified-lift status, finite 4×4 left ref, matching prior SHA; target Zup<30°/other Yup<7°; left ref error≤10 mm/10°, left entry≤15 mm/5°, right entry≤5 mm/3°, bonus within5 mm of pickup endpoint, ≥75 remaining actions."
       ],
-      "limitations": [],
+      "limitations": [
+        "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+        "Archive lacks adjacent assets; example resolves published robodojo-mahjong NPZ by actual digest to archived names. Missing enabled_collision_bounds.json is substituted only with explicit synthetic bounds; real runtime requires actual asset data.",
+        "Synthetic reference and object-following exercise source gates only."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2871,17 +3040,10 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_pickup.py",
       "declared_dependencies": [
-        "grip_continuity",
-        "hashlib",
-        "json",
-        "json_safety",
-        "legal_joint_representative",
-        "math",
-        "numpy",
-        "pathlib",
-        "right_prepare",
-        "rightmost_target",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "bundled mahjong_cap sibling modules",
+        "RoboDojo single-environment robot/layout/reward host and action emitter"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -2897,18 +3059,26 @@
         "math",
         "numpy",
         "pathlib",
+        "scripts.mahjong_offline_fixture",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_pickup.py",
+        "skills/sim/mahjong-bonus-pickup/0.1.0/example.py",
         "skills/sim/mahjong-bonus-pickup/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "case prefix make_kong__, same-job identity and final completed command boundary match, single env, step_lim=600; equivalent=true, actual_instance and category bounds SHA match asset record; target Zup<30°, other hand Yup<7°, only final reward stage pending.",
+        "Bonus initial pose within .005 m/3° of archived REFERENCE; pinned grasp_prior_380_415.npz digest; legal joint representations and limits, remaining budget≥estimate+2, max 180 pickup actions; 80-action suffix reserve advisory only."
       ],
-      "limitations": [],
+      "limitations": [
+        "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+        "Archive lacks adjacent assets; example resolves published robodojo-mahjong NPZ by actual digest to archived names. Missing enabled_collision_bounds.json is substituted only with explicit synthetic bounds; real runtime requires actual asset data.",
+        "Mock object following is synthetic host feedback, not evidence of actual pickup."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2928,15 +3098,10 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_suffix.py",
       "declared_dependencies": [
-        "bonus_handover",
-        "bonus_pickup",
-        "grip_continuity",
-        "json",
-        "json_safety",
-        "pathlib",
-        "place",
-        "rightmost_target",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "bundled mahjong_cap sibling modules",
+        "RoboDojo single-environment robot/layout/reward host and action emitter"
       ],
       "skill_dependencies": [
         "sim/mahjong-bonus-pickup@0.1.0",
@@ -2950,22 +3115,33 @@
         ".json_safety",
         ".place",
         ".rightmost_target",
+        "builtins",
         "importlib",
         "importlib.util",
         "json",
+        "numpy",
         "pathlib",
+        "scripts.mahjong_offline_fixture",
+        "skill",
         "sys",
+        "types",
+        "unittest.mock",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_suffix.py",
+        "skills/sim/mahjong-bonus-suffix/0.1.0/example.py",
         "skills/sim/mahjong-bonus-suffix/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "identity case starts make_kong__; read_same_job_hold_grips checks job/out, single env600 steps nonterminal, matching final submitted/completed step/metadata, four command keys, finite 6/1 axes and grip∈[0,1]."
       ],
-      "limitations": [],
+      "limitations": [
+        "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+        "Archive lacks adjacent assets; example resolves published robodojo-mahjong NPZ by actual digest to archived names. Missing enabled_collision_bounds.json is substituted only with explicit synthetic bounds; real runtime requires actual asset data.",
+        "Stage returns here are stubs; actual substage mock contracts tested separately."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -2985,18 +3161,10 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/place.py",
       "declared_dependencies": [
-        "finish_primitives",
-        "grip_continuity",
-        "hashlib",
-        "json",
-        "json_safety",
-        "legal_joint_representative",
-        "math",
-        "numpy",
-        "pathlib",
-        "re",
-        "rightmost_target",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "bundled mahjong_cap sibling modules",
+        "RoboDojo single-environment robot/layout/reward host and action emitter"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -3013,18 +3181,25 @@
         "numpy",
         "pathlib",
         "re",
+        "scripts.mahjong_offline_fixture",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/place.py",
+        "skills/sim/mahjong-place-tile/0.1.0/example.py",
         "skills/sim/mahjong-place-tile/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Homogeneous ref, orthonormal atol1e-5, det≥.999; single env,600 steps, nonterminal, target/other Zup<30°/Yup<7°, first reward consumed; current fixed-ref error≤.010 m/10°; fresh runtime_target, upright peer, slot AABB margin .0015 m, same-job grip commands."
       ],
-      "limitations": [],
+      "limitations": [
+        "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+        "Archive lacks adjacent assets; example resolves published robodojo-mahjong NPZ by actual digest to archived names. Missing enabled_collision_bounds.json is substituted only with explicit synthetic bounds; real runtime requires actual asset data.",
+        "Object-box sweep does not cover gripper/full robot; support observation is not force evidence."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -3044,12 +3219,10 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/__init__.py",
       "declared_dependencies": [
-        "motion",
-        "numpy",
-        "place",
-        "rightmost_target",
-        "style",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "bundled mahjong_cap sibling modules",
+        "RoboDojo single-environment robot/layout/reward host and action emitter"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -3060,20 +3233,28 @@
         ".style",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.mahjong_offline_fixture",
+        "skill",
         "sys",
+        "unittest.mock",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/__init__.py",
+        "skills/sim/mahjong-reveal-targets/0.1.0/example.py",
         "skills/sim/mahjong-reveal-targets/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Sort measured X left-to-right; nontarget always Yup<7°, revealed Zup<30°, entry pending targets may temporarily transition. Mean remaining target X<0 selects left_arm else right_arm, use upright nontarget template reference."
       ],
-      "limitations": [],
+      "limitations": [
+        "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+        "Archive lacks adjacent assets; example resolves published robodojo-mahjong NPZ by actual digest to archived names. Missing enabled_collision_bounds.json is substituted only with explicit synthetic bounds; real runtime requires actual asset data."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -3083,8 +3264,8 @@
       "id": "mahjong-target-placement-geometry",
       "environment": "sim",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -3093,11 +3274,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/rightmost_target.py",
       "declared_dependencies": [
-        "itertools",
-        "json",
-        "numpy",
-        "pathlib",
-        "re",
+        "numpy==1.26.4",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -3109,18 +3286,22 @@
         "numpy",
         "pathlib",
         "re",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/rightmost_target.py",
+        "skills/sim/mahjong-target-placement-geometry/0.1.0/example.py",
         "skills/sim/mahjong-target-placement-geometry/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Finite nonnegative gap, finite poses, nonzero valid quaternions, min≤max; rotate eight local bbox corners to world offsets."
       ],
-      "limitations": [],
+      "limitations": [
+        "BBox geometry only; no slot/hand/robot collision or reward guarantee."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -3140,12 +3321,10 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/__init__.py",
       "declared_dependencies": [
-        "motion",
-        "numpy",
-        "place",
-        "rightmost_target",
-        "style",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "bundled mahjong_cap sibling modules",
+        "RoboDojo single-environment robot/layout/reward host and action emitter"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -3156,20 +3335,28 @@
         ".style",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.mahjong_offline_fixture",
+        "skill",
         "sys",
+        "unittest.mock",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/__init__.py",
+        "skills/sim/mahjong-topple-tile/0.1.0/example.py",
         "skills/sim/mahjong-topple-tile/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Finite read_pose, initial Yup<7°; style.template uses validated_push_style.npz source_object_pose/link6_world transformed relative to target, normalized planar forward, pre offset −.012 m forward/+ .008 m up."
       ],
-      "limitations": [],
+      "limitations": [
+        "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+        "Archive lacks adjacent assets; example resolves published robodojo-mahjong NPZ by actual digest to archived names. Missing enabled_collision_bounds.json is substituted only with explicit synthetic bounds; real runtime requires actual asset data."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -3179,8 +3366,8 @@
       "id": "particle-pour-region-classification",
       "environment": "sim",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -3189,9 +3376,7 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/85-sim-pour/audit_desktop85.py",
       "declared_dependencies": [
-        "json",
-        "numpy",
-        "pathlib",
+        "numpy==1.26.4",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -3201,18 +3386,22 @@
         "json",
         "numpy",
         "pathlib",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/85-sim-pour/audit_desktop85.py",
+        "skills/sim/particle-pour-region-classification/0.1.0/example.py",
         "skills/sim/particle-pour-region-classification/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Valid finite coordinates, orthogonal rotation and matching fixed bottle/bowl geometry; no explicit finite/shape validation in entry."
       ],
-      "limitations": [],
+      "limitations": [
+        "Empirical envelopes are scene-specific, not a general vessel model; no trajectory or original physics verification."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -3740,29 +3929,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "table_1000.experts native context, solver, skills, audit and planner (MPlib/Isaac host)",
+        "SciPy==1.13.1",
+        "mplib (native planner; runtime version follows host)"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_offline_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -3782,13 +3964,16 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-arm-ready/0.1.0/example.py",
         "skills/sim/sim-arm-ready/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Only arms absent from held; copy current q, replace only selected arm indices, preserve others/shared torso. READY_TOLERANCE=.05 rad, deviation≥ threshold requires RRTConnect."
       ],
-      "limitations": [],
+      "limitations": [
+        "Example uses digest-pinned actual public entry and selected MotionSolver/Base/Motion methods; native planner and physical ctx are stubs, trace=None."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -3808,29 +3993,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "mplib (native planner; source host version)",
+        "table_1000.experts context, solver, skills, audit and Isaac host"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_batch4_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -3850,13 +4028,17 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-bimanual-handover/0.1.0/example.py",
         "skills/sim/sim-bimanual-handover/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "holding(obj) must return giver; nonempty held['riders'] loaded container rejected; carried parts extend target.names. Receiver planning world temporarily permits object/giver fingers contact."
       ],
-      "limitations": [],
+      "limitations": [
+        "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+        "Motion execution in hand_over is stubbed."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -3876,29 +4058,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "mplib (native planner; source host version)",
+        "table_1000.experts context, solver, skills, audit and Isaac host"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_batch4_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -3918,13 +4093,17 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-braced-drawer/0.1.0/example.py",
         "skills/sim/sim-braced-drawer/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Original drawer_joints.slider resolves joint; both hands empty (no held, arms≥2). Actual brace uses housing material with translation≤5mm, rotation≤2°, other sliders within5mm of lower limit; base cannot move while braced."
       ],
-      "limitations": [],
+      "limitations": [
+        "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+        "Brace/stability contexts are stubs, no physical 5mm/2° proof."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -3944,29 +4123,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "table_1000.experts native context, solver, skills, audit and planner (MPlib/Isaac host)",
+        "SciPy==1.13.1",
+        "mplib (native planner; runtime version follows host)"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_offline_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -3986,13 +4158,16 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-close-gripper/0.1.0/example.py",
         "skills/sim/sim-close-gripper/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Valid context/solver and arm; original MotionSolver.close_gripper calls gripper(0.), .6 s control time,25 Hz."
       ],
-      "limitations": [],
+      "limitations": [
+        "Example uses digest-pinned actual public entry and selected MotionSolver/Base/Motion methods; native planner and physical ctx are stubs, trace=None."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4012,29 +4187,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "mplib (native planner; source host version)",
+        "table_1000.experts context, solver, skills, audit and Isaac host"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_batch4_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -4054,13 +4222,17 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-grasp-geometric/0.1.0/example.py",
         "skills/sim/sim-grasp-geometric/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "_target_attempts selects targets, ordinary whole-body frame first, explicit targets grouped; rim/container with no approach uses −Z, default angle15°. Native grasp rejects unprepared flat thin objects; reach, closure and physical hold measured."
       ],
-      "limitations": [],
+      "limitations": [
+        "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+        "grasp action returns are stubbed; thin preparation and physical closure untested."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4080,29 +4252,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "mplib (native planner; source host version)",
+        "table_1000.experts context, solver, skills, audit and Isaac host"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_batch4_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -4122,13 +4287,17 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-make-room/0.1.0/example.py",
         "skills/sim/sim-make-room/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Reject braced; no base returns; base_for proposes reachable-margin base (x,y m,yaw rad); no chosen returns. BASE_TOLERANCE=(.005m,1°), skip if both travel and combined turns below twice tolerance."
       ],
-      "limitations": [],
+      "limitations": [
+        "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+        "base_for/base_route/move_base are stubs."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4148,29 +4317,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "table_1000.experts native context, solver, skills, audit and planner (MPlib/Isaac host)",
+        "SciPy==1.13.1",
+        "mplib (native planner; runtime version follows host)"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_offline_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -4190,13 +4352,16 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-open-gripper/0.1.0/example.py",
         "skills/sim/sim-open-gripper/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Original solver.gripper clips gap to [0,arm.max_gap], default GRIPPER_TIME=.6 s, CONTROL_HZ=25; valid arm/ctx and action stepping required."
       ],
-      "limitations": [],
+      "limitations": [
+        "Example uses digest-pinned actual public entry and selected MotionSolver/Base/Motion methods; native planner and physical ctx are stubs, trace=None."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4216,29 +4381,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "mplib (native planner; source host version)",
+        "table_1000.experts context, solver, skills, audit and Isaac host"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_batch4_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -4258,13 +4416,17 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-pick-with-lift/0.1.0/example.py",
         "skills/sim/sim-pick-with-lift/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Ordinary target calls grasp(...,then=(0,0,height),closure_only_record=True), plate may try narrow features before edge preparation, other thin routes disallow point/approach/max_angle overrides; upright need prefers whole body, specific gravity_release/hanging fallback. height>0 required by lift_grasp."
       ],
-      "limitations": [],
+      "limitations": [
+        "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+        "lift_grasp here is a stub, no proof of physical rise/contact gates."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4284,29 +4446,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "mplib (native planner; source host version)",
+        "table_1000.experts context, solver, skills, audit and Isaac host"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_batch4_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -4326,13 +4481,17 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-place-held-in-region/0.1.0/example.py",
         "skills/sim/sim-place-held-in-region/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "arm or holding(obj) must hold target; orientation None preserves tilt, upright aligns longest axis, flat shortest, insert tries body axes. Default step=.02,margin=.01m; upright finer step and 2mm margin. Placement candidates satisfy footprint/keep-out/hold/planning."
       ],
-      "limitations": [],
+      "limitations": [
+        "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+        "Native Placing.place candidate/execution is stubbed, real placement untested."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4352,29 +4511,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "mplib (native planner; source host version)",
+        "table_1000.experts context, solver, skills, audit and Isaac host"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_batch4_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -4394,13 +4546,17 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-push-object/0.1.0/example.py",
         "skills/sim/sim-push-object/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Valid target, nonzero direction; native Motion.push normalizes direction. Enumerates push_contacts, computes remaining travel from observed displacement, tries without lift first (braced excludes additional lift), precontact .03m, IK/path and finger permissions."
       ],
-      "limitations": [],
+      "limitations": [
+        "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+        "Native Motion.push planning and motion are stubbed."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4420,29 +4576,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "mplib (native planner; source host version)",
+        "table_1000.experts context, solver, skills, audit and Isaac host"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_batch4_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -4462,13 +4611,16 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-release-retreat/0.1.0/example.py",
         "skills/sim/sim-release-retreat/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "arm must exist in held (source pop), with grasp.open_gap(m), target.names, carried/riders, carry_permissions, supports; solver supplies detach/open/sync/TCP/planning."
       ],
-      "limitations": [],
+      "limitations": [
+        "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4488,29 +4640,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "mplib (native planner; source host version)",
+        "table_1000.experts context, solver, skills, audit and Isaac host"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_batch4_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -4530,13 +4675,17 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-slide-to-table-edge/0.1.0/example.py",
         "skills/sim/sim-slide-to-table-edge/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Free/specified arms, table_edges and PreparationSearch; each _slide_segment checks material pressure, support/sweep, retains committed edge/landing."
       ],
-      "limitations": [],
+      "limitations": [
+        "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+        "_slide_segment, _edge_grasp_available and search are stubs."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4556,29 +4705,22 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/skills/__init__.py",
       "declared_dependencies": [
-        "dataclasses",
-        "numpy",
-        "table_1000.experts.audit.trace",
-        "table_1000.experts.context",
-        "table_1000.experts.skills.base",
-        "table_1000.experts.skills.chain",
-        "table_1000.experts.skills.common",
-        "table_1000.experts.skills.hold.frames",
-        "table_1000.experts.skills.hold.handover",
-        "table_1000.experts.skills.hold.pick",
-        "table_1000.experts.skills.hold.targets",
-        "table_1000.experts.skills.hold.thin",
-        "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "table_1000.experts native context, solver, skills, audit and planner (MPlib/Isaac host)",
+        "SciPy==1.13.1",
+        "mplib (native planner; runtime version follows host)"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "dataclasses",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "scripts.sim_expert_offline_fixture",
+        "skill",
         "sys",
         "table_1000.experts.audit.trace",
         "table_1000.experts.context",
@@ -4598,13 +4740,17 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-tcp-world-displacement/0.1.0/example.py",
         "skills/sim/sim-tcp-world-displacement/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Motion gets solver, held supports and drag/riders/contacts, sets constraint_arrival; straight first full screw, on failure stow and allowed PARTIALS (.75,.5,.25)≥least, then torso routes. Actual planner/geometry required."
       ],
-      "limitations": [],
+      "limitations": [
+        "Example uses digest-pinned actual public entry and selected MotionSolver/Base/Motion methods; native planner and physical ctx are stubs, trace=None.",
+        "Example covers no-drag path only; .75 is stub planning feedback."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4614,8 +4760,8 @@
       "id": "toast-screened-start-check",
       "environment": "sim",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -4624,27 +4770,32 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
       "declared_dependencies": [
-        "numpy",
+        "numpy==1.26.4",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "observed_imports": [
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
+        "skills/sim/toast-screened-start-check/0.1.0/example.py",
         "skills/sim/toast-screened-start-check/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "status='Success', current/screened shape=(6,), 1≤N≤1400 trajectory, all finite."
       ],
-      "limitations": [],
+      "limitations": [
+        "Initial compatibility only; no later joint, swept or physical safety proof."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4664,8 +4815,9 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
       "declared_dependencies": [
-        "numpy",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "caller-provided RoboDojo expert, robot manager and action executor"
       ],
       "skill_dependencies": [
         "sim/toast-screened-start-check@0.1.0"
@@ -4673,20 +4825,27 @@
       "observed_imports": [
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
+        "skill",
         "sys",
+        "types",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
+        "skills/sim/toast-screened-trajectory-replay/0.1.0/example.py",
         "skills/sim/toast-screened-trajectory-replay/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Calls validate_replay: Success, 1..1400×6 finite trajectory, drift≤.001 rad and first delta≤.05 rad."
       ],
-      "limitations": [],
+      "limitations": [
+        "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+        "Does not replan or certify full collision clearance."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4706,17 +4865,12 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
       "declared_dependencies": [
-        "copy",
-        "json",
-        "measured_geometry",
-        "numpy",
-        "pathlib",
-        "planner",
-        "preflight_model",
-        "scipy.spatial.transform",
-        "skill_contract",
-        "support_release",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "threadpoolctl==3.5.0",
+        "bundled tower_cap planner, preflight, skills and support modules",
+        "RoboDojo single-environment native S0 action runtime and actual asset/calibration inputs"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -4735,6 +4889,8 @@
         "numpy",
         "pathlib",
         "scipy.spatial.transform",
+        "scripts.tower_offline_fixture",
+        "skill",
         "sys",
         "threadpoolctl",
         "tower_cap.legal_joint_representative",
@@ -4746,13 +4902,16 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "skills/sim/tower-carry-held-object/0.1.0/example.py",
         "skills/sim/tower-carry-held-object/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "held must come from actual entry classification/capture with object and arms matching immutable references; record protected supports, no recapture. Native Runtime.guard protects supports≤.002m/2° and held ref≤.012m/12°."
       ],
-      "limitations": [],
+      "limitations": [
+        "Actual S1/S2 source branches, SkillCall records (mode=offline-mock-contract) or orchestration are exercised with synthetic Runtime/certificates/actions/readback replacing native runtime and planning; completed is a mock-contract outcome."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4772,8 +4931,9 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/multisolution.py",
       "declared_dependencies": [
-        "numpy",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "PyYAML==6.0.1",
+        "caller-provided Curobo planner, GPU tensor-like results, legal joint normalization"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -4781,21 +4941,29 @@
         "copy",
         "importlib",
         "importlib.util",
+        "json",
+        "math",
         "numpy",
         "pathlib",
+        "scripts.capsule_loader",
+        "skill",
         "sys",
+        "types",
         "utils.transformer",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/multisolution.py",
+        "skills/sim/tower-continuous-ik-choice/0.1.0/example.py",
         "skills/sim/tower-continuous-ik-choice/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "num_seeds=32; actually calls solve_pose(...,return_seeds=32), js_solution.position tensor (1,32,N), success=(1,32), optional feasible same shape; unique joint_names covering active order and current_q length."
       ],
-      "limitations": [],
+      "limitations": [
+        "Entry invokes planner.ik_solver.solve_pose, so adapter-required; mock checks candidate consumption only, not IK solving."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4805,8 +4973,8 @@
       "id": "tower-entry-classification",
       "environment": "sim",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -4815,33 +4983,38 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/entry_state.py",
       "declared_dependencies": [
-        "numpy",
-        "scipy.optimize",
-        "scipy.spatial",
-        "scipy.spatial.transform",
+        "numpy==1.26.4",
+        "scipy==1.13.1",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "observed_imports": [
+        "copy",
         "importlib",
         "importlib.util",
+        "itertools",
+        "json",
         "numpy",
         "pathlib",
         "scipy.optimize",
         "scipy.spatial",
         "scipy.spatial.transform",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/entry_state.py",
+        "skills/sim/tower-entry-classification/0.1.0/example.py",
         "skills/sim/tower-entry-classification/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Nonempty history, each grip in [0,1]; skip grip≥.7, otherwise local Y shift ±(−.01+.054×grip)m for link7/8. Caller supplies valid poses and geometry supporting convex hull."
       ],
-      "limitations": [],
+      "limitations": [
+        "Convex near-contact is no physical force/hold evidence; function itself only requires nonempty history."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4851,8 +5024,8 @@
       "id": "tower-feedback-target",
       "environment": "sim",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -4861,9 +5034,8 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/feedback_target.py",
       "declared_dependencies": [
-        "numpy",
-        "preflight_model",
-        "scipy.spatial.transform",
+        "numpy==1.26.4",
+        "scipy==1.13.1",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -4871,21 +5043,26 @@
         ".preflight_model",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
         "scipy.spatial.transform",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/feedback_target.py",
+        "skills/sim/tower-feedback-target/0.1.0/example.py",
         "skills/sim/tower-feedback-target/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Valid finite rigid poses, invertible references, matching tools, positive spacing/degrees; original does not comprehensively validate."
       ],
-      "limitations": [],
+      "limitations": [
+        "Target interpolation only, no IK/collision guarantee; recovery needs existing subdivision."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4905,17 +5082,12 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
       "declared_dependencies": [
-        "copy",
-        "json",
-        "measured_geometry",
-        "numpy",
-        "pathlib",
-        "planner",
-        "preflight_model",
-        "scipy.spatial.transform",
-        "skill_contract",
-        "support_release",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "threadpoolctl==3.5.0",
+        "bundled tower_cap planner, preflight, skills and support modules",
+        "RoboDojo single-environment native S0 action runtime and actual asset/calibration inputs"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -4934,6 +5106,8 @@
         "numpy",
         "pathlib",
         "scipy.spatial.transform",
+        "scripts.tower_offline_fixture",
+        "skill",
         "sys",
         "threadpoolctl",
         "tower_cap.legal_joint_representative",
@@ -4945,13 +5119,16 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "skills/sim/tower-pick-place-block/0.1.0/example.py",
         "skills/sim/tower-pick-place-block/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Single arm, required_count=1; if no held ref plan_acquire/execute then capture, held checked by carry. Native shape_profile triangular extrusion (six vertices) uses .006m/2° feedback, others .012m/4°; symmetric prism parallel_prism_end_faces."
       ],
-      "limitations": [],
+      "limitations": [
+        "Actual S1/S2 source branches, SkillCall records (mode=offline-mock-contract) or orchestration are exercised with synthetic Runtime/certificates/actions/readback replacing native runtime and planning; completed is a mock-contract outcome."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -4971,17 +5148,12 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
       "declared_dependencies": [
-        "copy",
-        "json",
-        "measured_geometry",
-        "numpy",
-        "pathlib",
-        "planner",
-        "preflight_model",
-        "scipy.spatial.transform",
-        "skill_contract",
-        "support_release",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "threadpoolctl==3.5.0",
+        "bundled tower_cap planner, preflight, skills and support modules",
+        "RoboDojo single-environment native S0 action runtime and actual asset/calibration inputs"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -5000,6 +5172,8 @@
         "numpy",
         "pathlib",
         "scipy.spatial.transform",
+        "scripts.tower_offline_fixture",
+        "skill",
         "sys",
         "threadpoolctl",
         "tower_cap.legal_joint_representative",
@@ -5011,13 +5185,16 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "skills/sim/tower-place-board-bimanual/0.1.0/example.py",
         "skills/sim/tower-place-board-bimanual/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "len(arms)=2 distinct, len(support_ids)=2; _pick_place uses required_count=2,allow_table=False,yaw symmetries [0,180] degrees,observed_object_feedback=True,.006m/2° steps. Distinct support IDs further checked by support_report."
       ],
-      "limitations": [],
+      "limitations": [
+        "Actual S1/S2 source branches, SkillCall records (mode=offline-mock-contract) or orchestration are exercised with synthetic Runtime/certificates/actions/readback replacing native runtime and planning; completed is a mock-contract outcome."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -5027,8 +5204,8 @@
       "id": "tower-release-stability",
       "environment": "sim",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -5037,11 +5214,8 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
       "declared_dependencies": [
-        "entry_state",
-        "numpy",
-        "scipy.optimize",
-        "scipy.spatial",
-        "scipy.spatial.transform",
+        "numpy==1.26.4",
+        "scipy==1.13.1",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -5049,23 +5223,28 @@
         ".entry_state",
         "importlib",
         "importlib.util",
+        "json",
         "numpy",
         "pathlib",
         "scipy.optimize",
         "scipy.spatial",
         "scipy.spatial.transform",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
+        "skills/sim/tower-release-stability/0.1.0/example.py",
         "skills/sim/tower-release-stability/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "At least three samples for stability; caller supplies valid finite arrays/quaternions; no sample clock check."
       ],
-      "limitations": [],
+      "limitations": [
+        "Finite sampled first-frame change only; no support-force, velocity or whole-task proof."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -5085,17 +5264,12 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
       "declared_dependencies": [
-        "copy",
-        "json",
-        "measured_geometry",
-        "numpy",
-        "pathlib",
-        "planner",
-        "preflight_model",
-        "scipy.spatial.transform",
-        "skill_contract",
-        "support_release",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "threadpoolctl==3.5.0",
+        "bundled tower_cap planner, preflight, skills and support modules",
+        "RoboDojo single-environment native S0 action runtime and actual asset/calibration inputs"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -5114,6 +5288,8 @@
         "numpy",
         "pathlib",
         "scipy.spatial.transform",
+        "scripts.tower_offline_fixture",
+        "skill",
         "sys",
         "threadpoolctl",
         "tower_cap.legal_joint_representative",
@@ -5125,13 +5301,16 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "skills/sim/tower-runtime-support-release/0.1.0/example.py",
         "skills/sim/tower-runtime-support-release/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "rt.held must equal object_id with active arms/grips. Original release_impl checks support_report before opening; table accepted only if allow_table."
       ],
-      "limitations": [],
+      "limitations": [
+        "Actual S1/S2 source branches, SkillCall records (mode=offline-mock-contract) or orchestration are exercised with synthetic Runtime/certificates/actions/readback replacing native runtime and planning; completed is a mock-contract outcome."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -5151,11 +5330,12 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/tower_strategy.py",
       "declared_dependencies": [
-        "json",
-        "pathlib",
-        "scene_adapter",
-        "skills",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "threadpoolctl==3.5.0",
+        "bundled tower_cap planner, preflight, skills and support modules",
+        "RoboDojo single-environment native S0 action runtime and actual asset/calibration inputs"
       ],
       "skill_dependencies": [
         "sim/tower-pick-place-block@0.1.0",
@@ -5167,19 +5347,26 @@
         "importlib",
         "importlib.util",
         "json",
+        "numpy",
         "pathlib",
+        "scripts.tower_offline_fixture",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/tower_strategy.py",
+        "skills/sim/tower-structure-strategy/0.1.0/example.py",
         "skills/sim/tower-structure-strategy/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Original build_runtime binds block_<category>_<instance>, reset bottoms median table within .004m, last six history states adopted. structure_plan requires four cubes(category2), two boards(0/4 by width), cap1, roof3; measured completed supports/held entry and prerequisites preserved.",
+        "Base span .8×large-board width, upper supports .74×small-board width; uncommitted base checks future pickup sweeps and group placement; dependency goals base pair, base_bridge, middle pair, upper_bridge, cap, roof; goals world xyz(m),wxyz."
       ],
-      "limitations": [],
+      "limitations": [
+        "Example stubs build_runtime/structure_plan/S1 actions; actual asset reconstruction and full role planning not exercised. Native geometry_assets and other records required."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -5189,8 +5376,8 @@
       "id": "tower-support-contact",
       "environment": "sim",
       "version": "0.1.0",
-      "status": "experimental",
-      "execution_status": "adapter-required",
+      "status": "partial",
+      "execution_status": "offline-verified",
       "license": "PolyForm-Noncommercial-1.0.0",
       "platforms": [],
       "arm_count": null,
@@ -5199,11 +5386,8 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
       "declared_dependencies": [
-        "entry_state",
-        "numpy",
-        "scipy.optimize",
-        "scipy.spatial",
-        "scipy.spatial.transform",
+        "numpy==1.26.4",
+        "scipy==1.13.1",
         "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
@@ -5211,23 +5395,29 @@
         ".entry_state",
         "importlib",
         "importlib.util",
+        "itertools",
+        "json",
         "numpy",
         "pathlib",
         "scipy.optimize",
         "scipy.spatial",
         "scipy.spatial.transform",
+        "skill",
         "sys",
         "yaml"
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
+        "skills/sim/tower-support-contact/0.1.0/example.py",
         "skills/sim/tower-support-contact/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "Distinct support identities, valid vertices/poses for XY convex hulls."
       ],
-      "limitations": [],
+      "limitations": [
+        "Convex projection/vertex mean geometry approximation, no contact-force or actual COM proof."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],
@@ -5247,17 +5437,12 @@
       "entrypoint": "skill.py:call",
       "archive_source": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
       "declared_dependencies": [
-        "copy",
-        "json",
-        "measured_geometry",
-        "numpy",
-        "pathlib",
-        "planner",
-        "preflight_model",
-        "scipy.spatial.transform",
-        "skill_contract",
-        "support_release",
-        "PyYAML==6.0.1"
+        "numpy==1.26.4",
+        "scipy==1.13.1",
+        "PyYAML==6.0.1",
+        "threadpoolctl==3.5.0",
+        "bundled tower_cap planner, preflight, skills and support modules",
+        "RoboDojo single-environment native S0 action runtime and actual asset/calibration inputs"
       ],
       "skill_dependencies": [],
       "observed_imports": [
@@ -5276,6 +5461,8 @@
         "numpy",
         "pathlib",
         "scipy.spatial.transform",
+        "scripts.tower_offline_fixture",
+        "skill",
         "sys",
         "threadpoolctl",
         "tower_cap.legal_joint_representative",
@@ -5287,13 +5474,16 @@
       ],
       "inspected_source_files": [
         "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "skills/sim/tower-withdraw-after-release/0.1.0/example.py",
         "skills/sim/tower-withdraw-after-release/0.1.0/skill.py"
       ],
       "syntax_incomplete_sources": [],
       "preconditions": [
-        "Use matching source units, state, and scene."
+        "rt.held is None; read protected initial world pose."
       ],
-      "limitations": [],
+      "limitations": [
+        "Actual S1/S2 source branches, SkillCall records (mode=offline-mock-contract) or orchestration are exercised with synthetic Runtime/certificates/actions/readback replacing native runtime and planning; completed is a mock-contract outcome."
+      ],
       "evidence": [
         "evidence/validation.json"
       ],

@@ -11,24 +11,24 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "env, state"
+    "env is RobotEnv-like with device, env.scene.reset_to, place_kinematic, env.sim.forward; state nested dict, leaves support .to(device) (original torch tensors with env axis). Pose/joint units inherited from recorded state."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Host provides compatible scene, relative state tree and omni.physx interface; entry does not read HDF5 or validate state shape/assets."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Recursively move tensor leaves to env.device; then scene.reset_to(state,is_relative=True), env.place_kinematic(state), sim.forward(), get_physx_interface().update_transformations(False,True). Returns None; no replay of recorded actions or trajectory physics.",
+    "Leaf transfer failure precedes scene writes; subsequent host errors propagate and may leave partly restored state."
   ],
   "dependencies": [
+    "PyYAML==6.0.1",
     "h5py",
-    "json",
-    "table_1000.common.serialization",
-    "table_1000.scenes.recordings",
     "torch",
-    "PyYAML==6.0.1"
+    "bundled table_1000.common.serialization/scenes.recordings",
+    "Isaac Sim omni.physx and RobotEnv"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -42,5 +42,21 @@
   "ownership": "original",
   "description_en": "Restore a recorded state to a compatible simulation environment",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Mock tensor/scene/PhysX callbacks reset→place→forward→update, relative=true, flags false/true; transfer refusal adds no callbacks."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual torch/HDF5 states, rendering, rigid bodies and velocities."
+    ]
+  },
+  "strengths": [
+    "Preserves source call order and relative state semantics."
+  ],
+  "limitations": [
+    "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+    "Original module imports h5py/torch; example provides import stubs and .to callback."
+  ]
 }

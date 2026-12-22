@@ -1,11 +1,68 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/65-real/sdk_observation.py",
     "symbol": "Readback",
     "public_sha256": "71e60ff41104cec9d447ae729ce313a0a4ba9191551e88ba9e03b4060fc959fd",
     "superseded_public_sha256": "4d1c71664e47d3359e9f8c1dee179ec448cd60252e90e3b84e7fc4cf9571a679"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/real/ex00165-observation-clock-check/0.1.0/example.py",
+    "python -B -O skills/real/ex00165-observation-clock-check/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch2_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Two synthetic eight-stream frames pass; repeated, subsequent frame after latch, age 0.4 s, future, missing stream and wrong identity are rejected."
+  ],
+  "observed_output": {
+    "passed": true,
+    "accepted_frames": 2,
+    "streams": 8,
+    "fault_latched": true,
+    "rejected": [
+      "repeated or regressing SDK frame",
+      "fault latched; reacquire after SDK revalidation",
+      "stale or unsynchronized streams",
+      "stale or unsynchronized streams",
+      "missing SDK stream",
+      "device, SDK mode or recorder unavailable"
+    ]
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "accepted_frames": 2,
+    "streams": 8,
+    "fault_latched": true,
+    "rejected": [
+      "repeated or regressing SDK frame",
+      "fault latched; reacquire after SDK revalidation",
+      "stale or unsynchronized streams",
+      "stale or unsynchronized streams",
+      "missing SDK stream",
+      "device, SDK mode or recorder unavailable"
+    ]
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Normal and optimized exit 0 with identical JSON",
+    "Current source digest matches the manifest; wrong digest rejected by capsule_loader.verified_source",
+    "Optimized example preserves occupied source aliases and import path; wrong manifest source digest refuses before execution"
+  ],
+  "untested": [
+    "Real SDK clocks, device binding, acquisition, physical synchronization, camera calibration and control."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

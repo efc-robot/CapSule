@@ -11,33 +11,25 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "ctx, obj, part=None, *, arm=None, body=None"
+    "ctx: Table-1000 expert context; ctx.skills() exposes scene Skills and ctx.solver(arm) motion solver; arm, object/part/body names must match scene.",
+    "slide_to_edge(ctx,obj,part=None,*,arm=None,body=None): public target(obj,part,body=body) and arm delegate ThinPicking.slide_to_edge; default height=.1m, measured table edges/object geometry."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Free/specified arms, table_edges and PreparationSearch; each _slide_segment checks material pressure, support/sweep, retains committed edge/landing."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Initial budget ceil(remaining_command_m/budget_span_m)+1, retain segments; return result with segments (arm,edge,overhang etc.) only if measured overhang_m≥required_overhang_m and _edge_grasp_available. At exhausted budget retry up to MAX_REGRASPS=2, add max(1,ceil(...)) by remaining travel.",
+    "Budget exhaustion with insufficient overhang ctx.fail; search/planning/pressure errors propagate."
   ],
   "dependencies": [
-    "dataclasses",
-    "numpy",
-    "table_1000.experts.audit.trace",
-    "table_1000.experts.context",
-    "table_1000.experts.skills.base",
-    "table_1000.experts.skills.chain",
-    "table_1000.experts.skills.common",
-    "table_1000.experts.skills.hold.frames",
-    "table_1000.experts.skills.hold.handover",
-    "table_1000.experts.skills.hold.pick",
-    "table_1000.experts.skills.hold.targets",
-    "table_1000.experts.skills.hold.thin",
-    "table_1000.experts.skills.place.strict",
-    "table_1000.experts.skills.push.motion",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "PyYAML==6.0.1",
+    "mplib (native planner; source host version)",
+    "table_1000.experts context, solver, skills, audit and Isaac host"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -51,5 +43,21 @@
   "ownership": "original",
   "description_en": "Slide a thin object to a graspable table edge",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Actual ThinPicking.slide_to_edge loop; two stub segments reach overhang .02m; persistent zero overhang rejects after seven segments."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+      "Actual pressure, contact material, support and edge IK."
+    ]
+  },
+  "strengths": [
+    "Reobserves after each segment, bounded budget."
+  ],
+  "limitations": [
+    "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+    "_slide_segment, _edge_grasp_available and search are stubs."
+  ]
 }

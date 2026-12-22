@@ -13,7 +13,7 @@ The main delivery commit is 8202dfb, relative to 3177126. It changed 1,255 files
 | shared | 9 | 7 | 0 | 0 | 0 | 16 |
 | Total | 23 | 36 | 24 | 9 | 0 | 92 |
 
-Recommended-version maturity is one verified, one partial and 90 experimental. Layer totals count distinct IDs through their recommended versions. Historical versions have their own count.
+At the main delivery, recommended-version maturity was one verified, one partial and 90 experimental. After four offline contract batches covering 69 Skills (27 pure computations and 42 host-dependent mock contracts), the catalog records one verified, 28 partial and 63 experimental. All 95 versions have coverage, strengths, limitations and example.py. Layer totals count distinct IDs through their recommended versions. Historical versions have their own count.
 
 The source Library indexes 728 records, 684 original digests and 44 duplicate copies. Public archive files comprise 724 Python sources and four explanatory placeholders for locally retained login-related originals. Site configuration was redacted in 178 records. After correcting public hashes, 149 original digests link to 89 Skill IDs. Each source record provides provenance, hashes, imports and related capabilities.
 
@@ -39,7 +39,7 @@ capsule search, capsule inspect and library.load remain proposed interfaces. Cur
 
 pixel-error@1.0.0 has a checked numerical example. ex001-tower-real2sim-replay@0.1.0 checks 31, 8 and 11 stored endpoints across three tracks, totaling 50. It retains partial status.
 
-Four additional small synthetic cases passed for contact-adjustment flags, valid evidence packets and stale-packet rejection, depth preview conversion, and pen-label pixel error. They retain experimental maturity. See the [supplementary validation record](inventory/delivery-validation.json).
+At the main delivery, four additional small synthetic cases passed for contact-adjustment flags, valid evidence packets and stale-packet rejection, depth preview conversion, and pen-label pixel error. They had experimental maturity at that stage. See the [supplementary validation record](inventory/delivery-validation.json). Eleven shared and sixteen real/sim pure-computation Skills subsequently passed synthetic-input examples with explicit numeric and structural checks in regular and optimized Python 3.12 execution, with partial maturity. Forty-two additional host-dependent real/sim Skills passed offline mock contracts and retain experimental/adapter-required maturity. See the [Skill index](../library/skills.en.md) and version evidence for the scope.
 
 The integrity checker checks 728 public hashes, 95 version entry declarations, source references and evidence files. These checks cover file integrity and declarations. Hardware execution and simulator tasks require separate evidence.
 

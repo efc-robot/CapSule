@@ -45,6 +45,8 @@ place-pen-in-holder@1.0.0
 
 `pixel-error@1.0.0` 的示例输入已离线验证。`ex001-tower-real2sim-replay@0.1.0` 为 `partial`，离线核验覆盖三条归档轨迹的 50 个端点。`python scripts/verify.py --scope offline` 运行这两项检查。[像素误差验证记录](../skills/shared/pixel-error/1.0.0/evidence/validation.json) · [归档回放说明](../skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md)
 
+11 个 shared 和 16 个 real/sim 计算 Skill 已补齐双语契约与合成输入示例，状态为 `partial` / `offline-verified`。另 42 个宿主依赖 Skill 有离线 Mock 契约示例，保持 `experimental` / `adapter-required`。安装开发和计算依赖后可运行 `python -B -m unittest discover -s tests -v`，包括普通及优化模式回归；具体范围见各版本证据。
+
 `experimental` 表示实验版本。源码路径、入口符号或包结构的检查记录仅覆盖对应项目。原环境运行、真机执行和任务验收以各版本证据为准。`migration-target` 条目用于追踪待迁入能力。
 
 `capsule search`、`capsule inspect`、`library.load` 等接口仍是规划，未实现前不作为可用命令。

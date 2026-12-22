@@ -1,11 +1,108 @@
 {
-  "scope": "structural",
+  "scope": "offline-mock-contract",
   "source": {
     "archive_path": "archive/source/85-sim-pour/liquid_semantic_skill.py",
     "symbol": "run",
     "public_sha256": "715d2fc89444ff85c0269ebbb57d5e67b7ec9775e37f6ccc477bd582be5c71a3",
     "superseded_public_sha256": "d5acfe0d0a122c08dc47e792ae48fdd2dd78291a1ac7d156fa7e6ed254311f66"
   },
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "runtime_verified": false,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/sim/liquid-observed-pour-sequence/0.1.0/example.py",
+    "python -B -O skills/sim/liquid-observed-pour-sequence/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch2_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Mock Motion, layout, feedback and predicate: 80° entry, 100° alignment, 145° pour, 4 dwell, 1 retreat, 5 completion (12 actions), reserve=6, native_fluid_ready_before_return=true, task_terminal/native_success=false; 20 mm cup drift rejects after first action."
+  ],
+  "observed_output": {
+    "passed": true,
+    "success": {
+      "result": {
+        "case": "synthetic",
+        "native_fluid_ready_before_return": true,
+        "task_terminal": false,
+        "native_success": false
+      },
+      "actions": 12,
+      "dwell": 4,
+      "reserve": 6,
+      "stages": [
+        "S1_angled_side_approach",
+        "S1_controlled_pour_tilt",
+        "S1_pretilted_aligned_dwell",
+        "S1_pretilted_aligned_dwell",
+        "S1_pretilted_aligned_dwell",
+        "S1_pretilted_aligned_dwell",
+        "S1_return_upright",
+        "S1_upright_native_completion",
+        "S1_upright_native_completion",
+        "S1_upright_native_completion",
+        "S1_upright_native_completion",
+        "S1_upright_native_completion"
+      ]
+    },
+    "rejected": {
+      "error": "Cup moved outside the screened pretilted path",
+      "emitted": [
+        "S1_angled_side_approach"
+      ]
+    }
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "success": {
+      "result": {
+        "case": "synthetic",
+        "native_fluid_ready_before_return": true,
+        "task_terminal": false,
+        "native_success": false
+      },
+      "actions": 12,
+      "dwell": 4,
+      "reserve": 6,
+      "stages": [
+        "S1_angled_side_approach",
+        "S1_controlled_pour_tilt",
+        "S1_pretilted_aligned_dwell",
+        "S1_pretilted_aligned_dwell",
+        "S1_pretilted_aligned_dwell",
+        "S1_pretilted_aligned_dwell",
+        "S1_return_upright",
+        "S1_upright_native_completion",
+        "S1_upright_native_completion",
+        "S1_upright_native_completion",
+        "S1_upright_native_completion",
+        "S1_upright_native_completion"
+      ]
+    },
+    "rejected": {
+      "error": "Cup moved outside the screened pretilted path",
+      "emitted": [
+        "S1_angled_side_approach"
+      ]
+    }
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Normal and optimized exit 0 with identical JSON",
+    "Current source digest matches the manifest; wrong digest rejected by capsule_loader.verified_source",
+    "Optimized example preserves occupied source aliases and import path; wrong manifest source digest refuses before execution"
+  ],
+  "untested": [
+    "Real RoboDojo/Isaac, native Motion, fluid predicate/particles and sensors, slow-pour/source alternatives, physical execution and task acceptance."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

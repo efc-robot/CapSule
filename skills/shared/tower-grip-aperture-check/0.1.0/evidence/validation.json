@@ -1,11 +1,65 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/65-real/evidence.py",
     "symbol": "grip_check",
     "public_sha256": "532f2836f97ec79ef33a3600c4c68ce438ad2045ee8babbf289e6ea37e7d3143",
     "superseded_public_sha256": "3e0b8a8b35dfe79d43d2706b4f83955c7d7c42e2a1e43e61ab364d2f13911a1a"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/shared/tower-grip-aperture-check/0.1.0/example.py",
+    "python -B -O skills/shared/tower-grip-aperture-check/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_shared_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic long board lower .40 plus .46 with close reference passes, post single arm .24 passes. Reject incorrect arm counts, outside/nonfinite readings, .10 rad board disagreement and .06 rad drift."
+  ],
+  "observed_output": {
+    "passed": true,
+    "board_at_lower_boundary": null,
+    "single_arm_at_lower_boundary": null,
+    "rejected": [
+      "wrong number of holding arms",
+      "wrong number of holding arms",
+      "unexpected grip width",
+      "unexpected grip width",
+      "board aperture disagreement",
+      "grip drift since closure"
+    ]
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "board_at_lower_boundary": null,
+    "single_arm_at_lower_boundary": null,
+    "rejected": [
+      "wrong number of holding arms",
+      "wrong number of holding arms",
+      "unexpected grip width",
+      "unexpected grip width",
+      "board aperture disagreement",
+      "grip drift since closure"
+    ]
+  },
+  "checks_passed": [
+    "Explicit numeric and structural checks in example.py",
+    "Normal and optimized execution both exit 0 with identical JSON output",
+    "Current archived source SHA-256 matches the manifest and evidence",
+    "Extracted local primitive exercised independently of the archived host; source digest checked by the regression suite"
+  ],
+  "untested": [
+    "True object geometry, calibrated hardware grip feedback, forces/contact, payload support, intended object and real/sim grasp success."
+  ],
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

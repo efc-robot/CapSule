@@ -13,20 +13,22 @@
   ],
   "route": "guarded-session",
   "inputs": [
-    "runtime_dir, *, source_root, expected_serial"
+    "call(runtime_dir,*,source_root,expected_serial): existing private runtime directory (sdk.sock), source_root containing sdk65_sol_client.py and dependencies, and expected local device identity string."
   ],
   "preconditions": [
-    "Use matching local calibration and the configured, supervised owner session for live calls."
+    "expected_serial nonempty and not CONFIGURE_ prefixed; source_root exists, client public digest matches manifest, module SERIAL matches expected_serial, status mode=owner, state.serial matches and motor_api=True. Requires matching local calibration and existing service."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Constructs and returns SolClient with root, session, generation; constructor only calls status and does not create vendor SDK. Later status checks session/generation.",
+    "Configuration ValueError, digest ValueError, identity RuntimeError, service Fault or file/import/transport error; public identity is a placeholder and actual calibration.json is absent, requiring separate site setup."
   ],
   "dependencies": [
-    "configured original EX001 owner client and Unix socket",
-    "PyYAML==6.0.1"
+    "configured original EX001 owner client and private Unix socket",
+    "PyYAML==6.0.1",
+    "matching original sdk65_runtime/sdk65_motion and local calibration"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -40,5 +42,21 @@
   "ownership": "original",
   "description_en": "Bind to an existing single-owner SDK session",
   "arm_count": 2,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Actual client with stub import configuration/transport binds synthetic-session, generation [1,2]; placeholder, wrong identity and no reply reject, identity rejection issues no request."
+    ],
+    "untested": [
+      "Real SDK, Unix socket, server implementation, station identity, recording, feedback and motion.",
+      "Approved site configuration, actual source binding/calibration and owner process lifecycle."
+    ]
+  },
+  "strengths": [
+    "Digest and identity checks at binding, avoids creating a duplicate SDK connection."
+  ],
+  "limitations": [
+    "Offline example uses the actual digest-pinned archived client and an in-memory transport stub; owner refusals are stub replies, actual owner/SDK are not run.",
+    "Example substitutes synthetic runtime identity and missing calibration, no socket created."
+  ]
 }

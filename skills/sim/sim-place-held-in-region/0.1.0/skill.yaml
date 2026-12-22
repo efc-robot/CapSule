@@ -11,33 +11,25 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "ctx, obj, region, *, arm=None, near=None, keep_out=(), clearance=PLACE_CLEARANCE, above=PLACE_ABOVE, step=None, margin=None, orientation=None, turns=PLACE_TURNS"
+    "ctx: Table-1000 expert context; ctx.skills() exposes scene Skills and ctx.solver(arm) motion solver; arm, object/part/body names must match scene.",
+    "place(ctx,obj,region,*,arm=None,near=None,keep_out=(),clearance=.01,above=.08,step=None,margin=None,orientation=None,turns=8). region=(frame,low,high): world 4×4 frame z=0 and local XY rectangle (m), optional fourth semantic support/COM/maximum_height; near world point m, keep_out rectangles or world N×3 convex body; clearance/above/step/margin m, turns per-position yaw candidate cap."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "arm or holding(obj) must hold target; orientation None preserves tilt, upright aligns longest axis, flat shortest, insert tries body axes. Default step=.02,margin=.01m; upright finer step and 2mm margin. Placement candidates satisfy footprint/keep-out/hold/planning."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Native Placing.place chooses candidates, put_down, checks insertion/flat criteria, releases by orientation (upright/insert vertical; flat backoff/up), hold .3s, optional storage support check. Returns arm,spot (world homogeneous [x,y,z,1]),object (actual 4×4), flat may include release_clearance_m.",
+    "Unheld object ValueError, unavailable placement/incompatible hold, lost hold/support mismatch Unreachable/ExpertFailed; other errors propagate."
   ],
   "dependencies": [
-    "dataclasses",
-    "numpy",
-    "table_1000.experts.audit.trace",
-    "table_1000.experts.context",
-    "table_1000.experts.skills.base",
-    "table_1000.experts.skills.chain",
-    "table_1000.experts.skills.common",
-    "table_1000.experts.skills.hold.frames",
-    "table_1000.experts.skills.hold.handover",
-    "table_1000.experts.skills.hold.pick",
-    "table_1000.experts.skills.hold.targets",
-    "table_1000.experts.skills.hold.thin",
-    "table_1000.experts.skills.place.strict",
-    "table_1000.experts.skills.push.motion",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "PyYAML==6.0.1",
+    "mplib (native planner; source host version)",
+    "table_1000.experts context, solver, skills, audit and Isaac host"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -51,5 +43,21 @@
   "ownership": "original",
   "description_en": "Place a held object in a constrained target region",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Actual public wrapper forwards orientation=upright,clearance=.01,above=.08,turns=8 to stub place, synthetic spot [.05,.02,0,1], unheld refusal."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+      "Actual region/support, sampling, insertion, contact and release."
+    ]
+  },
+  "strengths": [
+    "Full delegation of region geometry, orientation, keep-out and release controls."
+  ],
+  "limitations": [
+    "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+    "Native Placing.place candidate/execution is stubbed, real placement untested."
+  ]
 }

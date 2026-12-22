@@ -1,11 +1,72 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/65-real/evidence.py",
     "symbol": "validate_packet",
     "public_sha256": "532f2836f97ec79ef33a3600c4c68ce438ad2045ee8babbf289e6ea37e7d3143",
     "superseded_public_sha256": "3e0b8a8b35dfe79d43d2706b4f83955c7d7c42e2a1e43e61ab364d2f13911a1a"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/shared/tower-evidence-packet-check/0.1.0/example.py",
+    "python -B -O skills/shared/tower-evidence-packet-check/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_shared_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic RGB variance, exactly 5000 nonzero depth, q at upper+.01 rad, finite grip and increasing counters accepted.",
+    "Reject constant right camera, 4999 depth, NaN encoder, q=1.011 with upper 1, each stale seq/stamp/published, and equal lower/upper limits."
+  ],
+  "observed_output": {
+    "passed": true,
+    "accepted": null,
+    "nonzero_depth": 5000,
+    "joint_boundary_rad": 1.01,
+    "rejected": [
+      "invalid camera right",
+      "insufficient head depth",
+      "invalid encoders",
+      "joint reading outside calibration",
+      "stale sensor packet",
+      "stale sensor packet",
+      "stale sensor packet"
+    ],
+    "bad_limits": "Invalid calibrated joint limits"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "accepted": null,
+    "nonzero_depth": 5000,
+    "joint_boundary_rad": 1.01,
+    "rejected": [
+      "invalid camera right",
+      "insufficient head depth",
+      "invalid encoders",
+      "joint reading outside calibration",
+      "stale sensor packet",
+      "stale sensor packet",
+      "stale sensor packet"
+    ],
+    "bad_limits": "Invalid calibrated joint limits"
+  },
+  "checks_passed": [
+    "Explicit numeric and structural checks in example.py",
+    "Normal and optimized execution both exit 0 with identical JSON output",
+    "Current archived source SHA-256 matches the manifest and evidence",
+    "Extracted local primitive exercised independently of the archived host; source digest checked by the regression suite"
+  ],
+  "untested": [
+    "Actual camera/depth content/calibration, frame synchrony or wall-clock freshness, grip bounds/force, real/sim acquisition and coordinated motion."
+  ],
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

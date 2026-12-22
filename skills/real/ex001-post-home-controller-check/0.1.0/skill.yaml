@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "environment": "real",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Check homing samples against source recovery preconditions",
   "description_zh": "检查归位状态样本是否满足原恢复规程",
@@ -13,22 +13,20 @@
   ],
   "route": "source-adapter",
   "inputs": [
-    "sample"
+    "sample exposes angles (12 left/right arm joint angles in radians) and lift_m (lift height in metres). The archived StationarySample also carries wall_s (seconds), unused by this predicate."
   ],
   "preconditions": [
-    "Use matching local calibration and the configured, supervised owner session for live calls."
+    "Supply a length-bearing numeric angles sequence and numeric lift_m. Timestamp, controller state and joint ordering are not checked here."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Returns bool: exactly 12 finite angles, each abs(q)<0.04, and abs(lift_m−0.5)<0.002. Both bounds are strict; no SDK invocation.",
+    "False for values outside the predicate; missing attributes or nonnumeric data can raise AttributeError/TypeError."
   ],
   "dependencies": [
-    "dataclasses",
-    "math",
-    "time",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -42,5 +40,19 @@
   "ownership": "original",
   "description_en": "Check homing samples against source recovery preconditions",
   "arm_count": 2,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Twelve 0.039 rad readings at lift 0.501 m pass; 0.04 rad, lift 0.503 m, 11 angles and NaN return false."
+    ],
+    "untested": [
+      "Physical homing, freshness, controller transition and restore_after_homing; hardware/simulation."
+    ]
+  },
+  "strengths": [
+    "Exact joint and lift thresholds independent of SDK."
+  ],
+  "limitations": [
+    "Numeric predicate only; safe controller transition requires the additional evidence in restore_after_homing."
+  ]
 }

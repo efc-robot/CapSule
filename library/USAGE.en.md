@@ -24,13 +24,15 @@ Install Git LFS for large model and catalog assets, scene XML, and media. The co
     git clone https://github.com/efc-robot/CapSule.git
     cd CapSule
     git lfs pull
-    python -m pip install -r requirements-dev.txt
+    python -m pip install -r requirements-dev.txt -r requirements-compute.txt
     python skills/shared/pixel-error/1.0.0/example.py
     python -B scripts/check_generated.py
     python -B scripts/verify_capsule.py
     python -B scripts/check_navigation.py
+    python -B scripts/verify.py --scope offline
+    python -B -m unittest discover -s tests -v
 
-Structural and offline checks cover public hashes, entry declarations, and two offline examples. Navigation checks traverse Markdown links from both homepages and check every Skill version manifest, source entry, and guide. Live SDK integration, original simulator hosts, and full tasks require separate acceptance evidence.
+Structural and offline checks cover public hashes, entry declarations, pixel error and archive replay. The unit suite also runs synthetic-input examples for 27 computational Skills and mock-contract examples for 42 host-dependent Skills in regular and optimized modes, checking results, refusal boundaries, source digests and adapter module isolation. Navigation checks traverse Markdown links from both homepages and check every Skill version manifest, source entry, and guide. Live SDK integration, original simulator hosts, and full tasks require separate acceptance evidence.
 
 ## Agents and maintainers
 

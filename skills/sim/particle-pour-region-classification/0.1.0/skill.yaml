@@ -3,30 +3,30 @@
   "version": "0.1.0",
   "environment": "sim",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Classify particles inside the bottle or bowl in the source pouring scene",
   "description_zh": "将特定倾倒场景的颗粒按瓶内与碗内分类",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "particles, bottle_pose"
+    "particles: N×3 world particle positions (m); bottle_pose: 4×4 bottle-local-to-world rigid transform. Returns boolean masks."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Valid finite coordinates, orthogonal rotation and matching fixed bottle/bowl geometry; no explicit finite/shape validation in entry."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "local=(particles−t)@R; bottle local z strictly 0..0.107 m, radius interpolated at [.006,.025,.072,.092,.101] with [.022,.027,.025,.020,.019] m, radial distance<radius+.002.",
+    "Bowl centre world xy=[.204,.7] m, height=world_z−.7423 strictly .006...085 m; radius interpolated at [.008,.022,.052,.084] with [.027,.040,.060,.071] m; radial<radius and exclude bottle. Returns two length-N bool ndarrays (bottle,bowl).",
+    "Outside geometry returns false; incompatible shapes may raise NumPy shape/index errors; nonfinite input is not explicitly rejected."
   ],
   "dependencies": [
-    "json",
-    "numpy",
-    "pathlib",
+    "numpy==1.26.4",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -40,5 +40,19 @@
   "ownership": "original",
   "description_en": "Classify particles inside the bottle or bowl in the source pouring scene",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Five synthetic points: overlapping bottle/bowl point belongs to bottle, second to bowl, others outside/base/high all false; empty (0,3) gives two empty masks."
+    ],
+    "untested": [
+      "Actual PhysX particles, other assets/poses, dynamic contact, fluid reward and task success."
+    ]
+  },
+  "strengths": [
+    "Mutually exclusive classification for fixed geometry avoids double-counting."
+  ],
+  "limitations": [
+    "Empirical envelopes are scene-specific, not a general vessel model; no trajectory or original physics verification."
+  ]
 }

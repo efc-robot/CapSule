@@ -3,30 +3,29 @@
   "version": "0.1.0",
   "environment": "sim",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Compute tabletop clearance from vertices and object pose",
   "description_zh": "从物体顶点和姿态计算离桌净空",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "vertices, object_pose_env, env_origin, tabletop_world"
+    "vertices are rigid-body local N×3 points (m, instance scale baked once); object_pose_env environment-relative 4×4 pose; env_origin world translation 3-vector (m); tabletop_world world tabletop z (m)."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "T shape 4×4, origin length 3 finite; caller supplies nonempty finite vertices and correct transform. Source explicitly checks only T/origin, not all vertices or rotation rigidity."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Add origin to translation, world=vertices@R.T+t. First minimum-z index; return source_min_world_z_m, actual_tabletop_world_z_m, signed_source_clearance_m=min_z−tabletop, support_cached_vertex_index, support_world_point_m, source_pose_world, source_pose_input_frame, env_origin_world_translation, source_scale_already_baked=true, not_cooked_or_skin_clearance=true.",
+    "Invalid T/origin raises ValueError invalid_live_pose_frame; empty/malformed vertices may raise NumPy errors. Negative clearance is a diagnostic value."
   ],
   "dependencies": [
-    "copy",
-    "hashlib",
-    "numpy",
+    "numpy==1.26.4",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -40,5 +39,20 @@
   "ownership": "original",
   "description_en": "Compute tabletop clearance from vertices and object pose",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Nonzero origin yields lowest point [1,2.2,.78] m; tabletop .77/.79 gives +.01/−.01 m, length-2 origin rejected."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual USD vertex baking, cooked geometry, contact reports and support release."
+    ]
+  },
+  "strengths": [
+    "Explicit environment-relative/world frames and minimum-point evidence."
+  ],
+  "limitations": [
+    "Source geometry clearance only; no physical support, collision skin or payload inference."
+  ]
 }

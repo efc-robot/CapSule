@@ -1,11 +1,72 @@
 {
-  "scope": "structural",
+  "scope": "offline-mock-contract",
   "source": {
     "archive_path": "archive/source/table1000-sim/sim/isaaclab/contacts.py",
     "symbol": "Contacts",
     "public_sha256": "41a2270dc5afbd45ced05fce431641e330a1e04417752027574d87c70692cd3f",
     "superseded_public_sha256": "a61756e01e157e0603206e6c6343d080d0f9e8dfdd3988f90244a4d8a01a7c6d"
   },
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "runtime_verified": false,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/sim/isaac-contact-observer/0.1.0/example.py",
+    "python -B -O skills/sim/isaac-contact-observer/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch3_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Mock CPU subscriptions, t=.01 report −.002 m, t=.02 separation .001 m, interval [.01,.02], max penetration .002 m, impulse 4 N·s; unwatched ignored, read clears totals."
+  ],
+  "observed_output": {
+    "passed": true,
+    "interval": {
+      "pair": [
+        "robot.finger",
+        "table"
+      ],
+      "start": 0.01,
+      "phase": "start",
+      "max_penetration_m": 0.002,
+      "end": 0.02
+    },
+    "normal_impulse_ns": 4.0,
+    "unwatched_ignored": true,
+    "separated_closed": true
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "interval": {
+      "pair": [
+        "robot.finger",
+        "table"
+      ],
+      "start": 0.01,
+      "phase": "start",
+      "max_penetration_m": 0.002,
+      "end": 0.02
+    },
+    "normal_impulse_ns": 4.0,
+    "unwatched_ignored": true,
+    "separated_closed": true
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archive SHA-256 and manifest match; wrong digest rejected by capsule_loader.verified_source",
+    "Public entry rejected wrong manifest digest and restored archive module aliases, sys.path and bytecode setting"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+    "Actual CPU/GPU reports, tensor branch and multi-collider behavior."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

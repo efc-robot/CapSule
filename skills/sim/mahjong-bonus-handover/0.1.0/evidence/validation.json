@@ -1,11 +1,71 @@
 {
-  "scope": "structural",
+  "scope": "offline-mock-contract",
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_handover.py",
     "symbol": "run_handover",
     "public_sha256": "0e6c29fbfd5f7367ea63d7265000fc8275fbd344064e764a7386de7bb259489d",
     "superseded_public_sha256": "e8485378e0a4658f64fc6f64a6d3aa2234d69bc96f35873587e422e3607c6630"
   },
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "runtime_verified": false,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/sim/mahjong-bonus-handover/0.1.0/example.py",
+    "python -B -O skills/sim/mahjong-bonus-handover/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch3_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Actual 75-row prior with synthetic tool/object feedback,75 actions, ref466/certificate489, returns right_only_physical_carry_observed, counts_as_success=false; missing pickup provenance zero-action refusal."
+  ],
+  "observed_output": {
+    "passed": true,
+    "success": {
+      "status": "right_only_physical_carry_observed",
+      "actions": 75,
+      "reference_row": 466,
+      "verified_row": 489,
+      "counts_as_success": false
+    },
+    "rejected": "missing_pickup_fixed_reference_or_result"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "success": {
+      "status": "right_only_physical_carry_observed",
+      "actions": 75,
+      "reference_row": 466,
+      "verified_row": 489,
+      "counts_as_success": false
+    },
+    "rejected": "missing_pickup_fixed_reference_or_result"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archive SHA-256 and manifest match; wrong digest rejected by capsule_loader.verified_source",
+    "Public entry rejected wrong manifest digest and restored archive module aliases, sys.path and bytecode setting"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+    "Actual hold/dual contact, right-only load, real transfer and native task."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true,
+  "fixture_assets": {
+    "skills/sim/robodojo-mahjong/0.1.0/grasp_prior_380_415.npz": "3025c50b31c0b5e92612d5abd1eabccbf9ae53fc0b5507dbc3f614a19d2fbc60",
+    "skills/sim/robodojo-mahjong/0.1.0/handover_prior_415_490.npz": "e4d162867d650d8a73a331b08ed89beb8405dc75444ef07ef38d1d7a632dc4ae",
+    "skills/sim/robodojo-mahjong/0.1.0/validated_push_style.npz": "42a74e91c3467a5c3f11311204b52ebd6ce5509756ffffdafa862b3217235b26"
+  },
+  "fixture_components": [
+    "Actual published NPZ files verified without digest substitution",
+    "Synthetic enabled_collision_bounds.json, scene and robot feedback"
+  ]
 }

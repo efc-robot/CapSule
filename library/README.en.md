@@ -29,6 +29,8 @@ See how a task can combine and pin specific versions across levels. [Illustrativ
 
 The example input for `pixel-error@1.0.0` passed offline verification. `ex001-tower-real2sim-replay@0.1.0` is `partial`, with offline verification of 50 saved endpoints across three archived tracks. Run both checks with `python scripts/verify.py --scope offline`. [Pixel error evidence](../skills/shared/pixel-error/1.0.0/evidence/validation.json) · [Archive replay guide](../skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.en.md)
 
+Eleven shared plus sixteen real/sim computational Skills include bilingual contracts and synthetic-input examples, with `partial` / `offline-verified` status. Forty-two host-dependent Skills have offline mock contract examples and retain `experimental` / `adapter-required`. Install the development and compute requirements to run `python -B -m unittest discover -s tests -v`, including regular and optimized regression checks. See each version’s evidence for its scope.
+
 `experimental` marks an experimental version. Source path, entry symbol, and package structure checks cover only those specific items. Consult each version’s evidence for original runtime, hardware, and task-level verification. Entries marked `migration-target` track work still to be migrated.
 
 `capsule search`, `capsule inspect`, and `library.load` are proposed interfaces.

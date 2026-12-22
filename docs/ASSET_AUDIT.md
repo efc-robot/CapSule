@@ -12,7 +12,7 @@ This is an audit of the independent CapSule repository and located internal mate
 | SOP 图稿 / SOP artwork | 中英文 PNG 与 SVG | 已进入 `/docs/figures` 和 `/docs/site/assets` |
 | 官网 / Static site | 单文件 HTML、内容数据、风格与交互 | 位于 `docs/site/` |
 | 演示录像 / Showcase videos | 5 段仿真展示、4 段笔入笔筒、3 段搭塔展示与过程、仿真及真机颗粒倾倒 | 13 个文件，Git LFS；演示与逐例评测分开 |
-| 已验证范围 / Verified scopes | `pixel-error@1.0.0` 离线计算；`ex001-tower-real2sim-replay@0.1.0` 归档端点验证 | 已运行验证 |
+| 已验证范围 / Verified scopes | `pixel-error@1.0.0` 离线计算；`ex001-tower-real2sim-replay@0.1.0` 归档端点验证；27 个 Skill 合成输入计算、42 个宿主依赖 Skill 离线 Mock 契约 | 已运行对应范围验证 |
 | 实验性 Skills / Experimental Skills | 65/85 的真机、仿真与跨环境计算源码；当前共 92 个 Skill | 入口和来源已登记；实验性版本只完成语法、导入或最小试算，不能视为完整运行验收 |
 | 厂商 SDK 源码 / Vendor SDK source | 65 号单连接会话、取图、状态、轨迹反馈与录制；控制、运动、保护条件与执行后检查 | 已按两个实验性真机 Skill 保存；未连接设备，不包含厂商 SDK 二进制 |
 | 目录接口 / Catalog | 机器可读 Skill、Scene、Experience 状态 | 待迁移条目与已迁入条目分开 |
@@ -36,7 +36,7 @@ This is an audit of the independent CapSule repository and located internal mate
 
 ## 底层脚本检查结论 · Code findings
 
-1. 当前公开仓库中已完成离线验收示例的是 `pixel-error@1.0.0`。第一批实验性 Skill 已保存真实代码和接口，但 `runtime_verified: false`，须按各自完成范围解读。
+1. 公开仓库已完成 `pixel-error@1.0.0` 离线验收示例与 27 个 Skill 的合成输入计算示例，后者保持 partial。另 42 个宿主依赖 Skill 的离线 Mock 契约保持 experimental/adapter-required。各版本按证据范围解读。
 2. 内部仿真和真机脚本种类完整，但很多依赖特定运行时、配置文件、标定、设备控制会话或现场历史数据，不能原样复制成独立包。
 3. 原始 65 号资产包中的文档和部分资源包含内部计算信息、历史路径或作者元数据；需要生成公开版而非直接发布原件。
 4. 维护者确认当前收录的代码、机器人模型与研究资产均为原创，适用仓库主许可；早期研究谱系保留来源记录。

@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "environment": "real",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Validate camera and actuator timestamps with fault latching",
   "description_zh": "校验相机与执行器采样时间并锁存异常",
@@ -13,27 +13,22 @@
   ],
   "route": "source-adapter",
   "inputs": [
-    "see source constructor"
+    "call() constructs Readback; instance check(serial,mode_ok,stamps,now,recording,*,max_age=.30,max_skew=.10). serial must match the archived configured placeholder; mode_ok and recording must be True.",
+    "stamps has exactly head,depth,left,right,left_arm,right_arm,left_grip,right_grip; all stamps and now share the SDK clock, in seconds."
   ],
   "preconditions": [
-    "Use matching local calibration and the configured, supervised owner session for live calls."
+    "All times finite, source times >0; max(stamps)≤now, age≤max_age, spread≤max_skew; after first frame each stream strictly exceeds previous."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Success returns None, previous stores eight NumPy values and fault=False; check sets fault=True at entry and latches on failure, requiring a fresh instance after SDK revalidation.",
+    "ObservationFault (ValueError) distinguishes device/mode/recorder, missing streams, invalid time, stale/skew, repeated/regressing and latched faults; malformed types may raise type errors."
   ],
   "dependencies": [
-    "PIL",
-    "json",
-    "numpy",
-    "pathlib",
-    "robot",
-    "scipy.ndimage",
-    "scipy.spatial.transform",
-    "vision",
+    "numpy==1.26.4",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -47,5 +42,19 @@
   "ownership": "original",
   "description_en": "Validate camera and actuator timestamps with fault latching",
   "arm_count": 2,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Two synthetic eight-stream frames pass; repeated, subsequent frame after latch, age 0.4 s, future, missing stream and wrong identity are rejected."
+    ],
+    "untested": [
+      "Real SDK clocks, device binding, acquisition, physical synchronization, camera calibration and control."
+    ]
+  },
+  "strengths": [
+    "Per-stream strict increase and latched faults; isolated computation does not load archived robot calibration."
+  ],
+  "limitations": [
+    "Adapter loads only pinned SERIAL/STREAMS/ObservationFault/Readback definitions, avoiding missing robot/vision calibration; source identity is a placeholder, real station requires separately configured and verified identity."
+  ]
 }

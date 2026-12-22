@@ -11,24 +11,23 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "motion, label"
+    "topple_tile(motion,label): motion has env, tool() world link6 xyz(m),wxyz, move(goal,stage,spacing,deg); label resolved by layout; caller prepares closed hand and guard."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Finite read_pose, initial Yup<7°; style.template uses validated_push_style.npz source_object_pose/link6_world transformed relative to target, normalized planar forward, pre offset −.012 m forward/+ .008 m up."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "high=pre with z=max(tool_z,pre_z+.04), move high(.012m,6°), lower(.008m), precontact, all template waypoints; if measured 7<Yup<80° and30≤Zup<85°, at most ten .002 m forward extensions (step .0021 m,3°), stop once Zup<30°; retreat .05 m/back and .05 m/up, return None only when Zup<30°.",
+    "Nonupright ValueError expected upright tile; not faceup after retreat RuntimeError; Motion/resource errors propagate, optional CAP_REVEAL_ARM_AUDIT extension log."
   ],
   "dependencies": [
-    "motion",
-    "numpy",
-    "place",
-    "rightmost_target",
-    "style",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "PyYAML==6.0.1",
+    "bundled mahjong_cap sibling modules",
+    "RoboDojo single-environment robot/layout/reward host and action emitter"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -42,5 +41,21 @@
   "ownership": "original",
   "description_en": "Topple one standing tile from a guarded approach state",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Actual 26-point template and mock motion,30 moves (26 contact), mocked faceup feedback passes; duplicate call rejects nonupright."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual contact, partial-topple extension, hand and collision."
+    ]
+  },
+  "strengths": [
+    "Preserves original template, bounded extension and final observation gate."
+  ],
+  "limitations": [
+    "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+    "Archive lacks adjacent assets; example resolves published robodojo-mahjong NPZ by actual digest to archived names. Missing enabled_collision_bounds.json is substituted only with explicit synthetic bounds; real runtime requires actual asset data."
+  ]
 }

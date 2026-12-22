@@ -3,31 +3,31 @@
   "version": "0.1.0",
   "environment": "sim",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Classify tower continuation state from history and grip evidence",
   "description_zh": "从动作历史与夹持观测判断搭塔接续入口",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "history, grip_commands, scene, gripper, contact_neighborhood=0.0015, max_relative_translation=0.005, max_relative_angle_deg=5.0"
+    "classify_entry(history,grip_commands,scene,gripper,contact_neighborhood=.0015,max_relative_translation=.005,max_relative_angle_deg=5.). history frames tools[arm], objects[label]['pose'] world xyz(m),wxyz; grip_commands per arm [0,1]; scene[label]['vertices'] local convex vertices(m), gripper.parts.link7/link8.hull_vertices local hand geometry(m)."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Nonempty history, each grip in [0,1]; skip grip≥.7, otherwise local Y shift ±(−.01+.054×grip)m for link7/8. Caller supplies valid poses and geometry supporting convex hull."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "World convex-hull halfspace LP computes each finger/object margin(m)≥−contact_neighborhood; max historic inv(tool)@object translation/rotation relative to last frame within thresholds for candidate. Multiple matches ambiguous; two arms same object paired_held_candidate, one arm single, no association all open empty, else unresolved_closed_gripper.",
+    "Returns mode,arms_by_object,ambiguous,reports (arm/object/finger_margins_m/relative_translation_m/relative_angle_deg/contact_candidate/relative_motion_consistent),physical_hold_verified=false,scope,thresholds.",
+    "Empty history/invalid grip ValueError, LP failure or degenerate hull/pose errors propagate; ambiguity/unstable returns mode."
   ],
   "dependencies": [
-    "numpy",
-    "scipy.optimize",
-    "scipy.spatial",
-    "scipy.spatial.transform",
+    "numpy==1.26.4",
+    "scipy==1.13.1",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -41,5 +41,20 @@
   "ownership": "original",
   "description_en": "Classify tower continuation state from history and grip evidence",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Synthetic symmetric hulls and two frames yield paired/single/empty; historical relative drift .01m gives unresolved_closed_gripper; missing history rejected."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+      "Actual calibration, contact force, physical lift; Runtime.adopt_entry separately requires ≥2 genuine prefix states matching live state."
+    ]
+  },
+  "strengths": [
+    "Requires both finger geometry neighborhoods and relative-motion consistency, never asserts physical hold."
+  ],
+  "limitations": [
+    "Convex near-contact is no physical force/hold evidence; function itself only requires nonempty history."
+  ]
 }

@@ -1,11 +1,60 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
     "symbol": "validate_replay",
     "public_sha256": "8a5d6d0cdc86c7e402a421707d25446913c7669e353304bf049e42dd04ca6a04",
     "superseded_public_sha256": "78f3611941462d884c0cc7a92601a73fe304485bbeb78e6b0115b6952d81c1d2"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/sim/toast-screened-start-check/0.1.0/example.py",
+    "python -B -O skills/sim/toast-screened-start-check/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch3_offline.py -v"
+  ],
+  "test_input_summary": [
+    "current=.001, screened=0, first .02 returns .001/.019; drift .0011, first .051 and Failed reject."
+  ],
+  "observed_output": {
+    "passed": true,
+    "drift": 0.001,
+    "first_delta": 0.019,
+    "rejected": [
+      "live_screen_replay_start_mismatch",
+      "live_screen_replay_start_mismatch",
+      "live_screen_replay_invalid"
+    ]
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "drift": 0.001,
+    "first_delta": 0.019,
+    "rejected": [
+      "live_screen_replay_start_mismatch",
+      "live_screen_replay_start_mismatch",
+      "live_screen_replay_invalid"
+    ]
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archive SHA-256 and manifest match; wrong digest rejected by capsule_loader.verified_source",
+    "Public entry rejected wrong manifest digest and restored archive module aliases, sys.path and bytecode setting"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+    "Actual planning, collision, dynamic tracking and task."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

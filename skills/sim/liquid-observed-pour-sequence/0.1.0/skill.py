@@ -22,7 +22,14 @@ def load_entrypoint():
     loader = sys.modules[name]
     if Path(loader.__file__).resolve() != ROOT / 'scripts/capsule_loader.py':
         raise ImportError('Unexpected CapSule loader path')
-    return loader.pinned_entrypoint(SOURCE, PACKAGE_ROOT, MODULE, ENTRY, manifest['source']['public_sha256'])
+    host_modules = ROOT / 'archive/source/table1000-sim/experts/robodojo_tower'
+    def invoke(*args, **kwargs):
+        # Keep the archived entry checks active under -O. The motion adapter
+        # still requires an actual caller-provided environment and emitter.
+        with loader.pinned_module(SOURCE, PACKAGE_ROOT, MODULE, manifest['source']['public_sha256'],
+                                  import_roots=(host_modules,), optimize=0) as module:
+            return module.run(*args, **kwargs)
+    return invoke
 
 def call(*args, **kwargs):
     return load_entrypoint()(*args, **kwargs)

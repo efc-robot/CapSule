@@ -1,11 +1,120 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/legal_joint_representative.py",
     "symbol": "nearest_legal",
     "public_sha256": "8fd429c978ef8e6d8329fa6eba52fd734a3f6a0c116db3f639863c2ca7d49426",
     "superseded_public_sha256": "8083f4664d49508fb65b0eb7cdadd92685660785976ab5e91afd35292380c891"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/shared/joint-angle-legal-representative/0.1.0/example.py",
+    "python -B -O skills/shared/joint-angle-legal-representative/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_shared_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Mixed revolute/continuous/prismatic synthetic vectors yield [0.2,0.3,0.1], shifts [−1,+1,0], legal lower [−0.4,−0.6,0], upper [0.4,0.6,0.3], normalized delta [.05,.05,.05].",
+    "Reject empty intersection, no equivalent, out-of-range prismatic value, nonfinite joint and shape mismatch."
+  ],
+  "observed_output": {
+    "passed": true,
+    "result": [
+      0.2,
+      0.3,
+      0.1
+    ],
+    "shifts": [
+      -1,
+      1,
+      0
+    ],
+    "legal_lower": [
+      -0.4,
+      -0.6,
+      0.0
+    ],
+    "legal_upper": [
+      0.4,
+      0.6,
+      0.3
+    ],
+    "raw_delta": [
+      6.3331853072,
+      -6.2331853072,
+      0.05
+    ],
+    "normalized_delta": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "rejected": [
+      "Empty legal interval at joint 0",
+      "No legal equivalent at joint 0",
+      "No legal value at joint 2",
+      "Invalid joints or limits",
+      "Joint/limit shape mismatch"
+    ]
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "result": [
+      0.2,
+      0.3,
+      0.1
+    ],
+    "shifts": [
+      -1,
+      1,
+      0
+    ],
+    "legal_lower": [
+      -0.4,
+      -0.6,
+      0.0
+    ],
+    "legal_upper": [
+      0.4,
+      0.6,
+      0.3
+    ],
+    "raw_delta": [
+      6.3331853072,
+      -6.2331853072,
+      0.05
+    ],
+    "normalized_delta": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "rejected": [
+      "Empty legal interval at joint 0",
+      "No legal equivalent at joint 0",
+      "No legal value at joint 2",
+      "Invalid joints or limits",
+      "Joint/limit shape mismatch"
+    ]
+  },
+  "checks_passed": [
+    "Explicit numeric and structural checks in example.py",
+    "Normal and optimized execution both exit 0 with identical JSON output",
+    "Current archived source SHA-256 matches the manifest and evidence",
+    "Optimized adapter invocation restores pre-existing module aliases, sys.path and bytecode setting; mismatched source SHA-256 raises ValueError"
+  ],
+  "untested": [
+    "URDF/runtime_limits extraction from an actual Isaac host, actual device limits, continuous unbounded edge cases, IK/collision and trajectories."
+  ],
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

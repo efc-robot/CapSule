@@ -11,33 +11,24 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "ctx, arm"
+    "close_gripper(ctx,arm): ctx.solver(arm), host arm name, no gap parameter."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Valid context/solver and arm; original MotionSolver.close_gripper calls gripper(0.), .6 s control time,25 Hz."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "gap=0 m, positive-gap shortcut does not apply, sends 15 ctx.step({arm.name+'_gripper':[[0.]]}); returns None, trace records if enabled.",
+    "Host/arm errors propagate; no object/contact/load success acceptance."
   ],
   "dependencies": [
-    "dataclasses",
-    "numpy",
-    "table_1000.experts.audit.trace",
-    "table_1000.experts.context",
-    "table_1000.experts.skills.base",
-    "table_1000.experts.skills.chain",
-    "table_1000.experts.skills.common",
-    "table_1000.experts.skills.hold.frames",
-    "table_1000.experts.skills.hold.handover",
-    "table_1000.experts.skills.hold.pick",
-    "table_1000.experts.skills.hold.targets",
-    "table_1000.experts.skills.hold.thin",
-    "table_1000.experts.skills.place.strict",
-    "table_1000.experts.skills.push.motion",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "PyYAML==6.0.1",
+    "table_1000.experts native context, solver, skills, audit and planner (MPlib/Isaac host)",
+    "SciPy==1.13.1",
+    "mplib (native planner; runtime version follows host)"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -51,5 +42,20 @@
   "ownership": "original",
   "description_en": "Close the simulated gripper",
   "arm_count": 1,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Mock right receives 15 zero-gap commands; nonexistent arm KeyError."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual grip feedback/force, safety and trace."
+    ]
+  },
+  "strengths": [
+    "Fixed close target reuses original timed commands."
+  ],
+  "limitations": [
+    "Example uses digest-pinned actual public entry and selected MotionSolver/Base/Motion methods; native planner and physical ctx are stubs, trace=None."
+  ]
 }

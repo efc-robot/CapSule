@@ -11,33 +11,26 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "ctx, obj, part=None, *, arm=None, shape=None, offset=None, body=None, point=None, approach=None, then=None, max_angle=None"
+    "ctx: Table-1000 expert context; ctx.skills() exposes scene Skills and ctx.solver(arm) motion solver; arm, object/part/body names must match scene.",
+    "obj scene object name, optional part/body geometric component, shape/offset explicit geometry and body-relative rigid transform; world positions/heights in m, joints and angle parameters mostly rad.",
+    "grasp(ctx,obj,part=None,*,arm=None,shape=None,offset=None,body=None,point=None,approach=None,then=None,max_angle=None): point preferred world contact (m), approach world direction, then subsequent displacement(m), max_angle rad scalar/list."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "_target_attempts selects targets, ordinary whole-body frame first, explicit targets grouped; rim/container with no approach uses −Z, default angle15°. Native grasp rejects unprepared flat thin objects; reach, closure and physical hold measured."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "relaxed tries max_angle list in order on Unreachable, prioritizes Unmet; only no reachable grasp continues target group. Native Grasping.grasp tries candidates/pregrasp/closure/hold and returns arm,grasp,supports,finger_gap,regrasps,choice_s,tcp_object,closure_check etc.",
+    "Unreachable/Unmet for no grasp, ValueError for unprepared flat thin object; other planning/check errors propagate."
   ],
   "dependencies": [
-    "dataclasses",
-    "numpy",
-    "table_1000.experts.audit.trace",
-    "table_1000.experts.context",
-    "table_1000.experts.skills.base",
-    "table_1000.experts.skills.chain",
-    "table_1000.experts.skills.common",
-    "table_1000.experts.skills.hold.frames",
-    "table_1000.experts.skills.hold.handover",
-    "table_1000.experts.skills.hold.pick",
-    "table_1000.experts.skills.hold.targets",
-    "table_1000.experts.skills.hold.thin",
-    "table_1000.experts.skills.place.strict",
-    "table_1000.experts.skills.push.motion",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "PyYAML==6.0.1",
+    "mplib (native planner; source host version)",
+    "table_1000.experts context, solver, skills, audit and Isaac host"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -51,5 +44,21 @@
   "ownership": "original",
   "description_en": "Plan geometric grasp for a named object or part and check contact",
   "arm_count": 1,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Actual wrapper/relaxed with stub grasp refuses .1rad, accepts .3rad left; all angles refused propagates no reachable grasp."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+      "Real candidate geometry, IK, closure/contact and scene execution."
+    ]
+  },
+  "strengths": [
+    "Preserves angle ordering, target grouping and failure types."
+  ],
+  "limitations": [
+    "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+    "grasp action returns are stubbed; thin preparation and physical closure untested."
+  ]
 }

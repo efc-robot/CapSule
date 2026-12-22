@@ -1,11 +1,77 @@
 {
-  "scope": "structural",
+  "scope": "offline-mock-contract",
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/__init__.py",
     "symbol": "reveal_tiles",
     "public_sha256": "01f6246be473f656cf40d971ac66f9f4692aba1dd1251c47b6da9e9c8e690c23",
     "superseded_public_sha256": "83aa318d9226edd6c3bb40271a51af07e29b6e6cfb5c25afac62b0137345cdb4"
   },
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "runtime_verified": false,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/sim/mahjong-reveal-targets/0.1.0/example.py",
+    "python -B -O skills/sim/mahjong-reveal-targets/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch3_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Two synthetic targets one revealed/one upright, actual26-point prior and ideal host;91 actions,2 settle,8 close,order [mahjong0_0,mahjong0_1]; tilted nontarget zero-action refusal."
+  ],
+  "observed_output": {
+    "passed": true,
+    "success": {
+      "status": "revealed",
+      "order": [
+        "mahjong0_0",
+        "mahjong0_1"
+      ],
+      "actions": 91,
+      "close_actions": 8,
+      "settle_actions": 2
+    },
+    "rejected": "standing hand tile tilted: mahjong0_2"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "success": {
+      "status": "revealed",
+      "order": [
+        "mahjong0_0",
+        "mahjong0_1"
+      ],
+      "actions": 91,
+      "close_actions": 8,
+      "settle_actions": 2
+    },
+    "rejected": "standing hand tile tilted: mahjong0_2"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archive SHA-256 and manifest match; wrong digest rejected by capsule_loader.verified_source",
+    "Public entry rejected wrong manifest digest and restored archive module aliases, sys.path and bytecode setting"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+    "Actual matching, motion settling, physical toppling/collision and reward."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true,
+  "fixture_assets": {
+    "skills/sim/robodojo-mahjong/0.1.0/grasp_prior_380_415.npz": "3025c50b31c0b5e92612d5abd1eabccbf9ae53fc0b5507dbc3f614a19d2fbc60",
+    "skills/sim/robodojo-mahjong/0.1.0/handover_prior_415_490.npz": "e4d162867d650d8a73a331b08ed89beb8405dc75444ef07ef38d1d7a632dc4ae",
+    "skills/sim/robodojo-mahjong/0.1.0/validated_push_style.npz": "42a74e91c3467a5c3f11311204b52ebd6ce5509756ffffdafa862b3217235b26"
+  },
+  "fixture_components": [
+    "Actual published NPZ files verified without digest substitution",
+    "Synthetic enabled_collision_bounds.json, scene and robot feedback"
+  ]
 }

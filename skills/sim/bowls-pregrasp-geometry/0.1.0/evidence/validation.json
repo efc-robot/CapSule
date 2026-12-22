@@ -1,11 +1,114 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/approach_geometry.py",
     "symbol": "derive_pregrasp",
     "public_sha256": "9a2ec2d52f9341d32f4e485addd1c2eba5c5b78b0b9efb29517e5d2eefaff398",
     "superseded_public_sha256": "2a6e70d721e10024805493715b0ea4ad766cd2bbe0f3366eef4525bde6235f07"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/sim/bowls-pregrasp-geometry/0.1.0/example.py",
+    "python -B -O skills/sim/bowls-pregrasp-geometry/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch3_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic three bowls, three hand boxes and table: distance .060000001 m, z=.260000001 m, 12 separated endpoints; one link q-axis excursion .044 m increases retreat to .104000001 m; non-upward retreat and missing bowl rejected."
+  ],
+  "observed_output": {
+    "passed": true,
+    "pose": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.260000001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distance_m": 0.060000001,
+    "separated": 12,
+    "jaw_excursion_distance_m": 0.104000001,
+    "physical_safety_proven": false,
+    "rejected": [
+      "approach_does_not_retreat_upward",
+      "three_current_bowl_poses_required"
+    ]
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "pose": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.260000001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distance_m": 0.060000001,
+    "separated": 12,
+    "jaw_excursion_distance_m": 0.104000001,
+    "physical_safety_proven": false,
+    "rejected": [
+      "approach_does_not_retreat_upward",
+      "three_current_bowl_poses_required"
+    ]
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archive SHA-256 and manifest match; wrong digest rejected by capsule_loader.verified_source",
+    "Public entry rejected wrong manifest digest and restored archive module aliases, sys.path and bytecode setting"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+    "Actual hand cache, asset mesh, full robot chain and swept/contact behavior."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

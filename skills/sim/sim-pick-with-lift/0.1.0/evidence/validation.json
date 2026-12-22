@@ -1,11 +1,66 @@
 {
-  "scope": "structural",
+  "scope": "offline-mock-contract",
   "source": {
     "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
     "symbol": "pick",
     "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
     "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
   },
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "runtime_verified": false,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1",
+    "threadpoolctl": "3.5.0"
+  },
+  "commands": [
+    "python -B skills/sim/sim-pick-with-lift/0.1.0/example.py",
+    "python -B -O skills/sim/sim-pick-with-lift/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch4_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Actual Grasping.pick with stub grasp/lift_grasp, height=.06,base=false returns synthetic rise=.06; actual thin route rejects point override."
+  ],
+  "observed_output": {
+    "passed": true,
+    "arm": "left",
+    "rise_m": 0.06,
+    "rejected": "the thin-object pick route does not support point, approach or max_angle because preparation chooses its own grasp geometry; remove these arguments"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "arm": "left",
+    "rise_m": 0.06,
+    "rejected": "the thin-object pick route does not support point, approach or max_angle because preparation chooses its own grasp geometry; remove these arguments"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archived source SHA-256 matches manifest and evidence; wrong digest rejected by capsule_loader",
+    "Actual public entry wrong manifest digest rejected; module aliases, sys.path and bytecode setting restored"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+    "Actual proof lift, pad contact/lost hold, thin preparation and trajectory."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true,
+  "fixture_source_digests": {
+    "archive/source/table1000-sim/experts/solver.py": "fc043ddc748ecc78214c5686585bcdd3f59ecb44eaf39bf90ffc94d3dd2d4db9",
+    "archive/source/table1000-sim/experts/skills/base.py": "7e270066923c42d27e6bd3287a382452692b72db09cedd3c3505cb46ec4276c8",
+    "archive/source/table1000-sim/experts/skills/push/motion.py": "3c7d0f57d852b840916b7fc472bcf4d2da40ca30ca8054b3af48b085f39041d5",
+    "archive/source/table1000-sim/experts/skills/hold/frames.py": "a0633367cf757b95f091531e640aee0fea4500ddf02befb8da519d6c4a185cd9",
+    "archive/source/table1000-sim/experts/skills/hold/handover.py": "688f62ff526b7972fdb42d7bc7ebe842dc9063592ee4ec12edd28677d16bd35d",
+    "archive/source/table1000-sim/experts/skills/hold/pick.py": "531f67d7e0d4a6eefc8e92c1df2a2fc9ee25561acd7efa2585b654c842027aec",
+    "archive/source/table1000-sim/experts/skills/hold/thin.py": "83a4907c195b55324035f98f2342137ba0542e6218d8d3d775fa24fa6e921a8e",
+    "archive/source/table1000-sim/experts/skills/semantic.py": "721ce4e8ece4e3fff615aed8a4f3434ad25d0cdff2b50ed57a4b79c02d9e5222"
+  },
+  "fixture_components": [
+    "Native expert host/imports stubbed; selected archived methods loaded only after source digest verification; actual public wrapper uses trace=None"
+  ]
 }

@@ -10,7 +10,7 @@ Chinese: [README.md](README.md).
 | RoboDojo | Original worker runtime, SharedSkills, geometry and historical data | External dependencies not bundled in full |
 | EX001 vendor SDK | SDK 1.0.9 appears in archived run metadata; not imported here | Calling-layer sources only; no hardware connection |
 
-`environments/isaac-sim.constraints.txt` records upstream constraints. It is not a verified lock. Only archive replay and the `pixel-error` example have documented end-to-end offline evidence at this stage.
+`environments/isaac-sim.constraints.txt` records upstream constraints. It is not a verified lock. Archive replay, the `pixel-error` example, and synthetic-input computations for 27 Skills (11 shared, sixteen real/sim) have documented offline evidence with the pinned repository dependencies and partial maturity. Forty-two host-dependent Skills have offline mock contract examples and retain experimental/adapter-required status. Original planners, perception pipelines and hardware/simulation loops require separate evidence.
 
 Install development, structural and site check dependencies with `pip install -r requirements-dev.txt`. Offline geometry dependencies are in `requirements-compute.txt`. Isaac, RoboDojo and SDK still require approved external runtimes.
 

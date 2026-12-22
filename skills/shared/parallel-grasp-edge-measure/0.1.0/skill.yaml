@@ -3,31 +3,30 @@
   "version": "0.1.0",
   "environment": "shared",
   "level": "L0",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Measure opposing edges in a rectified image",
   "description_zh": "用整平图像测量平行夹持的一对边缘",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "image_bgr, mm_per_pixel, jaw_span_mm"
+    "image_bgr: OpenCV-compatible three-channel BGR top view (example uint8 H×W×3), image center equals projected tool center. Image +x follows jaw axis, +y follows image rows.",
+    "mm_per_pixel: positive finite metric scale in mm/px; jaw_span_mm: positive finite jaw span in mm."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Metric rectification and center alignment must already be correct. Candidate segments are near image vertical, projected segment length ≥20% jaw span. Opposing edges straddle origin, width ≤ jaw span, orientation difference ≤6°, shared overlap ≥max(half width,20% jaw span), overlap close to center."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Returns frozen ParallelEdges dataclass or None. Fields across_mm (normal midpoint offset), yaw_deg (negative mean atan(dx/dy)), width_mm (normal separation), shared_mm (overlap along edge), midpoint_mm (x,y relative tool center), normal (unit 2-vector in rectified image plane)."
   ],
   "dependencies": [
-    "cv2",
-    "dataclasses",
-    "itertools",
-    "numpy",
+    "numpy==1.26.4",
+    "opencv-python-headless==4.10.0.84",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -41,5 +40,19 @@
   "ownership": "original",
   "description_en": "Measure opposing edges in a rectified image",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Synthetic 200×240 BGR centered rectangle 80×140 px at .5 mm/px, jaw span 60 mm: width≈40 mm, overlap≈70 mm, near-zero midpoint/yaw; blank and 30 mm span return None; zero scale rejected."
+    ],
+    "untested": [
+      "Real object images, occlusion, reflections, clutter, rotated/ambiguous edge combinations beyond the fixture, metric calibration, closed-loop grasp, true/sim load success."
+    ]
+  },
+  "strengths": [
+    "Uses luminance and chroma line segments, no assumed object width, rejects ambiguous high-scoring alternatives."
+  ],
+  "limitations": [
+    "Local visible-section geometry only, no depth estimation or world-frame conversion, no actuation. Image and scale quality are caller responsibility."
+  ]
 }

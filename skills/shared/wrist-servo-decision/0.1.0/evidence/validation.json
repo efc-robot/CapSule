@@ -1,11 +1,220 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
     "symbol": "plan",
     "public_sha256": "773b5434ced428584c5a8a116253d1c175f9c87663774e1f51d6d02ccef231d9",
     "superseded_public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/shared/wrist-servo-decision/0.1.0/example.py",
+    "python -B -O skills/shared/wrist-servo-decision/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_shared_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic centered low height gives close; heights [20,18] yield down [−3,−1.6] mm; tilted/off-center left servo limited to dx=1 mm and tilt [.034,−.02] rad.",
+    "One small gap with clear left direction yields recover [−1.5,0] dx, [1.5,0] dz; both small yields reobserve/unclear."
+  ],
+  "observed_output": {
+    "passed": true,
+    "decisions": {
+      "close": {
+        "stage": "close",
+        "dx_mm": [
+          0.0,
+          0.0
+        ],
+        "dz_mm": [
+          0.0,
+          0.0
+        ],
+        "tilt_rad": [
+          0.0,
+          0.0
+        ],
+        "kind": null,
+        "note": ""
+      },
+      "down": {
+        "stage": "down",
+        "dx_mm": [
+          0.0,
+          0.0
+        ],
+        "dz_mm": [
+          -3.0,
+          -1.6000000000000014
+        ],
+        "tilt_rad": [
+          0.0,
+          0.0
+        ],
+        "kind": null,
+        "note": ""
+      },
+      "servo": {
+        "stage": "servo",
+        "dx_mm": [
+          1.0,
+          0.0
+        ],
+        "dz_mm": [
+          0.0,
+          0.0
+        ],
+        "tilt_rad": [
+          0.034,
+          -0.02
+        ],
+        "kind": "gap_small",
+        "note": "left correction trimmed to 1.00mm"
+      },
+      "recover": {
+        "stage": "recover",
+        "dx_mm": [
+          -1.5,
+          0.0
+        ],
+        "dz_mm": [
+          1.5,
+          0.0
+        ],
+        "tilt_rad": [
+          0.0,
+          0.0
+        ],
+        "kind": "gap_small",
+        "note": "left gap 5.0px"
+      },
+      "unclear": {
+        "stage": "reobserve",
+        "dx_mm": [
+          0.0,
+          0.0
+        ],
+        "dz_mm": [
+          0.0,
+          0.0
+        ],
+        "tilt_rad": [
+          0.0,
+          0.0
+        ],
+        "kind": "unclear",
+        "note": "gap direction unresolved"
+      }
+    }
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "decisions": {
+      "close": {
+        "stage": "close",
+        "dx_mm": [
+          0.0,
+          0.0
+        ],
+        "dz_mm": [
+          0.0,
+          0.0
+        ],
+        "tilt_rad": [
+          0.0,
+          0.0
+        ],
+        "kind": null,
+        "note": ""
+      },
+      "down": {
+        "stage": "down",
+        "dx_mm": [
+          0.0,
+          0.0
+        ],
+        "dz_mm": [
+          -3.0,
+          -1.6000000000000014
+        ],
+        "tilt_rad": [
+          0.0,
+          0.0
+        ],
+        "kind": null,
+        "note": ""
+      },
+      "servo": {
+        "stage": "servo",
+        "dx_mm": [
+          1.0,
+          0.0
+        ],
+        "dz_mm": [
+          0.0,
+          0.0
+        ],
+        "tilt_rad": [
+          0.034,
+          -0.02
+        ],
+        "kind": "gap_small",
+        "note": "left correction trimmed to 1.00mm"
+      },
+      "recover": {
+        "stage": "recover",
+        "dx_mm": [
+          -1.5,
+          0.0
+        ],
+        "dz_mm": [
+          1.5,
+          0.0
+        ],
+        "tilt_rad": [
+          0.0,
+          0.0
+        ],
+        "kind": "gap_small",
+        "note": "left gap 5.0px"
+      },
+      "unclear": {
+        "stage": "reobserve",
+        "dx_mm": [
+          0.0,
+          0.0
+        ],
+        "dz_mm": [
+          0.0,
+          0.0
+        ],
+        "tilt_rad": [
+          0.0,
+          0.0
+        ],
+        "kind": "unclear",
+        "note": "gap direction unresolved"
+      }
+    }
+  },
+  "checks_passed": [
+    "Explicit numeric and structural checks in example.py",
+    "Normal and optimized execution both exit 0 with identical JSON output",
+    "Current archived source SHA-256 matches the manifest and evidence",
+    "Optimized adapter invocation restores pre-existing module aliases, sys.path and bytecode setting; mismatched source SHA-256 raises ValueError"
+  ],
+  "untested": [
+    "Native wrist image/edge acquisition, actual Reading-to-controller integration, closed-loop recovery/run, arm kinematics/collision/forces and real/sim grasp."
+  ],
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

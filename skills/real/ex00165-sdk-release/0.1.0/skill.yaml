@@ -13,21 +13,25 @@
   ],
   "route": "guarded-session",
   "inputs": [
-    "owner, *args, **kwargs"
+    "owner: bound SolClient (or equivalent contract object), whose _call attaches session, calls the local owner service and returns answer['result']; this package delegates its named method.",
+    "call(owner) takes no extra arguments; op=release."
   ],
   "preconditions": [
-    "Use matching local calibration and the configured, supervised owner session for live calls."
+    "Live use requires a compatible supervised single local owner session; the client creates no vendor SDK, retry or heartbeat.",
+    "Original service requires no busy stage, motion.used=False, take=None, controller=None, no fault, passing owner.checked() and observed mode UNSET."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Service returns {'exiting':True}, sets release_requested, and journals passive_client_exit; no physical-stop confirmation.",
+    "False answer['ok'] raises original client Fault (RuntimeError); transport/field errors propagate. The delegating adapter adds no service-side checks.",
+    "Non-idle/armed owner rejects with not an idle never-armed session; an already set mode rejects with SDK mode set."
   ],
   "dependencies": [
-    "configured original EX001 owner client and Unix socket"
+    "configured original EX001 owner client and private Unix socket"
   ],
   "skill_dependencies": [
     "real/ex00165-sdk-session@0.1.0"
   ],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -41,5 +45,20 @@
   "ownership": "original",
   "description_en": "Release an unarmed session through protection checks",
   "arm_count": 2,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Synthetic recording and armed states each refuse; idle never-armed reply exiting=true, release/session checked."
+    ],
+    "untested": [
+      "Real SDK, Unix socket, server implementation, station identity, recording, feedback and motion.",
+      "Process exit, physical mode/recording state and stopping."
+    ]
+  },
+  "strengths": [
+    "Reuses the specific owner method and session protocol without direct vendor API access."
+  ],
+  "limitations": [
+    "Offline example uses the actual digest-pinned archived client and an in-memory transport stub; owner refusals are stub replies, actual owner/SDK are not run."
+  ]
 }

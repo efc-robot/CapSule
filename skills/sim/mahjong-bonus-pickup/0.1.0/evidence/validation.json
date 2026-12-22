@@ -1,11 +1,71 @@
 {
-  "scope": "structural",
+  "scope": "offline-mock-contract",
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_pickup.py",
     "symbol": "run_bonus",
     "public_sha256": "cec109e1e6dd68fadb913cdc0f6936a929d38ff54ae7467990033cea43936d67",
     "superseded_public_sha256": "87c672489bcd4bb4cb3bc45c25ded70c4cd26341e3c57f1cbbb434115d66acf2"
   },
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "runtime_verified": false,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/sim/mahjong-bonus-pickup/0.1.0/example.py",
+    "python -B -O skills/sim/mahjong-bonus-pickup/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch3_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Actual 35-row prior with synthetic same-job/ideal IK/object-following,72 actions, native_end172, row397 ref, returns bonus_pickup_lift_observed with counts_as_success=false; wrong case refuses with zero actions."
+  ],
+  "observed_output": {
+    "passed": true,
+    "success": {
+      "status": "bonus_pickup_lift_observed",
+      "actions": 72,
+      "native_end": 172,
+      "reference_row": 397,
+      "counts_as_success": false
+    },
+    "rejected": "same_job_case_mismatch"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "success": {
+      "status": "bonus_pickup_lift_observed",
+      "actions": 72,
+      "native_end": 172,
+      "reference_row": 397,
+      "counts_as_success": false
+    },
+    "rejected": "same_job_case_mismatch"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archive SHA-256 and manifest match; wrong digest rejected by capsule_loader.verified_source",
+    "Public entry rejected wrong manifest digest and restored archive module aliases, sys.path and bytecode setting"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+    "Real grasp, asset equivalence, dual-arm clearance, native reward and handover."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true,
+  "fixture_assets": {
+    "skills/sim/robodojo-mahjong/0.1.0/grasp_prior_380_415.npz": "3025c50b31c0b5e92612d5abd1eabccbf9ae53fc0b5507dbc3f614a19d2fbc60",
+    "skills/sim/robodojo-mahjong/0.1.0/handover_prior_415_490.npz": "e4d162867d650d8a73a331b08ed89beb8405dc75444ef07ef38d1d7a632dc4ae",
+    "skills/sim/robodojo-mahjong/0.1.0/validated_push_style.npz": "42a74e91c3467a5c3f11311204b52ebd6ce5509756ffffdafa862b3217235b26"
+  },
+  "fixture_components": [
+    "Actual published NPZ files verified without digest substitution",
+    "Synthetic enabled_collision_bounds.json, scene and robot feedback"
+  ]
 }

@@ -1,11 +1,67 @@
 {
-  "scope": "structural",
+  "scope": "offline-mock-contract",
   "source": {
     "archive_path": "archive/source/65-real/sdk65_sol_client.py",
     "symbol": "SolClient",
     "public_sha256": "4338774cac82e83c229259a93828fcc68688de8b49a8a30522e8cd915a77d439",
     "superseded_public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
   },
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "runtime_verified": false,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/real/ex00165-sdk-session/0.1.0/example.py",
+    "python -B -O skills/real/ex00165-sdk-session/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch2_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Actual client with stub import configuration/transport binds synthetic-session, generation [1,2]; placeholder, wrong identity and no reply reject, identity rejection issues no request."
+  ],
+  "observed_output": {
+    "passed": true,
+    "session": "synthetic-session",
+    "generation": [
+      1,
+      2
+    ],
+    "rejected": [
+      "Set the local expected device identity",
+      "Owner client configured identity mismatch",
+      "no reply"
+    ]
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "session": "synthetic-session",
+    "generation": [
+      1,
+      2
+    ],
+    "rejected": [
+      "Set the local expected device identity",
+      "Owner client configured identity mismatch",
+      "no reply"
+    ]
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Normal and optimized exit 0 with identical JSON",
+    "Current source digest matches the manifest; wrong digest rejected by capsule_loader.verified_source",
+    "Optimized example preserves occupied source aliases and import path; wrong manifest source digest refuses before execution"
+  ],
+  "untested": [
+    "Real SDK, Unix socket, server implementation, station identity, recording, feedback and motion.",
+    "Approved site configuration, actual source binding/calibration and owner process lifecycle."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

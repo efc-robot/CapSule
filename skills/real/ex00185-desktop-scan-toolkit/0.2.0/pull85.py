@@ -1,9 +1,9 @@
 from pathlib import Path
-import hashlib,json,sys,subprocess
+import hashlib,json,sys,subprocess,os
 exec(Path(__file__).with_name('check85.py').read_text().split("try:\n save")[0])
 id='run85-20261219-034502'
-folder='CONFIGURE_SITE_RUN_ROOT/'+id+'/'
-assert run('hostname')[0].strip()==b'CONFIGURE_SITE_HOST'
+folder=os.environ['CAPSULE_EX001_RUN_ROOT'].rstrip('/')+'/'+id+'/'
+assert run('hostname')[0].strip()==os.environ['CAPSULE_EX001_HOST'].encode()
 try:
  for cam in ['head','left','right']:
   path=out/(id+'-'+cam+'.mjpg');src=folder+cam+'.mjpg'

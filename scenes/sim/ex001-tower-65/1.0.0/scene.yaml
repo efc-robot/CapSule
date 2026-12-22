@@ -8,13 +8,27 @@ models:
   gripper_bundle: models/ex001-g-gripper-usd.tgz
   usd_entry: usd_model/ex65.usd
   configuration: usd_model/configuration
+  bundle_sha256: 8f2f2277eb7e378f5a7bd2a4c24d9d32af7b383851b1f1d71cfe313d09fd621f
+  urdf_status: reference-only; external mesh resources not included
 replay:
   scene: replay/scene.xml
-  tracks: [replay/track1.json, replay/track2.json, replay/track3.json]
+  tracks:
+  - replay/track1.json
+  - replay/track2.json
+  - replay/track3.json
   isaac: replay/isaac
   physical_comparison: replay/ab
+  track_data:
+  - replay/track1.npz
+  - replay/track2.npz
+  - replay/track3.npz
 related_skills:
-  - skills/sim/ex00165-kinematics-planning/0.1.0
-  - skills/real/ex00165-align-worker/0.1.0
-  - skills/shared/ray-pose-estimation/0.1.0
-license_note: Owner-authorized technical snapshot; original notices apply.
+- skills/sim/ex00165-kinematics-planning/0.1.0
+- skills/real/ex00165-align-worker/0.1.0
+- skills/shared/ray-pose-estimation/0.1.0
+- skills/sim/ex001-tower-real2sim-replay/0.1.0
+title_zh: EX001 65 号双臂搭塔仿真
+platforms:
+- ex001
+arm_count: 2
+license: PolyForm-Noncommercial-1.0.0

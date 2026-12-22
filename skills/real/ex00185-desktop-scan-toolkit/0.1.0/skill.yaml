@@ -7,7 +7,9 @@
   "runtime_verified": false,
   "entrypoint": "skill.py:run_approach",
   "description": "EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out.",
-  "platforms": [],
+  "platforms": [
+    "ex001"
+  ],
   "inputs": [],
   "preconditions": [
     "Replace CONFIGURE_DEVICE_IDENTITY with a locally held value for the intended platform",
@@ -15,7 +17,10 @@
     "Verify identity, current state, and protection before live use"
   ],
   "postconditions": [],
-  "dependencies": [],
+  "dependencies": [
+    "numpy",
+    "bundled/local module: openpath85"
+  ],
   "coverage": {
     "verified": [],
     "untested": [
@@ -36,5 +41,12 @@
     "origin": "85 desktop scan archive; filtered source",
     "source_commit": null,
     "source_sha256": null
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out.",
+  "description_zh": "EX001 85 桌面扫描与操作源码，覆盖几何、腕部拟合、接近、净空、夹持和观测。",
+  "arm_count": 2,
+  "execution_status": "adapter-required",
+  "skill_dependencies": []
 }

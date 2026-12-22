@@ -20,3 +20,5 @@ python scripts/verify.py --scope offline
 ```
 
 `environments/isaac-sim.constraints.txt` 是来源约束记录，不是已验证的环境锁。当前能够以仓库内固定依赖直接重建并验证的是离线归档回放和 `pixel-error` 离线示例。
+
+开发/结构/站点验证依赖：`pip install -r requirements-dev.txt`；离线几何计算可安装 `requirements-compute.txt`。Isaac、RoboDojo 与 SDK 仍依赖批准的外部运行时。

@@ -20,7 +20,8 @@
     "Returns the source result or raises its failure."
   ],
   "dependencies": [
-    "numpy"
+    "numpy",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -32,5 +33,10 @@
     "symbol": "choose_continuous_candidate",
     "public_sha256": "03e54939de644224dd67b38017559cef4aa7f960ae0ae825bce3b635f762827e",
     "superseded_public_sha256": "d61969d6d46bbd43889232145f48c523171ba99f5e22051d6bc3b93b5087c3f6"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Choose a continuous joint candidate among IK solutions",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

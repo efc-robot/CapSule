@@ -32,5 +32,10 @@
     "symbol": "depth_image",
     "public_sha256": "f28f7709ad9b07bebec0966ebba4b2be5b09eabcd8ea627f219badb92d28d32d",
     "superseded_public_sha256": "d4d44da2b86ff86db46a00129fca0b1e17d7d26af5fb563ab5a172115a5380dd"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Convert a simulated depth array into a preview image",
+  "arm_count": null,
+  "execution_status": "source-only"
 }

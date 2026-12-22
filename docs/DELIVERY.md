@@ -21,7 +21,7 @@ Code-as-Policy Sim–Real Units with Loop-verified Evidence
 
 ## 仓库内容
 
-源码 Library 有 728 条来源记录、684 个不同原始摘要、44 个重复副本。公开归档实际包含 724 份 Python 源码和 4 份说明占位页。167 条来源记录经过现场配置脱敏。修正公开摘要后，149 个原始源码摘要可关联至 89 个 Skill ID。每份源码保留来源、原始和公开哈希、导入依赖、摘要、版本和关联技能。
+源码 Library 有 728 条来源记录、684 个不同原始摘要、44 个重复副本。公开归档实际包含 724 份 Python 源码和 4 份说明占位页。177 条来源记录经过现场配置脱敏。修正公开摘要后，149 个原始源码摘要可关联至 89 个 Skill ID。每份源码保留来源、原始和公开哈希、导入依赖、摘要、版本和关联技能。
 
 Skill 分布包括 EX001 会话与观测、动作审核和结果读取、腕部感知、几何和运动规划、证据校验、仿真抓放与交接、搭塔、麻将、倾倒、叠碗、吐司、叠衣及鸡蛋任务来源。完整名称及版本见下表。
 
@@ -63,7 +63,7 @@ pixel-error@1.0.0 通过数值示例。ex001-tower-real2sim-replay@0.1.0 的三�
 
 双语入口文件已建立，部分中文清单和说明仍有英文内容，部分英文目录仍有中文来源描述。Scene 与 Experience 的 Markdown 目录保留早期待整理方向。逐页双语校对和更深的能力提炼尚未全部完成。
 
-上次交付为了清理设备身份，直接修改了已发布 0.1.0 包的内容，构成对既定不可变规则的一次例外。历史 Git 提交仍可回查，当前目录脱敏没有清除历史提交中的旧标识。四个登录相关原件只保留公开说明页。Table-1000 上游许可仍待确认，CapSule 自有许可无法替代上游授权。
+上次交付为了清理设备身份，直接修改了已发布 0.1.0 包的内容，构成对既定不可变规则的一次例外。历史 Git 提交仍可回查，当前目录脱敏没有清除历史提交中的旧标识。四个登录相关原件只保留公开说明页。维护者已确认本仓库收录代码及资产均为原创，采用主许可并逐项标注。
 
 ## 本轮复核修正
 
@@ -145,3 +145,5 @@ pixel-error@1.0.0 通过数值示例。ex001-tower-real2sim-replay@0.1.0 的三�
 | sim | tower-structure-strategy | 0.1.0 | L3 | [manifest](../skills/sim/tower-structure-strategy/0.1.0/skill.yaml) |
 | sim | tower-support-contact | 0.1.0 | L1 | [manifest](../skills/sim/tower-support-contact/0.1.0/skill.yaml) |
 | sim | tower-withdraw-after-release | 0.1.0 | L2 | [manifest](../skills/sim/tower-withdraw-after-release/0.1.0/skill.yaml) |
+
+本轮更正：三份 Scene summary.json 原始摘要对应无末尾换行版本，6d6604b 增加末尾换行，数值内容一致，公开摘要已同步修正。当前树再次脱敏并重新发布模型快照；历史未重写。验证器已增加强制清单、依赖、证据、反向测试和 Scene 摘要校验。

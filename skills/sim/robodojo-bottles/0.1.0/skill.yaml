@@ -5,24 +5,36 @@ environment: sim
 status: experimental
 runtime_verified: false
 entrypoint: skill.py:acquire
-description: "Simulation bottle pickup, handover, carry and placement sources for the declared original scenario."
+description: Simulation bottle pickup, handover, carry and placement sources for the
+  declared original scenario.
 platforms: []
 inputs: []
 preconditions:
-  - original runtime and dependencies declared in SKILL.md
+- original runtime and dependencies declared in SKILL.md
 postconditions: []
-dependencies: []
+dependencies:
+- numpy
+- scipy
+- 'original host module: tower_cap'
 coverage:
   verified: []
   untested:
-    - full original runtime
+  - full original runtime
 strengths:
-  - source preserved with route and version
+- source preserved with route and version
 limitations:
-  - "Host runtime and historical reference data are required."
+- Host runtime and historical reference data are required.
 evidence:
-  - evidence/validation.json
+- evidence/validation.json
 source:
-  origin: "upstream worker_skills/bottles"
+  origin: upstream worker_skills/bottles
   source_commit: null
   source_sha256: null
+license: PolyForm-Noncommercial-1.0.0
+ownership: original
+description_en: Simulation bottle pickup, handover, carry and placement sources for
+  the declared original scenario.
+description_zh: 仿真瓶子抓取、交接、搬运和放置源码。
+arm_count: null
+execution_status: source-only
+skill_dependencies: []

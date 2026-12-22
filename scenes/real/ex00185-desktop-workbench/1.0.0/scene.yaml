@@ -1,0 +1,12 @@
+id: ex00185-desktop-workbench
+version: 1.0.0
+environment: real
+status: setup-reference
+runtime_verified: false
+title: EX001 85 desktop workbench
+title_zh: EX001 85 号桌面工作台
+platforms: [ex001]
+arm_count: 2
+license: PolyForm-Noncommercial-1.0.0
+related_skills:
+  - skills/real/ex00185-desktop-scan-toolkit/0.2.0

@@ -1,41 +1,70 @@
+<div align="center">
+
 # CapSule
 
-## Code-as-Policy Sim–Real Units with Loop-verified Evidence
+**Code-as-Policy Sim–Real Units with Loop-verified Evidence**
 
-**CapSule 是面向机器人研究与工程开发的可执行技能共享基石。**
+面向机器人研究与工程开发的可执行技能共享基石。
 
-CapSule 让实验室成员及其 AI Agent 能够检索、调用、组合、验证和扩展机器人 Skill。Skill 是不同封装粒度的脚本和代码模块。Scene 提供可复用的物理和操作环境。Experience 记录技能何时有效、怎样迁移以及证据支持到哪里。
+**从 0 开始，滚雪球构建机器人环境的原子基石。**
 
-![CapSule 机器人技能研发 SOP](docs/figures/sop-zh.png)
+[在线站点](https://leftseinem.github.io/CapSule/) · [English](README.en.md) · [能力库](library/README.md) · [研发 SOP](docs/SOP.md) · [参与贡献](CONTRIBUTING.md)
 
-英文首页见 [English README](README.en.md)。仓库入口页仍可从 [README.md](README.md) 进入。
+[![CapSule 研发闭环](docs/figures/sop-zh.png)](docs/SOP.md)
 
-65 号仿真模型、场景数据与回放证据已作为 [EX001 技术快照 Scene](scenes/sim/ex001-tower-65/1.0.0/SCENE.md) 公开；65、85 的第一批脚本已按实验性 Skill 迁入。详见 [Skill 目录](library/skills.md) 与 [资产清单](docs/assets/ex001-65-simulation.md)。
+</div>
 
-## 快速入口
+## 从已有能力开始
 
-| 需求 | 入口 |
-| --- | --- |
-| 浏览全部能力 | [Library](library/README.md) |
-| 了解体系架构 | [架构说明](docs/ARCHITECTURE.md) |
-| 查看研发 SOP | [SOP](docs/SOP.md) |
-| 新增或升级 Skill | [贡献指南](CONTRIBUTING.md) |
-| 让 Agent 读取仓库规则 | [AGENTS.md](AGENTS.md) |
+| Skill | Scene | Experience | Infrastructure |
+| --- | --- | --- | --- |
+| 查找原语、局部技能、组合和任务脚本 | 查找可复用的仿真场景和真机布置 | 查看验证证据、迁移方法和适用范围 | 检索归档基础设施源码 |
+| [技能目录](library/skills.md) | [场景目录](library/scenes.md) | [经验目录](library/experience.md) | [基础设施源码分类](library/infrastructure-assets.md) |
 
-## 三类基础资产
+### Skill 怎么设计
 
-Skill 是唯一的可执行资产类型。它可以是底层脚本、局部操作、组合流程或完整任务。L0–L4 用于描述封装层次，具体任务可以按需要选择不同粒度。
+一个 Skill 版本围绕可复用的能力和调用入口封装，可以包含多个源码文件。L0–L4 从底层原语覆盖到系统编排。高层脚本按任务需要跨层组合，并锁定依赖的具体版本。仿真和真机分别登记实现与证据。[架构说明](docs/ARCHITECTURE.md) · [笔入笔筒调用树示意](docs/SKILL_TREE.md)
 
-Scene 描述 Skill 所处的仿真或真机环境，包括资产、标定、初态、设备配置和场景证据。
+源码归档收录 728 条来源记录，按原始 SHA-256 去重得到 684 项源码资产。历史实现、诊断和辅助文件可从源码索引追溯，其中尚未直接关联 Skill 的源码另按用途分类，供检索与后续开发。[Skill 目录数据](library/catalog.json) · [源码资产索引](library/source-assets.md) · [基础设施源码分类](library/infrastructure-assets.md)
 
-Experience 以 Markdown 保存经验，关联 Skill 和 Scene，记录观察、决策、失败原因、迁移条件和证据。
+## 跑一个离线示例
 
-仿真 Skill 与真机 Skill 分别实现、分别验证。Table-1000 是早期仿真资产和操作方法迭代的重要来源，CapSule 保持自己的目录、入口、版本和协作规则。
+仅需代码与离线验证时，可以跳过 LFS 视频下载：
 
-## 版本和 Fork
+```sh
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/efc-robot/CapSule.git
+cd CapSule
+python -m pip install -r requirements-replay.txt
+```
 
-已发布版本不可修改。修改通过新增版本完成，例如从 1.0.0 新建 1.1.0。独立研究、不同机器人路线或长期团队开发可以使用 Fork，成熟成果通过 PR 回到主仓库。
+需要完整证据摘要验证或观看视频时运行 `git lfs pull`。开发与 CI 依赖见 `requirements-dev.txt`，离线几何计算依赖见 `requirements-compute.txt`。
 
-## 许可
+    python skills/shared/pixel-error/1.0.0/example.py
 
-CapSule 自有源码和 Skill 采用 PolyForm Noncommercial 1.0.0，文档与 Experience 在适用范围内采用 CC BY-NC 4.0。第三方代码、资产、模型和数据继续遵循各自原始许可。见 LICENSE 和 NOTICE。
+`pixel-error@1.0.0` 的示例输入已通过离线验证。示例计算目标和夹爪之间的图像像素误差。[源码](skills/shared/pixel-error/1.0.0/skill.py) · [验证记录](skills/shared/pixel-error/1.0.0/evidence/validation.json)
+
+### 复现 65 号归档回放
+
+在 Python 3.12 环境安装 `pip install -r requirements-replay.txt`，然后运行：
+
+```text
+python skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py --verify
+```
+
+验证模式读取独立 Scene 的归档轨迹，核对三组共 50 个保存端点。它不需要 Isaac Sim、GPU 或真机连接。交互回放命令与验证边界见 [回放 Skill](skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md)。
+
+## 研究案例与协作
+
+[案例与素材索引](docs/CASES.md) · [65 号仿真资产清单](docs/assets/ex001-65-simulation.md) · [公开资产与脚本审查](docs/ASSET_AUDIT.md) · [静态站点源码](docs/site/index.html) · [Agent 指南](AGENTS.md)
+
+运行边界：[平台矩阵](platforms/README.md) · [环境与依赖](environments/README.md) · [源码归档与检索](library/source-assets.md)。离线可验证入口：`python scripts/verify.py --scope offline`。
+
+回放也是资产：[回放如何组织](docs/REPLAYS.md) · [65 号归档回放经验](experience/real2sim/ex001-tower-archive-replay.md)。
+
+65 号仿真模型、场景、轨迹与回放数据已作为 [EX001 技术快照 Scene](scenes/sim/ex001-tower-65/1.0.0/SCENE.md) 公开。65、85 相关的运动学、定位、对齐、几何与倾倒实现已收录实验版本。实验版本的运行环境、依赖和已验证范围以各版本清单为准，原仿真宿主和真机端到端验证仍需单独记录。[Skill 目录](library/skills.md)
+
+同一路线的改动通过新版本发布。独立路线使用新 Skill ID，独立研究可使用 Fork。已有版本继续保留，由维护者审核 PR 并更新推荐版本。
+
+CapSule 独立建设，维护者确认收录代码与资产均为原创。感谢 Table-1000 提供早期研究思路。源码、Skill、模型与研究资产采用 PolyForm Noncommercial 1.0.0，适用文档与媒体采用 CC BY-NC 4.0。[许可](LICENSE) · [来源](NOTICE)
+
+[完整交付汇报与验证边界](docs/DELIVERY.md)

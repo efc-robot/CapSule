@@ -1,0 +1,26 @@
+name: Validate CapSule
+on:
+  pull_request:
+  push:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -B scripts/check_generated.py
+      - run: python -B scripts/verify_capsule.py
+      - run: python -B -m unittest discover -s tests -v
+        env:
+          CAPSULE_TEST_DIR: ${{ runner.temp }}
+      - run: python -m playwright install --with-deps chromium
+      - run: python -B scripts/check_site.py --output-dir "${{ runner.temp }}/capsule-site"

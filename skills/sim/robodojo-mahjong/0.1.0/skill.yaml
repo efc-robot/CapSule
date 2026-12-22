@@ -5,24 +5,34 @@ environment: sim
 status: experimental
 runtime_verified: false
 entrypoint: skill.py:expert
-description: "Simulation mahjong route preserving push, pickup, handover, placement, continuity and frozen prior data."
+description: Simulation mahjong route preserving push, pickup, handover, placement,
+  continuity and frozen prior data.
 platforms: []
 inputs: []
 preconditions:
-  - original runtime and dependencies declared in SKILL.md
+- original runtime and dependencies declared in SKILL.md
 postconditions: []
-dependencies: []
+dependencies:
+- numpy
 coverage:
   verified: []
   untested:
-    - full original runtime
+  - full original runtime
 strengths:
-  - source preserved with route and version
+- source preserved with route and version
 limitations:
-  - "Frozen priors and manifest must match the original release."
+- Frozen priors and manifest must match the original release.
 evidence:
-  - evidence/validation.json
+- evidence/validation.json
 source:
-  origin: "upstream mahjong_cap"
+  origin: upstream mahjong_cap
   source_commit: null
   source_sha256: null
+license: PolyForm-Noncommercial-1.0.0
+ownership: original
+description_en: Simulation mahjong route preserving push, pickup, handover, placement,
+  continuity and frozen prior data.
+description_zh: 仿真麻将任务源码，包含推、抓取、交接、放置、连续性和冻结先验数据。
+arm_count: null
+execution_status: source-only
+skill_dependencies: []

@@ -29,7 +29,8 @@
     "numpy",
     "pathlib",
     "right_prepare",
-    "rightmost_target"
+    "rightmost_target",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -41,5 +42,10 @@
     "symbol": "run_bonus",
     "public_sha256": "cec109e1e6dd68fadb913cdc0f6936a929d38ff54ae7467990033cea43936d67",
     "superseded_public_sha256": "87c672489bcd4bb4cb3bc45c25ded70c4cd26341e3c57f1cbbb434115d66acf2"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Pick up the bonus tile and preserve handover evidence",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

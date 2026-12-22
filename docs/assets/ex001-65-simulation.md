@@ -30,7 +30,7 @@ Real2Sim 回放以历史动作端点和关节路径为基础，对中间状态�
 
 ## 当前公开方式
 
-模型包 `EX001_G型夹爪_USD.tgz` 保留原字节和 SHA-256，位于 Scene 的 `models/`。原始复现包已经拆分：`scene.xml`、三组轨迹、模型配置、标定、重放数据与录像进入 `scenes/sim/ex001-tower-65/1.0.0/replay/`；可执行脚本不放在 Scene 中。
+模型包 `ex001-g-gripper-usd.tgz` 已脱敏并更新 SHA-256，位于 Scene 的 `models/`。原始复现包已经拆分：`scene.xml`、三组轨迹、模型配置、标定、重放数据与录像进入 `scenes/sim/ex001-tower-65/1.0.0/replay/`；可执行脚本不放在 Scene 中。
 
 第一批迁入的 Skill 包括：
 

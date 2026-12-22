@@ -5,24 +5,43 @@ environment: sim
 status: experimental
 runtime_verified: false
 entrypoint: skill.py:NativePlacementMotion
-description: "Native placement motion and planning source for the original egg scenario."
+description: Native placement motion and planning source for the original egg scenario.
 platforms: []
 inputs: []
 preconditions:
-  - original runtime and dependencies declared in SKILL.md
+- original runtime and dependencies declared in SKILL.md
 postconditions: []
-dependencies: []
+dependencies:
+- 'original host module: held_descent'
+- 'original host module: held_placement'
+- 'original host module: held_transit'
+- 'original host module: holder_frame'
+- 'original host module: ik_diagnostics'
+- 'original host module: native_actions'
+- 'original host module: native_held_execution'
+- 'original host module: native_lowering'
+- numpy
+- 'original host module: place_chain'
+- 'original host module: placement_screening'
+- 'original host module: rigid_transfer'
 coverage:
   verified: []
   untested:
-    - full original runtime
+  - full original runtime
 strengths:
-  - source preserved with route and version
+- source preserved with route and version
 limitations:
-  - "Host dependencies are not completely bundled."
+- Host dependencies are not completely bundled.
 evidence:
-  - evidence/validation.json
+- evidence/validation.json
 source:
-  origin: "upstream worker_skills/egg"
+  origin: upstream worker_skills/egg
   source_commit: null
   source_sha256: null
+license: PolyForm-Noncommercial-1.0.0
+ownership: original
+description_en: Native placement motion and planning source for the original egg scenario.
+description_zh: 仿真鸡蛋任务的原生放置动作与规划源码。
+arm_count: null
+execution_status: source-only
+skill_dependencies: []

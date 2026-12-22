@@ -5,24 +5,33 @@ environment: real
 status: experimental
 runtime_verified: false
 entrypoint: skill.py:Align
-description: "在给定目标与观测上运行残差计算和局部对齐工作单元。"
-platforms: []
+description: Compute residuals and local alignment from specified targets and observations.
+platforms:
+- ex001
 inputs: []
 preconditions:
-  - declared source runtime available
+- declared source runtime available
 postconditions: []
-dependencies: []
+dependencies:
+- numpy
 coverage:
   verified: []
   untested:
-    - full original runtime
+  - full original runtime
 strengths:
-  - preserved source implementation
+- preserved source implementation
 limitations:
-  - "依赖原任务标定与输入格式；不直接控制实机。"
+- 依赖原任务标定与输入格式；不直接控制实机。
 evidence:
-  - evidence/validation.json
+- evidence/validation.json
 source:
-  origin: "65 号搭塔视觉闭环"
+  origin: 65 号搭塔视觉闭环
   source_commit: null
   source_sha256: null
+license: PolyForm-Noncommercial-1.0.0
+ownership: original
+description_en: Compute residuals and local alignment from specified targets and observations.
+description_zh: 在给定目标与观测上运行残差计算和局部对齐工作单元。
+arm_count: 2
+execution_status: adapter-required
+skill_dependencies: []

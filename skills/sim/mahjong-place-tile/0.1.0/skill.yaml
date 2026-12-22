@@ -30,7 +30,8 @@
     "numpy",
     "pathlib",
     "re",
-    "rightmost_target"
+    "rightmost_target",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -42,5 +43,10 @@
     "symbol": "run_place",
     "public_sha256": "f455df3975deae7351d1a52aeac47a3f9b2d0265a13b17d731b76aa28e1a6ffa",
     "superseded_public_sha256": "f6856cd7474cfb479fe9ef5b262e28e1ba76a7517934ecf38b1eb83ac31eca10"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Place a bonus tile using same-job held-object evidence",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

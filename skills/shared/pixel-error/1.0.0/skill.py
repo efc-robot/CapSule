@@ -1,12 +1,14 @@
 """Offline image-space error Skill."""
 
-from math import hypot
+from math import hypot, isfinite
 
 
 def run(target_center_px, gripper_center_px, image_size=(640, 480)):
     target_x, target_y = map(float, target_center_px)
     gripper_x, gripper_y = map(float, gripper_center_px)
     width, height = map(float, image_size)
+    if not all(map(isfinite, (target_x, target_y, gripper_x, gripper_y, width, height))):
+        raise ValueError("coordinates and image size must be finite")
     if width <= 0 or height <= 0:
         raise ValueError("image_size must be positive")
     error_u = target_x - gripper_x

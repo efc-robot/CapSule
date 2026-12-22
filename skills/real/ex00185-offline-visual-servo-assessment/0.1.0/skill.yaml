@@ -5,24 +5,34 @@ environment: real
 status: experimental
 runtime_verified: false
 entrypoint: skill.py:main
-description: "读取已保存的标签、事件与标定，计算腕部图像误差和动作能力边界。"
-platforms: []
+description: Evaluate wrist-image error and action coverage from archived labels,
+  events and calibration.
+platforms:
+- ex001
 inputs: []
 preconditions:
-  - declared source runtime available
+- declared source runtime available
 postconditions: []
 dependencies: []
 coverage:
   verified: []
   untested:
-    - full original runtime
+  - full original runtime
 strengths:
-  - preserved source implementation
+- preserved source implementation
 limitations:
-  - "只做离线评估，不发送动作，不从像素直接产生运动量。"
+- 只做离线评估，不发送动作，不从像素直接产生运动量。
 evidence:
-  - evidence/validation.json
+- evidence/validation.json
 source:
-  origin: "85 号笔入笔筒离线评估"
+  origin: 85 号笔入笔筒离线评估
   source_commit: null
   source_sha256: null
+license: PolyForm-Noncommercial-1.0.0
+ownership: original
+description_en: Evaluate wrist-image error and action coverage from archived labels,
+  events and calibration.
+description_zh: 读取已保存的标签、事件与标定，计算腕部图像误差和动作能力边界。
+arm_count: 2
+execution_status: adapter-required
+skill_dependencies: []

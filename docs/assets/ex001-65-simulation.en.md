@@ -15,8 +15,8 @@ The 65 simulation material is organized by type in the public repository. Models
 | Physics and task | 4 ms physics step, contact-based object manipulation, dynamic blocks, lift, carry, placement, support checks and retreat | Simulation and real-world task correspondence |
 | Calibration and kinematics | Joint zeros, base poses, head and wrist intrinsics and extrinsics, depth parameters, TCP, kinematic chains, limits and object dimensions | Kinematic solving, trajectory replay, projection and Real2Sim alignment |
 | Control and planning | Inverse kinematics, synchronized dual-arm trajectories, Cartesian path densification, joint-branch and spacing checks, lift and placement scripts | Reference implementations for Skills |
-| Scene and replay bundle | 23,939,585-byte archive containing a MuJoCo scene, three historical tracks, Isaac Sim replay scripts and configuration, calibration, observations and checksums | Offline inspection and Real2Sim research |
-| Gripper model bundle | 6,310,465-byte archive containing `ex65.usd`, `ex65.urdf`, and geometry, physics, sensor and robot configuration | Model composition and migration |
+| Scene and replay bundle | Versioned Scene containing a MuJoCo scene, three historical tracks, Isaac Sim replay scripts and configuration, calibration, observations and checksums | Offline inspection and Real2Sim research |
+| Gripper model bundle | Sanitized archive containing `ex65.usd`, `ex65.urdf`, and geometry, physics, sensor and robot configuration | Model composition and migration |
 
 The MuJoCo portion is kinematic replay driven by archived trajectories. Grasping, lift and release behavior are separately checked in Isaac Sim physics. These are different levels of evidence.
 
@@ -30,6 +30,6 @@ Real2Sim replay uses historical action endpoints and joint paths. Intermediate s
 
 ## Public organization
 
-The gripper model bundle preserves its original bytes and SHA-256 under Scene `models/`. The replay archive has been split: scene XML, tracks, model configuration, calibration, replay data and recordings live under `scenes/sim/ex001-tower-65/1.0.0/replay/`. Executable scripts are not stored in Scene.
+The sanitized gripper model bundle records its new SHA-256 in scene.yaml under Scene `models/`. Its URDF is a reference snapshot without external meshes; the loose USD files are canonical. The replay archive has been split: scene XML, tracks, model configuration, calibration, replay data and recordings live under `scenes/sim/ex001-tower-65/1.0.0/replay/`. Executable scripts are not stored in Scene.
 
 The first experimental Skill batch contains simulation kinematics, particle pouring and legacy RoboDojo sources, real-world alignment and visual-servo assessment, plus shared geometry, pacing and state-audit calculations. Each version records provenance, entrypoint and runtime limits. Mixed archives are not placed in `skills/` or `scenes/`; remaining historical sources stay in the migration inventory.

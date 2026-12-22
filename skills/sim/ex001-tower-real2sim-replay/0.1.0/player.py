@@ -26,8 +26,10 @@ def main():
     def load(i):
         a = dict(np.load(P / f"track{i}.npz", allow_pickle=False))
         meta = json.loads((P / f"track{i}.json").read_bytes())
-        assert a["qpos"].shape == (len(a["times"]), model.nq)
-        assert np.all(np.diff(a["times"]) > 0) and np.isfinite(a["qpos"]).all()
+        if a["qpos"].shape != (len(a["times"]), model.nq):
+            raise ValueError(f"track {i}: invalid qpos shape")
+        if not (np.isfinite(a["times"]).all() and np.all(np.diff(a["times"]) > 0) and np.isfinite(a["qpos"]).all()):
+            raise ValueError(f"track {i}: invalid trajectory samples")
         return a["times"], a["qpos"], meta["events"]
 
     tracks = [load(i) for i in (1, 2, 3)]
@@ -43,10 +45,12 @@ def main():
             for event in events:
                 pose(i, event["t1"])
                 actual = data.qpos[:16].reshape(2, 8)
-                assert np.allclose(event["measure"]["q"], actual[:, :6].flatten())
-                assert np.allclose(
+                if not np.allclose(event["measure"]["q"], actual[:, :6].flatten()):
+                    raise ValueError(f"track {i + 1}: joint endpoint mismatch")
+                if not np.allclose(
                     event["measure"]["grips"], actual[:, 6] - actual[:, 7] + 0.13
-                )
+                ):
+                    raise ValueError(f"track {i + 1}: gripper endpoint mismatch")
             print("OK", i + 1, len(events), times[-1])
         return
     import mujoco.viewer as viewer

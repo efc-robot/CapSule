@@ -11,6 +11,9 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import hmac
+import secrets
+import socket
 import json
 import math
 import os
@@ -1009,9 +1012,15 @@ class LeanHttpServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
 
-    def __init__(self, address, robot):
-        super().__init__(address, LeanHandler)
+    def __init__(self, address, robot, token=None):
+        host, port = address
+        host = loopback_host(host)
+        self.address_family = socket.AF_INET6 if host == "::1" else socket.AF_INET
+        self.token = token if token is not None else secrets.token_urlsafe(32)
+        if not isinstance(self.token, str) or len(self.token) < 32 or not self.token.isascii() or any(c.isspace() for c in self.token):
+            raise ValueError("CAPSULE_SDK_HTTP_TOKEN must contain at least 32 ASCII characters without whitespace")
         self.robot = robot
+        super().__init__((host, port), LeanHandler)
 
 
 class LeanHandler(BaseHTTPRequestHandler):
@@ -1039,7 +1048,17 @@ class LeanHandler(BaseHTTPRequestHandler):
         _require(isinstance(value, dict), "JSON object required")
         return value
 
+    def _authorized(self):
+        supplied = self.headers.get("Authorization", "")
+        expected = "Bearer " + self.server.token
+        if not hmac.compare_digest(supplied.encode("utf-8"), expected.encode("utf-8")):
+            self._json({"ok": False, "error": "unauthorized"}, 401)
+            return False
+        return True
+
     def do_GET(self):
+        if not self._authorized():
+            return
         robot = self.server.robot
         if self.path in ("/", "/status", "/health"):
             self._json(robot.status())
@@ -1047,6 +1066,8 @@ class LeanHandler(BaseHTTPRequestHandler):
             self._json({"ok": False, "error": "not found"}, 404)
 
     def do_POST(self):
+        if not self._authorized():
+            return
         robot = self.server.robot
         try:
             if self.path == "/record":
@@ -1071,17 +1092,29 @@ class LeanHandler(BaseHTTPRequestHandler):
             self._json({"ok": False, "error": str(exc)}, 400)
 
 
-def make_server(robot, host="127.0.0.1", port=8770):
-    return LeanHttpServer((host, int(port)), robot)
+def loopback_host(host):
+    if host == "localhost":
+        return "127.0.0.1"
+    if host not in ("127.0.0.1", "::1"):
+        raise ValueError("SDK HTTP service is restricted to loopback")
+    return host
+
+
+def make_server(robot, host="127.0.0.1", port=8770, token=None):
+    return LeanHttpServer((host, int(port)), robot, token)
 
 
 def serve(host="127.0.0.1", port=8770, take=None, defer_record=False):
+    host = loopback_host(host)
+    token = os.environ.get("CAPSULE_SDK_HTTP_TOKEN", "")
+    if len(token) < 32 or not token.isascii() or any(c.isspace() for c in token):
+        raise ValueError("Set CAPSULE_SDK_HTTP_TOKEN to a strong random secret of at least 32 ASCII characters")
     os.umask(0o077)
     with locked(ROOT):
         owner = exclusive_start()
         robot = LeanRobot(owner, root=ROOT, take_name=take, auto_record=not defer_record)
         robot._started = time.monotonic()
-        server = make_server(robot, host, port)
+        server = make_server(robot, host, port, token)
         previous = signal.getsignal(signal.SIGTERM)
 
         def shutdown_handler(*_):

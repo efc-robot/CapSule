@@ -19,3 +19,5 @@ python skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py --verify
 `--verify` checks saved endpoints without hardware. `--track` and `--event` select interactive replay when a graphical desktop is available.
 
 Scripts may all be preserved, but by responsibility. Cohesive modules can form one L2/L3 Skill with internal dependencies. Only a reusable unit with an independent interface and verification should become its own lower-level Skill. Historical snapshots are deduplicated by digest; experimental variants preserve provenance instead of inflating the Skill count.
+
+Correction: commit 6d6604b added final newlines to three Isaac/AB summary.json files without changing their numerical contents. SHA256SUMS now records the public bytes.

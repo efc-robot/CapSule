@@ -25,7 +25,8 @@
     "dataclasses",
     "math",
     "recovery",
-    "typing"
+    "typing",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -37,5 +38,10 @@
     "symbol": "plan",
     "public_sha256": "773b5434ced428584c5a8a116253d1c175f9c87663774e1f51d6d02ccef231d9",
     "superseded_public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Choose the next alignment step from paired wrist readings",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

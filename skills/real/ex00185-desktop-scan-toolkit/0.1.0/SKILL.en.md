@@ -18,3 +18,5 @@ Experimental source snapshot. Some helpers are excluded; the remaining snapshot 
 
 
 Device identities are represented by a local configuration marker and must be configured for the approved target.
+
+Archive limits: check85.py is withheld; the original Isaac_EX001 tower directory and site logs are absent. Historical pull85.py and run_approach require the original context. Use an approved local platform adapter.

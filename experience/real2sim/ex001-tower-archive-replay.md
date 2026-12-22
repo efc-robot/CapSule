@@ -1,3 +1,13 @@
+---
+id: ex001-tower-archive-replay
+status: partial
+title: EX001 65 archived tower replay
+title_zh: EX001 65 号搭塔归档回放经验
+license: CC-BY-NC-4.0
+skills: [sim/ex001-tower-real2sim-replay@0.1.0]
+scenes: [ex001-tower-65-sim@1.0.0]
+evidence: ../../skills/sim/ex001-tower-real2sim-replay/0.1.0/evidence/validation.json
+---
 # EX001 65 号搭塔归档回放经验
 
 中文版本。English: [ex001-tower-archive-replay.en.md](ex001-tower-archive-replay.en.md)。
@@ -21,3 +31,5 @@ OK 3 11 300.0918924808502
 ## 适用与更新
 
 该经验只关联 `ex001-tower-real2sim-replay@0.1.0` 与 `ex001-tower-65-sim@1.0.0`。Scene 数据更新应发布新版本，不能覆盖现有轨迹；若回放执行入口或解释改变，则创建新的 Skill 版本或追加新的经验条目。
+
+[Skill 清单](../../skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.yaml) · [Scene 清单](../../scenes/sim/ex001-tower-65/1.0.0/scene.yaml) · [验证证据](../../skills/sim/ex001-tower-real2sim-replay/0.1.0/evidence/validation.json)

@@ -24,7 +24,8 @@
     "json",
     "table_1000.common.serialization",
     "table_1000.scenes.recordings",
-    "torch"
+    "torch",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -36,5 +37,10 @@
     "symbol": "set_state",
     "public_sha256": "c89a0ff6c72d78e9ff3f947edc7fd984349d1d23fa021068c320f088fd6e9276",
     "superseded_public_sha256": "ed2b70e2d0772c3d6015bb063119e245b500e36e41a44188530e5902b620216e"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Restore a recorded state to a compatible simulation environment",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

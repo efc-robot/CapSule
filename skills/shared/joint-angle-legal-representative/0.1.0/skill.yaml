@@ -22,7 +22,8 @@
   "dependencies": [
     "math",
     "numpy",
-    "xml.etree.ElementTree"
+    "xml.etree.ElementTree",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -34,5 +35,10 @@
     "symbol": "nearest_legal",
     "public_sha256": "8fd429c978ef8e6d8329fa6eba52fd734a3f6a0c116db3f639863c2ca7d49426",
     "superseded_public_sha256": "8083f4664d49508fb65b0eb7cdadd92685660785976ab5e91afd35292380c891"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Select the nearest legal equivalent joint representation",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

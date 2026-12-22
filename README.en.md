@@ -16,8 +16,8 @@ A shared foundation for executable robot skills in research and engineering.
 
 </div>
 
-| Skill | Scene | Experience |
-| --- | --- | --- |
+| Skill | Scene | Experience | Infrastructure |
+| --- | --- | --- | --- |
 | [Browse primitives and composed skills](library/skills.en.md) | [Find reusable setups](library/scenes.en.md) | [Read transfer and evidence notes](library/experience.en.md) | [Browse infrastructure sources](library/infrastructure-assets.en.md) |
 
 ## How Skills are designed
@@ -27,6 +27,16 @@ Each Skill version packages a reusable capability behind a callable entry point 
 The archive indexes 728 source records representing 684 unique source assets by original SHA-256. Historical implementations, diagnostics, and helpers remain searchable. Sources without a direct Skill association are grouped by likely use for discovery and follow-up development. [Skill catalog data](library/catalog.json) · [Source asset index](library/source-assets.en.md) · [Infrastructure source categories](library/infrastructure-assets.en.md)
 
 ## Run an offline example
+
+To start with the code and offline verification, skip the LFS videos:
+
+```sh
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/efc-robot/CapSule.git
+cd CapSule
+python -m pip install -r requirements-replay.txt
+```
+
+Run `git lfs pull` when you need full evidence checksum verification or the videos. Development dependencies are in `requirements-dev.txt` and offline geometry dependencies are in `requirements-compute.txt`.
 
     python skills/shared/pixel-error/1.0.0/example.py
 
@@ -52,4 +62,4 @@ The 65 models, scenes, trajectories and replay data are public as an [EX001 tech
 
 Use a new version within an existing technical route and a new Skill ID for a distinct route. Use a fork for independent studies. Maintainers review pull requests and update recommendations while preserving published versions.
 
-CapSule is independent. Early simulation assets and methods drew on Table-1000. Original code uses PolyForm Noncommercial 1.0.0, with CC BY-NC 4.0 for applicable documents and media. Third-party material retains its terms. [License](LICENSE) · [Attribution](NOTICE)
+CapSule is independent. Maintainers confirm that all included code and assets are original. Table-1000 inspired early research methods. Code, Skills, models and research assets use PolyForm Noncommercial 1.0.0, with CC BY-NC 4.0 for applicable documents and media. [License](LICENSE) · [Attribution](NOTICE)

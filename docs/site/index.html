@@ -930,7 +930,7 @@
         <option value="all">环境：全部</option><option value="sim">仿真 (Sim)</option><option value="real">真机 (Real)</option><option value="cross">跨环境工具</option>
       </select>
       <select class="filter-select" id="fPlat" onchange="renderLibrary()">
-        <option value="all">平台：全部</option><option value="generic">通用接口</option><option value="single">单臂</option><option value="dual">双臂</option>
+        <option value="all">平台：全部</option><option value="generic">通用或未声明</option><option value="single">单臂</option><option value="dual">双臂</option><option value="ex001">EX001</option>
       </select>
       <select class="filter-select" id="fLevel" onchange="renderLibrary()">
         <option value="all">层级：全部</option><option value="L0">L0 Primitive</option><option value="L1">L1 Atomic</option><option value="L2">L2 Composite</option><option value="L3">L3 Task</option>
@@ -1010,7 +1010,7 @@
     <table class="clean" id="licenseTable" style="margin-bottom:18px;"></table>
 
     <p style="font-size:13px; color:var(--ink-2); margin:0;" data-i18n="attribution">
-      <strong>致谢与来源：</strong>早期的仿真资产构建、技能分层思想与脚本迭代方法源于 <strong>Table-1000</strong> 项目积累；具体复用内容均保留各自原始来源与许可声明。
+      <strong>致谢与来源：</strong>早期的仿真资产构建、技能分层思想与脚本迭代方法源于 <strong>Table-1000</strong> 项目积累；本仓库收录代码与资产均为原创，实验谱系保留来源记录。
     </p>
   </div>
 </section>
@@ -1135,7 +1135,7 @@ const I18N = {
     lic_badge: '源码公开，供非商业用途使用',
     lic_sub: 'Source-available for non-commercial use. 具体条款以仓库 LICENSE 与第三方说明为准。',
     lic_btn: '查看仓库条款 ↗',
-    attribution: '<strong>致谢与来源：</strong>早期的仿真资产构建、技能分层思想与脚本迭代方法源于 <strong>Table-1000</strong> 项目积累；具体复用内容均保留各自原始来源与许可声明。'
+    attribution: '<strong>致谢与来源：</strong>早期的仿真资产构建、技能分层思想与脚本迭代方法源于 <strong>Table-1000</strong> 项目积累；本仓库收录代码与资产均为原创，实验谱系保留来源记录。'
   },
   en: {
     nav_intro: 'Overview', nav_workflow: 'Workflow', nav_assets: 'Assets', nav_tree: 'Skill Tree',
@@ -1188,9 +1188,9 @@ const I18N = {
     lic_title: 'Case Directions, Attribution & License',
     lic_lead: 'Each case states its verified scope, human involvement, and boundaries. Large media, trajectories, and models are linked with version and checksum metadata.',
     lic_badge: 'Source-available for non-commercial use',
-    lic_sub: 'Refer to repository LICENSE files and third-party notices for complete terms.',
+    lic_sub: 'Refer to repository LICENSE and NOTICE for complete terms.',
     lic_btn: 'View Terms on GitHub ↗',
-    attribution: '<strong>Attribution:</strong> Early simulation assets, skill layering, and iterative scripting patterns originated from <strong>Table-1000</strong>. Reused third-party content retains its original source and license.'
+    attribution: '<strong>Attribution:</strong> Early simulation methods, skill layering, and iterative scripting patterns drew inspiration from <strong>Table-1000</strong>. All included code and assets are original, with research provenance recorded.'
   }
 };
 
@@ -1280,31 +1280,6 @@ const SKILL_TREE = {
   ]
 };
 
-const LIB_DATA = {
-  skills: [
-    { id: 'camera-capture', nameZh: '取图与状态读取', nameEn: 'Image & State Read', ver: '0.1.0 (示意)', env: 'cross', plat: 'generic', level: 'L0', status: 'blueprint', descZh: '读取相机帧、时间戳及关节/夹爪状态。', descEn: 'Read camera frames, timestamps, and robot joint/gripper states.' },
-    { id: 'wrist-visual-align', nameZh: '腕部视觉对中', nameEn: 'Wrist Visual Align', ver: '0.1.0 (示意)', env: 'real', plat: 'single', level: 'L1', status: 'stage', descZh: '结合腕部局部反馈收敛末端对中偏差。', descEn: 'Converge end-effector offset via local wrist camera feedback.' },
-    { id: 'trial-lift-check', nameZh: '试抬与持握检查', nameEn: 'Trial Lift & Check', ver: '0.1.0 (示意)', env: 'cross', plat: 'generic', level: 'L1', status: 'blueprint', descZh: '小幅抬升验证物体是否随动，避免空抓进入搬运。', descEn: 'Verify stable grasp via small trial lift before transport.' },
-    { id: 'grasp-geometric', nameZh: '几何抓取路线', nameEn: 'Geometric Grasp', ver: '1.0.0 (示意)', env: 'sim', plat: 'single', level: 'L2', status: 'blueprint', descZh: '基于几何与规划约束生成候选抓取。', descEn: 'Generate grasp candidates from geometry and planner constraints.' },
-    { id: 'grasp-visual-servo', nameZh: '视觉伺服抓取路线', nameEn: 'Visual-Servo Grasp', ver: '1.1.0 (示意)', env: 'real', plat: 'single', level: 'L2', status: 'stage', descZh: '独立 Skill ID 路线示例：闭环修正抓取对中误差。', descEn: 'Distinct route ID example: closed-loop grasp alignment.' },
-    { id: 'dual-arm-handover', nameZh: '双臂交接', nameEn: 'Dual-Arm Handover', ver: '0.1.0 (示意)', env: 'sim', plat: 'dual', level: 'L2', status: 'blueprint', descZh: '在双臂工作空间内安全交接持握物体。', descEn: 'Coordinate safe object handover between two arms.' },
-    { id: 'pen-into-holder', nameZh: '笔入笔筒', nameEn: 'Pen-into-Holder', ver: '0.1.0 (示意)', env: 'real', plat: 'single', level: 'L3', status: 'stage', descZh: '抓取、搬运、筒口对中、受控插入与撤离组合验证。', descEn: 'Pick, carry, rim-align, insert, release, and retreat case.' },
-    { id: 'granular-pour', nameZh: '颗粒倾倒', nameEn: 'Granular Pouring', ver: '0.1.0 (示意)', env: 'cross', plat: 'single', level: 'L3', status: 'pending', descZh: '涉及分段倾倒与状态反馈，真机完整效果待进一步验证。', descEn: 'Segmented pouring with state feedback; real-world verification pending.' },
-    { id: 'block-stacking', nameZh: '搭塔阶段实验', nameEn: 'Block Stacking', ver: '0.1.0 (示意)', env: 'cross', plat: 'dual', level: 'L3', status: 'stage', descZh: '探索长程操作拆分、阶段边界与稳定放置。', descEn: 'Long-horizon task decomposition, boundaries, and stable placement.' }
-  ],
-  scenes: [
-    { id: 'ex001-tower-65-sim', nameZh: 'EX001 双臂 65 号搭塔仿真', nameEn: 'EX001 65 Dual-Arm Tower Simulation', ver: '1.0.0 快照', href: 'https://github.com/efc-robot/CapSule/tree/main/scenes/sim/ex001-tower-65/1.0.0', descZh: '已公开 EX001 双臂与 G 型夹爪模型、桌面、积木、标定、运动学、Isaac Sim 与 Real2Sim 数据和回放证据。这是技术快照，独立运行复验待完成。', descEn: 'Public technical snapshot of EX001 arms and G gripper models, workbench, blocks, calibration, kinematics, Isaac Sim and Real2Sim data and replay evidence. Standalone runtime revalidation is pending.' },
-    { id: 'sim-tabletop-base', nameZh: '桌面操作仿真基座', nameEn: 'Tabletop Sim Base', ver: 'template', descZh: '包含机器人、桌面几何、物理参数、相机位与初态布局模板。', descEn: 'Template with robot, desk geometry, physics, cameras, and init states.' },
-    { id: 'real-workbench-guide', nameZh: '真机工作台布置说明', nameEn: 'Real Workbench Guide', ver: 'template', descZh: '记录工作台摆放、物体尺寸、初始化步骤、参考照片与标定要求。', descEn: 'Documents layout, object sizes, reset routine, photos, and calibration.' },
-    { id: 'desktop-scan-asset', nameZh: '桌面扫描场景资产', nameEn: 'Desktop Scan Scene', ver: 'case', descZh: '通过扫描构建真实桌面场景资产，支撑 Real2Sim 对齐。', descEn: 'Scanned tabletop scene assets supporting Real2Sim alignment.' }
-  ],
-  experience: [
-    { id: 'exp-sim-to-real-gap', nameZh: '感知与标定偏差诊断', nameEn: 'Perception & Calibration Gap', ver: 'md', descZh: '记录如何区分全局定位误差与局部对中偏差，并回流修正。', descEn: 'Distinguishing global localization error from local alignment drift.' },
-    { id: 'exp-task-splitting', nameZh: '面向观测边界的任务拆分', nameEn: 'Observation-Driven Splitting', ver: 'md', descZh: '说明为何在观测会改变下一动作选择处拆分 Skill 边界。', descEn: 'Splitting skills where observations govern the next action choice.' },
-    { id: 'exp-granularity-tradeoff', nameZh: '倾倒与动态反馈经验', nameEn: 'Dynamic Feedback Notes', ver: 'md', descZh: '总结颗粒倾倒等动态任务中的时间节拍、状态回读与待验证项。', descEn: 'Notes on timing, state readback, and open items in pouring tasks.' }
-  ]
-};
-
 const CONTRIB_STEPS = {
   zh: ['Fork', '检索已有资产', '复用或开发', '完成检查与说明', '提交 PR', '维护者审查', '合入与更新目录'],
   en: ['Fork', 'Search Assets', 'Reuse or Build', 'Check & Document', 'Open PR', 'Maintainer Review', 'Merge & Index']
@@ -1350,8 +1325,8 @@ const CASES = {
   en: [['Simulation Task Archive', 'Reusable physical scenes, base skills, and iterative scripting patterns.'], ['Real Pen-into-Holder', 'Layered loop covering grasp, visual alignment, insertion, and retreat.'], ['Granular Pouring (Pending)', 'Segmented pouring and feedback exploration; real bounds still pending.'], ['Block Stacking Study', 'Exploring multi-stage splits, local correction, and stability bounds.'], ['Auto-Calibration', 'Supporting frame alignment between sensors and manipulators.'], ['Desktop Scanning', 'Real2Sim workflows turning real workbenches into reusable scenes.']]
 };
 const LICENSES = {
-  zh: [['内容类别', '许可方案', '说明'], ['自有代码', 'PolyForm Noncommercial 1.0.0', '源码公开，供非商业用途使用'], ['自有文档、经验与场景媒体', 'CC BY-NC 4.0', '署名、非商业性使用'], ['第三方内容', '各自原始许可', '保留来源标注并遵循原协议']],
-  en: [['Category', 'License', 'Note'], ['Original code', 'PolyForm Noncommercial 1.0.0', 'Source-available for non-commercial use'], ['Original docs, notes & media', 'CC BY-NC 4.0', 'Attribution, non-commercial'], ['Third-party content', 'Original licenses', 'Retains original source & terms']]
+  zh: [['内容类别', '许可方案', '说明'], ['自有代码', 'PolyForm Noncommercial 1.0.0', '源码公开，供非商业用途使用'], ['自有文档、经验与场景媒体', 'CC BY-NC 4.0', '署名、非商业性使用'], ['原创模型与研究资产', 'PolyForm Noncommercial 1.0.0', '保留研究来源记录']],
+  en: [['Category', 'License', 'Note'], ['Original code', 'PolyForm Noncommercial 1.0.0', 'Source-available for non-commercial use'], ['Original docs, notes & media', 'CC BY-NC 4.0', 'Attribution, non-commercial'], ['Original models and research assets', 'PolyForm Noncommercial 1.0.0', 'Research provenance retained']]
 };
 
 let lang = 'zh';
@@ -1415,8 +1390,8 @@ function renderI18n() {
 
   document.getElementById('fQuery').placeholder = lang === 'zh' ? '搜索关键词 / Skill ID...' : 'Search keyword / Skill ID...';
   const sets = lang === 'zh'
-    ? [['fEnv', ['环境：全部', '仿真 (Sim)', '真机 (Real)', '跨环境工具']], ['fPlat', ['平台：全部', '通用接口', '单臂', '双臂']], ['fLevel', ['层级：全部', 'L0 Primitive', 'L1 Atomic', 'L2 Composite', 'L3 Task']], ['fStatus', ['验证状态：全部', '已验证', '阶段实验', '待验证', '结构示意']]]
-    : [['fEnv', ['Env: All', 'Simulation', 'Real-world', 'Cross-env']], ['fPlat', ['Platform: All', 'Generic', 'Single-arm', 'Dual-arm']], ['fLevel', ['Level: All', 'L0 Primitive', 'L1 Atomic', 'L2 Composite', 'L3 Task']], ['fStatus', ['Status: All', 'Verified', 'Stage Study', 'Pending', 'Blueprint']]];
+    ? [['fEnv', ['环境：全部', '仿真 (Sim)', '真机 (Real)', '跨环境工具']], ['fPlat', ['平台：全部', '通用或未声明', '单臂', '双臂', 'EX001']], ['fLevel', ['层级：全部', 'L0 Primitive', 'L1 Atomic', 'L2 Composite', 'L3 Task']], ['fStatus', ['验证状态：全部', '已验证', '阶段实验', '待验证', '结构示意']]]
+    : [['fEnv', ['Env: All', 'Simulation', 'Real-world', 'Cross-env']], ['fPlat', ['Platform: All', 'Generic or unspecified', 'Single-arm', 'Dual-arm', 'EX001']], ['fLevel', ['Level: All', 'L0 Primitive', 'L1 Atomic', 'L2 Composite', 'L3 Task']], ['fStatus', ['Status: All', 'Verified', 'Stage Study', 'Pending', 'Blueprint']]];
   sets.forEach(([id, labels]) => Array.from(document.getElementById(id).options).forEach((o, i) => o.text = labels[i]));
 
   document.getElementById('stageGrid').innerHTML = STAGES[lang].map(s => `<div class="stage-card ${s[4] ? 'end' : ''}"><div class="stage-num">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p><div class="stage-out">${s[3]}</div></div>`).join('');
@@ -1478,16 +1453,18 @@ function switchLibTab(tab) {
 }
 
 let publicSkills = null;
+let publicAssets = {scenes: [], experience: []};
 
 async function loadCapabilityIndex() {
   try {
     const response = await fetch('capability-index.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Catalog returned ' + response.status);
     const catalog = await response.json();
+    publicAssets = {scenes: catalog.scenes, experience: catalog.experience};
     publicSkills = catalog.skills.map(skill => ({
       id: skill.id, nameZh: skill.nameZh, nameEn: skill.nameEn,
       descZh: skill.descZh, descEn: skill.descEn, env: skill.environment,
-      plat: 'generic', level: skill.level, ver: skill.version,
+      plat: skill.arm_count === 1 ? 'single' : skill.arm_count === 2 ? 'dual' : 'generic', platforms: skill.platforms, level: skill.level, ver: skill.version,
       status: skill.status === 'verified' ? 'verified' : skill.status === 'partial' ? 'stage' : 'pending',
       links: { spec: skill.spec, specEn: skill.specEn, code: skill.code, evidence: skill.evidence, versions: skill.manifest, source: skill.archive }
     }));
@@ -1495,6 +1472,10 @@ async function loadCapabilityIndex() {
   } catch (error) {
     document.getElementById('libGrid').innerHTML = '<p>' + (lang === 'zh' ? '完整目录暂时无法加载。请打开 GitHub Library。' : 'The full catalog is temporarily unavailable. Open the GitHub Library.') + '</p>';
   }
+}
+
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
 function renderLibrary() {
@@ -1505,28 +1486,28 @@ function renderLibrary() {
     const q = document.getElementById('fQuery').value.trim().toLowerCase();
     const env = document.getElementById('fEnv').value, plat = document.getElementById('fPlat').value, lv = document.getElementById('fLevel').value, st = document.getElementById('fStatus').value;
     const envL = { sim: z ? '仿真' : 'Sim', real: z ? '真机' : 'Real', shared: z ? '共享' : 'Shared', cross: z ? '跨环境' : 'Cross' };
-    const platL = { generic: z ? '通用' : 'Generic', single: z ? '单臂' : 'Single', dual: z ? '双臂' : 'Dual' };
+    const platL = { generic: z ? '通用或未声明' : 'Generic or unspecified', single: z ? '单臂' : 'Single', dual: z ? '双臂' : 'Dual' };
     const stL = { verified: [z ? '已验证' : 'Verified', 'ok'], stage: [z ? '阶段实验' : 'Stage Study', ''], pending: [z ? '待验证' : 'Pending', 'pend'], blueprint: [z ? '结构示意' : 'Blueprint', ''] };
     const items = publicSkills.filter(s =>
-      (env === 'all' || s.env === env || (env === 'cross' && s.env === 'shared')) && (plat === 'all' || s.plat === plat) &&
+      (env === 'all' || s.env === env || (env === 'cross' && s.env === 'shared')) && (plat === 'all' || s.plat === plat || s.platforms.includes(plat)) &&
       (lv === 'all' || s.level === lv) && (st === 'all' || s.status === st) &&
-      (!q || `${s.id} ${s.nameZh} ${s.nameEn} ${s.descZh} ${s.descEn}`.toLowerCase().includes(q))
+      (!q || `${safeText(s.id)} ${s.nameZh} ${s.nameEn} ${s.descZh} ${s.descEn}`.toLowerCase().includes(q))
     );
     grid.innerHTML = items.length ? items.map(s => `
       <article class="lib-card">
-        <div class="lib-card-top"><span class="lib-id">${s.id}</span><span class="lib-ver">${s.ver}</span></div>
-        <h4>${z ? s.nameZh : s.nameEn}</h4>
-        <p>${z ? s.descZh : s.descEn}</p>
+        <div class="lib-card-top"><span class="lib-id">${safeText(s.id)}</span><span class="lib-ver">${safeText(s.ver)}</span></div>
+        <h4>${safeText(z ? s.nameZh : s.nameEn)}</h4>
+        <p>${safeText(z ? s.descZh : s.descEn)}</p>
         <div class="lib-tags"><span class="tag-sm">${s.level}</span><span class="tag-sm">${envL[s.env]}</span><span class="tag-sm">${platL[s.plat]}</span><span class="tag-sm ${stL[s.status][1]}">${stL[s.status][0]}</span></div>
         <div class="lib-links"><a href="${z ? s.links.spec : s.links.specEn}" target="_blank" rel="noopener">${z ? '说明 ↗' : 'Spec ↗'}</a><a href="${s.links.code}" target="_blank" rel="noopener">${z ? '源码 ↗' : 'Code ↗'}</a><a href="${s.links.evidence}" target="_blank" rel="noopener">${z ? '证据 ↗' : 'Evidence ↗'}</a><a href="${s.links.versions}" target="_blank" rel="noopener">${z ? '清单 ↗' : 'Manifest ↗'}</a><a href="${s.links.source}" target="_blank" rel="noopener">${z ? '来源 ↗' : 'Source ↗'}</a></div>
       </article>`).join('') : `<p style="color:var(--ink-3)">${z ? '没有匹配的示例条目。' : 'No matching entries.'}</p>`;
   } else {
-    grid.innerHTML = LIB_DATA[libTab].map(x => `
+    grid.innerHTML = publicAssets[libTab].map(x => `
       <article class="lib-card">
-        <div class="lib-card-top"><span class="lib-id">${x.id}</span><span class="lib-ver">${x.ver}</span></div>
-        <h4>${z ? x.nameZh : x.nameEn}</h4>
-        <p>${z ? x.descZh : x.descEn}</p>
-        <div class="lib-links">${x.href ? '<a href="' + x.href + '" target="_blank" rel="noopener">' + (z ? '查看公开资产清单 ↗' : 'View public asset inventory ↗') + '</a>' : '<span>' + (z ? '整理后补充仓库入口' : 'Links populated post-inventory') + '</span>'}</div>
+        <div class="lib-card-top"><span class="lib-id">${safeText(x.id)}</span><span class="lib-ver">${safeText(x.version)}</span></div>
+        <h4>${safeText(z ? x.nameZh : x.nameEn)}</h4>
+        <p>${safeText(x.status)}</p>
+        <div class="lib-links">${x.href ? '<a href="' + (z ? x.href : x.hrefEn) + '" target="_blank" rel="noopener">' + (z ? '查看公开资产清单 ↗' : 'View public asset inventory ↗') + '</a>' : '<span>' + (z ? '整理后补充仓库入口' : 'Links populated post-inventory') + '</span>'}</div>
       </article>`).join('');
   }
 }

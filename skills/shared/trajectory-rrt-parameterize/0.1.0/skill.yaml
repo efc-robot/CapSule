@@ -20,7 +20,8 @@
     "Returns the source result or raises its failure."
   ],
   "dependencies": [
-    "numpy"
+    "numpy",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -32,5 +33,10 @@
     "symbol": "parameterize",
     "public_sha256": "36a57990778bbaf0ef20017b0befb8db7918fda95aabefdcf52599648c7cdec7",
     "superseded_public_sha256": "b4850a458e5b6ce2c972ced9aa3b37e4f0f8e497d9b70fb4cb537045b38f5d90"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Parameterize and check a planned path",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

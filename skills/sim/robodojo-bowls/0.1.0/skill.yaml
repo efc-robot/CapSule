@@ -5,24 +5,36 @@ environment: sim
 status: experimental
 runtime_verified: false
 entrypoint: skill.py:BowlsExpert
-description: "Simulation bowl-stacking route preserving approach, rim frames, ordering, release and native-adapter sources."
+description: Simulation bowl-stacking route preserving approach, rim frames, ordering,
+  release and native-adapter sources.
 platforms: []
 inputs: []
 preconditions:
-  - original runtime and dependencies declared in SKILL.md
+- original runtime and dependencies declared in SKILL.md
 postconditions: []
-dependencies: []
+dependencies:
+- 'bundled/local module: order_selector'
+- 'bundled/local module: relocation_geometry'
+- 'bundled/local module: shared_skills'
 coverage:
   verified: []
   untested:
-    - full original runtime
+  - full original runtime
 strengths:
-  - source preserved with route and version
+- source preserved with route and version
 limitations:
-  - "Host runtime is required; not standalone runnable."
+- Host runtime is required; not standalone runnable.
 evidence:
-  - evidence/validation.json
+- evidence/validation.json
 source:
-  origin: "upstream worker_skills/bowls"
+  origin: upstream worker_skills/bowls
   source_commit: null
   source_sha256: null
+license: PolyForm-Noncommercial-1.0.0
+ownership: original
+description_en: Simulation bowl-stacking route preserving approach, rim frames, ordering,
+  release and native-adapter sources.
+description_zh: 仿真叠碗源码，包含接近、碗沿坐标、排序、释放和原生适配。
+arm_count: null
+execution_status: source-only
+skill_dependencies: []

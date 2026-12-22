@@ -22,3 +22,5 @@ EX001 65 vendor session and observation sources
 
 
 Device identities are represented by a local configuration marker and must be configured for the approved target.
+
+HTTP CLI binds only to loopback (127.0.0.1, ::1, localhost). Set a strong random CAPSULE_SDK_HTTP_TOKEN of at least 32 ASCII characters before startup. Every HTTP request requires Authorization: Bearer <token>. Site approval, vendor protections and exclusive session checks remain required.

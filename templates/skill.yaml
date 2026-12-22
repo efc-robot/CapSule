@@ -20,3 +20,10 @@ source:
   origin: ""
   source_commit: null
   source_sha256: null
+license: PolyForm-Noncommercial-1.0.0
+ownership: original
+description_en: Short description of the capability.
+description_zh: 能力简要说明。
+execution_status: source-only
+arm_count: null
+skill_dependencies: []

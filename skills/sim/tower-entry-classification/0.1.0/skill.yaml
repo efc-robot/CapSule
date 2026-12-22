@@ -23,7 +23,8 @@
     "numpy",
     "scipy.optimize",
     "scipy.spatial",
-    "scipy.spatial.transform"
+    "scipy.spatial.transform",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -35,5 +36,10 @@
     "symbol": "classify_entry",
     "public_sha256": "2aabfbbc84980a28eccad5f240fe8b6efc4230068792dc717dd524205df6ce06",
     "superseded_public_sha256": "2910dbf6dcbd907eb71d185c898ce611094c84cf1f0ca6e8f843383cb75bd6ee"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Classify tower continuation state from history and grip evidence",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

@@ -11,3 +11,5 @@ Chinese: [README.md](README.md).
 | EX001 vendor SDK | SDK 1.0.9 appears in archived run metadata; not imported here | Calling-layer sources only; no hardware connection |
 
 `environments/isaac-sim.constraints.txt` records upstream constraints. It is not a verified lock. Only archive replay and the `pixel-error` example have documented end-to-end offline evidence at this stage.
+
+Install development, structural and site check dependencies with `pip install -r requirements-dev.txt`. Offline geometry dependencies are in `requirements-compute.txt`. Isaac, RoboDojo and SDK still require approved external runtimes.

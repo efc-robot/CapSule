@@ -29,7 +29,8 @@
     "preflight_model",
     "scipy.spatial.transform",
     "skill_contract",
-    "support_release"
+    "support_release",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -41,5 +42,10 @@
     "symbol": "release_on_support",
     "public_sha256": "d1be6d386c803982cc8aaedf1a20142d4ad7f93c91930c5e46d3b08f3d3d6dfc",
     "superseded_public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Release a held object after verifying support",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

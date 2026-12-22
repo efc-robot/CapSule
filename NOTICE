@@ -2,8 +2,8 @@
 
 中文版本。English version: [NOTICE.en.md](NOTICE.en.md)。
 
-CapSule 由 efc-robot 组织公开维护。
+CapSule 由 efc-robot 组织公开维护。维护者确认本仓库收录代码与资产均为原创。源码、Skill、模型及研究资产采用 PolyForm Noncommercial 1.0.0，适用文档、Experience 与媒体采用 CC BY-NC 4.0，详见 LICENSE。
 
-早期仿真资产、任务脚本和技能迭代方法参考了 Table-1000 项目。复用第三方内容时保留原始来源、署名与许可。每项迁入资产都应在清单中记录来源与许可。
+感谢 Table-1000 为早期研究提供思路与方法参考。来源索引保留实验谱系与摘要，便于追溯和复现。
 
 仓库中的实验与证据可能处于不同完善阶段。使用 Skill 或 Scene 之前，请阅读对应验证记录和适用范围。

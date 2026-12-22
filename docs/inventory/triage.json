@@ -4344,5 +4344,7 @@
       "bytes": 2229,
       "sensitive_pattern": false
     }
-  ]
+  ],
+  "as_of_commit": "4fb3765",
+  "current_index": "../../library/infrastructure-assets.json"
 }

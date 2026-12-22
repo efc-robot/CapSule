@@ -22,7 +22,8 @@
   "dependencies": [
     "numpy",
     "preflight_model",
-    "scipy.spatial.transform"
+    "scipy.spatial.transform",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -34,5 +35,10 @@
     "symbol": "bounded_target",
     "public_sha256": "fdc9e374b278752578bc6fb1b02f1c5b74adc80a760ca893c8925fab9d8e71de",
     "superseded_public_sha256": "992a3803f99d77c1b7bc3d1f7c5a2cab2e0fd25afea121472d8f5ec418e5b699"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Compute a bounded tower feedback target",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

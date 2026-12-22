@@ -20,7 +20,8 @@
     "Returns the source result or raises its failure."
   ],
   "dependencies": [
-    "numpy"
+    "numpy",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -32,5 +33,10 @@
     "symbol": "wall_aligned_rotation",
     "public_sha256": "01bad9f073245a283e1be215795384f601e26704c749eabab29dca2044c6fd4e",
     "superseded_public_sha256": "479fdef660a4676e5e1ed18e1b67cbb142b7c99717066c75654b3fac8053fb68"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Build a gripper frame aligned to bowl-wall normals",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

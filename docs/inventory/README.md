@@ -23,3 +23,5 @@ The counts below describe raw Python files in eight canonical local roots. They 
 当前 `library/catalog.json` 登记了实际版本和迁移目标；只有 `pixel-error@1.0.0` 完成声明的离线验证，`ex001-tower-real2sim-replay@0.1.0` 完成归档端点验证。其他版本均保留实验性边界。
 
 达到“其他人拿到仓库后具备与本机相同的可执行能力”需要补齐运行环境、依赖版本、私有/厂商 SDK 的合法安装来源和真机配置。仅有源码快照不等于具备相同运行能力。
+
+历史候选盘点基线为 `4fb3765`。当前未关联资产以 [现行目录](../../library/infrastructure-assets.json) 为准。

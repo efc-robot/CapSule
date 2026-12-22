@@ -29,7 +29,8 @@
     "robot",
     "scipy.ndimage",
     "scipy.spatial.transform",
-    "vision"
+    "vision",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -41,5 +42,10 @@
     "symbol": "Readback",
     "public_sha256": "71e60ff41104cec9d447ae729ce313a0a4ba9191551e88ba9e03b4060fc959fd",
     "superseded_public_sha256": "4d1c71664e47d3359e9f8c1dee179ec448cd60252e90e3b84e7fc4cf9571a679"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Validate camera and actuator timestamps with fault latching",
+  "arm_count": 2,
+  "execution_status": "adapter-required"
 }

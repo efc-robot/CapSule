@@ -28,7 +28,8 @@
     "tower_cap.finish_primitives",
     "tower_cap.legal_joint_representative",
     "tower_cap.motion",
-    "tower_cap.rightmost_target"
+    "tower_cap.rightmost_target",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -40,5 +41,10 @@
     "symbol": "run",
     "public_sha256": "715d2fc89444ff85c0269ebbb57d5e67b7ec9775e37f6ccc477bd582be5c71a3",
     "superseded_public_sha256": "d5acfe0d0a122c08dc47e792ae48fdd2dd78291a1ac7d156fa7e6ed254311f66"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Run the observation-driven staged pouring sequence",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

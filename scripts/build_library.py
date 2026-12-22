@@ -4,7 +4,6 @@ from pathlib import Path
 import ast
 import hashlib
 import json
-from urllib.parse import quote
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,11 +32,11 @@ def main():
     catalog = data(LIBRARY / 'catalog.json')
     previous = {(x['environment'], x['id']): x for x in catalog['skills']}
     versions = defaultdict(list)
-    released_ids={'ex00165-vendor-control-motion','ex00165-vendor-sdk-service','ex00185-desktop-scan-toolkit'}
     for path in sorted((ROOT / 'skills').glob('*/*/*/skill.yaml')):
         doc = yaml.safe_load(path.read_text(encoding='utf-8'))
         env, skill, version, _ = path.relative_to(ROOT / 'skills').parts
-        assert (env, skill, version) == (doc['environment'], doc['id'], str(doc['version'])), path
+        if (env, skill, version) != (doc['environment'], doc['id'], str(doc['version'])):
+            raise ValueError(f'Manifest path mismatch: {path}')
         versions[env, skill].append((path, doc))
     source_skill = defaultdict(set)
     counts = {env: dict.fromkeys((f'L{i}' for i in range(5)), 0) for env in ('sim', 'real', 'shared')}
@@ -48,10 +47,11 @@ def main():
     skills = []
     for (env, sid), group in sorted(versions.items()):
         old = previous.get((env, sid), {})
-        path, doc = next(((p,d) for p,d in group if p.parent.name == old.get('recommended_version')), group[-1])
-        if sid in released_ids:
-            preferred=next(((p,d) for p,d in group if p.parent.name=='0.2.0'),None)
-            if preferred is not None:path,doc=preferred
+        group.sort(key=lambda item: tuple(map(int, item[0].parent.name.split('.'))))
+        preferred = [(p,d) for p,d in group if d.get('recommended')]
+        if len(preferred) > 1:
+            raise ValueError(f'Multiple recommended versions: {env}/{sid}')
+        path, doc = preferred[0] if preferred else next(((p,d) for p,d in group if p.parent.name == old.get('recommended_version')), group[-1])
         for package, m in group:
             version_key = f'{env}/{sid}@{package.parent.name}'
             origin = m.get('source') or {}
@@ -70,17 +70,14 @@ def main():
                     if source_record.get('public_sha256') == digest:
                         source_skill[source_record['root'] + '/' + source_record['path']].add(version_key)
         version = path.parent.name
-        if sid in released_ids and any(p.parent.name == '0.2.0' for p, _ in group):
-            path, doc = next((p,d) for p,d in group if p.parent.name == '0.2.0')
-            version = '0.2.0'
         counts[env][doc['level']] += 1
         entry = doc.get('entrypoint')
         code = path.with_name(entry.split(':')[0]) if entry else path.with_name('skill.py')
         record = dict(id=sid, environment=env, level=doc['level'], recommended_version=version,
                       status=doc['status'], runtime_verified=bool(doc.get('runtime_verified', doc['status'] == 'verified')),
-                      manifest_license=doc.get('license', doc.get('license_note', 'inherited or unknown; verify source-specific terms')), source_origin=doc.get('source', {}).get('origin', 'see source manifest'),
+                      manifest_license=doc['license'], ownership=doc.get('ownership', 'original'), execution_status=doc['execution_status'], arm_count=doc.get('arm_count'), source_origin=doc.get('source', {}).get('origin', 'see source manifest'),
 
-                      description=doc.get('description', sid), description_zh=doc.get('description_zh', doc.get('description_en', doc.get('description', sid))),
+                      description=doc['description_en'], description_zh=doc['description_zh'],
                       entrypoint=entry, manifest='../'+path.relative_to(ROOT).as_posix(),
                       route=doc.get('route','existing'), dependencies=doc.get('dependencies', []), skill_dependencies=doc.get('skill_dependencies', []), source=doc.get('source', {}), inputs=doc.get('inputs', []), preconditions=doc.get('preconditions', []), postconditions=doc.get('postconditions', []), limitations=doc.get('limitations', []),
                       verification=doc.get('verification','existing-record'), platforms=doc.get('platforms',[]),
@@ -101,7 +98,8 @@ def main():
     for row in source_records:
         p = ROOT / row['public_path']
         content = p.read_bytes()
-        assert hashlib.sha256(content).hexdigest() == row['public_sha256'], p
+        if hashlib.sha256(content).hexdigest() != row['public_sha256']:
+            raise ValueError(f'Source digest mismatch: {p}')
         row['asset_id'] = 'src-' + row['original_sha256'][:16]
         row['environment'] = 'sim' if 'sim' in row['root'] else 'real'
         row['related_skills'] = sorted(digest_refs[row['original_sha256']])
@@ -109,7 +107,9 @@ def main():
         row['usage'] = 'see-skill' if row['related_skills'] else 'archive-only'
         row['original_source_records'] = [dict(root=x['root'], path=x['path'], original_sha256=x['original_sha256']) for x in source_records if x.get('public_path') == row['public_path']]
         row['verification'] = 'source-indexed'
-        row['license'] = 'upstream terms require confirmation'
+        row.setdefault('license', 'PolyForm-Noncommercial-1.0.0' if p.suffix == '.py' else 'CC-BY-NC-4.0')
+        row.setdefault('declared_license', row['license'])
+        row.setdefault('ownership', 'original')
         row['summary'] = p.stem
         row['sha256'] = row['public_sha256']
         row['original_version'] = Path(row['path']).stem
@@ -137,28 +137,67 @@ def main():
         other = 'source-assets.md' if en else 'source-assets.en.md'
         lines = ['# Source asset library' if en else '# 源码与实验资产目录','',link(other,'中文' if en else 'English'),
                  (f"{totals['raw_files']} source records, {totals['unique_assets']} unique original digests. See the JSON for imports, public and original hashes, and usage status." if en else f"收录 {totals['raw_files']} 份来源记录，按原件摘要去重后为 {totals['unique_assets']} 个实现。JSON 包含依赖导入、原件与公开版摘要及调用条件。"),'',link('source-assets.json','Machine-readable index' if en else '机器可读索引'),
-                 '| Asset | Source | Publication | Related Skill versions |' if en else '| 资产 | 源码 | 公开状态 | 关联 Skill 版本 |','| --- | --- | --- | --- |']
+                 '| Asset | Source | Publication | License | Related Skill versions |' if en else '| 资产 | 源码 | 公开状态 | 许可 | 关联 Skill 版本 |','| --- | --- | --- | --- | --- |']
         for r in source_records:
             refs = []
             for ref in r['related_skills']:
                 k, ver = ref.split('@'); refs.append(link('../skills/'+k+'/'+ver+'/skill.yaml',ref))
-            lines.append(f"| {r['asset_id']} | {link('../'+r['public_path'],r['root']+'/'+r['path'])} | {r['publication']} | {' · '.join(refs)} |")
+            lines.append(f"| {r['asset_id']} | {link('../'+r['public_path'],r['root']+'/'+r['path'])} | {r['publication']} | {r['license']} | {' · '.join(refs)} |")
         save(LIBRARY/('source-assets.en.md' if en else 'source-assets.md'),'\n'.join(lines))
         lines = ['# Skill Library' if en else '# Skill 能力目录','',link('skills.md' if en else 'skills.en.md','中文' if en else 'English'),
-                 '| Skill | Environment | Level | Recommended | Status | Scope | Spec | Code |' if en else '| Skill | 环境 | 层级 | 推荐版本 | 状态 | 作用 | 说明 | 源码 |','| --- | --- | --- | --- | --- | --- | --- | --- |']
+                 '| Skill | Environment | Level | Recommended | Status | Execution | Scope | Spec | Code |' if en else '| Skill | 环境 | 层级 | 推荐版本 | 状态 | 执行边界 | 作用 | 说明 | 源码 |','| --- | --- | --- | --- | --- | --- | --- | --- | --- |']
         for row in skills:
             spec = row.get('spec_en' if en else 'spec_zh',row['manifest'])
-            lines.append(f"| {row['id']} | {row['environment']} | {row['level']} | {row['recommended_version']} | {row['status']} | {cell(row['description' if en else 'description_zh'])} | {link(spec,'Spec' if en else '说明')} | {link(row.get('code',row['manifest']),'Code' if en else '源码')} |")
+            lines.append(f"| {row['id']} | {row['environment']} | {row['level']} | {row['recommended_version']} | {row['status']} | {row['execution_status']} | {cell(row['description' if en else 'description_zh'])} | {link(spec,'Spec' if en else '说明')} | {link(row.get('code',row['manifest']),'Code' if en else '源码')} |")
         save(LIBRARY/('skills.en.md' if en else 'skills.md'),'\n'.join(lines))
-    catalog.update(schema_version=3,skills=skills+targets,skill_counts=counts,
-                   full_source_archive=dict(**totals,index='source-assets.json'))
+    scenes = []
+    for manifest in sorted((ROOT / 'scenes').glob('*/*/*/scene.yaml')):
+        doc = yaml.safe_load(manifest.read_text(encoding='utf-8'))
+        scenes.append(dict(doc, entry='../' + manifest.with_name('SCENE.md').relative_to(ROOT).as_posix(),
+                           entry_en='../' + manifest.with_name('SCENE.en.md').relative_to(ROOT).as_posix(),
+                           manifest='../' + manifest.relative_to(ROOT).as_posix()))
+    experiences = []
+    for path in sorted((ROOT / 'experience').rglob('*.md')):
+        text = path.read_text(encoding='utf-8')
+        if not text.startswith('---\n'):
+            continue
+        doc = yaml.safe_load(text.split('---', 2)[1])
+        experiences.append(dict(doc, entry='../' + path.relative_to(ROOT).as_posix(),
+                                entry_en='../' + path.with_name(path.stem + '.en.md').relative_to(ROOT).as_posix()))
+    for kind, rows in [('scenes', scenes), ('experience', experiences)]:
+        for en in (False, True):
+            lines = ['# ' + (kind.title() if en else ('场景目录' if kind == 'scenes' else '经验目录')), '',
+                     link(kind + ('.md' if en else '.en.md'), '中文' if en else 'English'), '',
+                     '| ID | Version | Status | Entry |', '| --- | --- | --- | --- | --- |']
+            for row in rows:
+                entry = row['entry_en' if en else 'entry']
+                lines.append(f"| {row['id']} | {row.get('version', '—')} | {row['status']} | {link(entry, row['title' if en else 'title_zh'])} |")
+            save(LIBRARY / (kind + ('.en.md' if en else '.md')), '\n'.join(lines))
+    catalog.update(schema_version=4, skills=skills, scenes=scenes, experience=experiences, skill_counts=counts,
+                   full_source_archive=dict(**totals, index='source-assets.json'))
     emit(LIBRARY/'catalog.json',catalog)
+
+    def github(path):
+        return 'https://github.com/efc-robot/CapSule/blob/main/' + path.removeprefix('../')
 
     site_skills = []
     for skill in skills:
-        base = skill['manifest'].removeprefix('../')
-        site_skills.append(dict(id=skill['id'], environment=skill['environment'], level=skill['level'], version=skill['recommended_version'], status=skill['status'], runtime_verified=skill['runtime_verified'], nameZh=skill['description_zh'], nameEn=skill['description'], descZh=skill['description_zh'], descEn=skill['description'], spec='https://github.com/efc-robot/CapSule/blob/main/' + base.replace('/skill.yaml','/SKILL.md'), specEn='https://github.com/efc-robot/CapSule/blob/main/' + base.replace('/skill.yaml','/SKILL.en.md'), manifest='https://github.com/efc-robot/CapSule/blob/main/' + base, code='https://github.com/efc-robot/CapSule/blob/main/' + base.replace('/skill.yaml','/skill.py'), evidence='https://github.com/efc-robot/CapSule/blob/main/' + base.replace('/skill.yaml','/evidence/validation.json'), archive='https://github.com/efc-robot/CapSule/blob/main/' + skill.get('source',{}).get('archive_path','library/source-assets.md')) )
-    emit(ROOT/'docs/site/capability-index.json',dict(schema_version=1,skills=site_skills,counts=counts,source=totals))
+        site_skills.append(dict(id=skill['id'], environment=skill['environment'], level=skill['level'],
+                                version=skill['recommended_version'], status=skill['status'],
+                                runtime_verified=skill['runtime_verified'], platforms=skill['platforms'],
+                                arm_count=skill['arm_count'], execution_status=skill['execution_status'],
+                                nameZh=skill['description_zh'], nameEn=skill['description'],
+                                descZh=skill['description_zh'], descEn=skill['description'],
+                                spec=github(skill['spec_zh']), specEn=github(skill['spec_en']),
+                                manifest=github(skill['manifest']), code=github(skill['code']),
+                                evidence=github(skill['evidence']),
+                                archive=github(skill['source'].get('archive_path', 'library/source-assets.md'))))
+    def site_assets(rows):
+        return [dict(id=r['id'], version=r.get('version', '—'), status=r['status'],
+                     nameZh=r['title_zh'], nameEn=r['title'],
+                     href=github(r['entry']), hrefEn=github(r['entry_en'])) for r in rows]
+    emit(ROOT/'docs/site/capability-index.json', dict(schema_version=2, skills=site_skills,
+         scenes=site_assets(scenes), experience=site_assets(experiences), counts=counts, source=totals))
 
     target_path = ROOT / 'docs/inventory/unavailable-level-targets.json'
     if target_path.is_file():

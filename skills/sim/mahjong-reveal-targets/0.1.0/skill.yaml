@@ -24,7 +24,8 @@
     "numpy",
     "place",
     "rightmost_target",
-    "style"
+    "style",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -36,5 +37,10 @@
     "symbol": "reveal_tiles",
     "public_sha256": "01f6246be473f656cf40d971ac66f9f4692aba1dd1251c47b6da9e9c8e690c23",
     "superseded_public_sha256": "83aa318d9226edd6c3bb40271a51af07e29b6e6cfb5c25afac62b0137345cdb4"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Reveal selected tiles from the observed entry state",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

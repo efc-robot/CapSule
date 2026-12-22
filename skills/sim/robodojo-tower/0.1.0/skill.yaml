@@ -5,24 +5,37 @@ environment: sim
 status: experimental
 runtime_verified: false
 entrypoint: skill.py:place_board_bimanual
-description: "Simulation tower route preserving pickup, carry, support release, withdrawal, paired motion, planner and contract modules."
+description: Simulation tower route preserving pickup, carry, support release, withdrawal,
+  paired motion, planner and contract modules.
 platforms: []
 inputs: []
 preconditions:
-  - original runtime and dependencies declared in SKILL.md
+- original runtime and dependencies declared in SKILL.md
 postconditions: []
-dependencies: []
+dependencies:
+- numpy
+- scipy
+- threadpoolctl
+- 'original host module: tower_cap'
 coverage:
   verified: []
   untested:
-    - full original runtime
+  - full original runtime
 strengths:
-  - source preserved with route and version
+- source preserved with route and version
 limitations:
-  - "Host runtime and model inputs are required; not standalone runnable."
+- Host runtime and model inputs are required; not standalone runnable.
 evidence:
-  - evidence/validation.json
+- evidence/validation.json
 source:
-  origin: "upstream tower_cap"
+  origin: upstream tower_cap
   source_commit: null
   source_sha256: null
+license: PolyForm-Noncommercial-1.0.0
+ownership: original
+description_en: Simulation tower route preserving pickup, carry, support release,
+  withdrawal, paired motion, planner and contract modules.
+description_zh: 仿真搭塔源码，涵盖抓取、搬运、支撑释放、撤离、双臂动作和规划。
+arm_count: null
+execution_status: source-only
+skill_dependencies: []

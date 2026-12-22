@@ -24,7 +24,8 @@
     "json",
     "numpy",
     "pathlib",
-    "re"
+    "re",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -36,5 +37,10 @@
     "symbol": "compute_target",
     "public_sha256": "919f0bb151c2dd339f512de74aeb17bd2ee7b3389e3fe3dc0b4c47388682e935",
     "superseded_public_sha256": "5e86188eda7093d3febab30c2a8afcb5d96fb1cafc5642d3e01e3e16e82045dd"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Construct a bonus-tile goal from poses and bounds",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

@@ -24,7 +24,8 @@
     "numpy",
     "scipy.optimize",
     "scipy.spatial",
-    "scipy.spatial.transform"
+    "scipy.spatial.transform",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -36,5 +37,10 @@
     "symbol": "stability_report",
     "public_sha256": "1b6b142574afaec2c6de64cfcde3369db4f1a28fd9282a6f52ef60b1063d3b9b",
     "superseded_public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Check stability in after-release pose samples",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

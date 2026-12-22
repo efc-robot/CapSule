@@ -23,7 +23,8 @@
     "json",
     "pathlib",
     "scene_adapter",
-    "skills"
+    "skills",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [
     "sim/tower-pick-place-block@0.1.0",
@@ -38,5 +39,10 @@
     "symbol": "run",
     "public_sha256": "35cf83eb506a9eb773f7d13743d1be3349a560384df4d19a3c6a04e981d45699",
     "superseded_public_sha256": "8246c475892f1b5418e60a075a28e02019b604f3c5ab1815d77f7ae93ff40cd9"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Run the original tower strategy against a scene structure plan",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

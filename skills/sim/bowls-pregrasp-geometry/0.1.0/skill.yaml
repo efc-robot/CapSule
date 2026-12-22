@@ -23,7 +23,8 @@
     "hashlib",
     "json",
     "numpy",
-    "pathlib"
+    "pathlib",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -35,5 +36,10 @@
     "symbol": "derive_pregrasp",
     "public_sha256": "9a2ec2d52f9341d32f4e485addd1c2eba5c5b78b0b9efb29517e5d2eefaff398",
     "superseded_public_sha256": "2a6e70d721e10024805493715b0ea4ad766cd2bbe0f3366eef4525bde6235f07"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Derive a pregrasp pose from bowl and hand geometry",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

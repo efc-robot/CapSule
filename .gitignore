@@ -9,3 +9,8 @@ outputs/
 *.hdf5
 archive/**/__pycache__/
 docs/site/check-*.png
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env.*
+!.env.example

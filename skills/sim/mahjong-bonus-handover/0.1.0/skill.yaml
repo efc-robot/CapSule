@@ -27,7 +27,8 @@
     "numpy",
     "pathlib",
     "rightmost_target",
-    "xml.etree.ElementTree"
+    "xml.etree.ElementTree",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -39,5 +40,10 @@
     "symbol": "run_handover",
     "public_sha256": "0e6c29fbfd5f7367ea63d7265000fc8275fbd344064e764a7386de7bb259489d",
     "superseded_public_sha256": "e8485378e0a4658f64fc6f64a6d3aa2234d69bc96f35873587e422e3607c6630"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Read pickup evidence and perform bonus-tile handover",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

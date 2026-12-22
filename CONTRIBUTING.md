@@ -98,3 +98,7 @@ source:
 6. 由指定维护者审核并合入。
 
 个人研究、不同机器人路线或长期实验均可使用 Fork。发布到能力目录的正式版本需要满足上述约定。
+
+## 清单分级与自动验证
+
+所有版本填写 license、ownership、description_en、description_zh、execution_status、入口、证据及准确的依赖版本。实验性来源按 source-only 或 adapter-required 标记，实际已验证的离线包按 offline-verified 标记。实验细节与运行示例逐步补齐。参照 [清单模板](templates/skill.yaml)，运行 `python scripts/verify_capsule.py`、`python -m unittest discover -s tests -v`、`python scripts/check_generated.py` 后提交 PR。

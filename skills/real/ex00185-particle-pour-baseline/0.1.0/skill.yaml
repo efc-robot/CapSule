@@ -5,24 +5,41 @@ environment: real
 status: experimental
 runtime_verified: false
 entrypoint: skill.py:tilt_pose
-description: "Real-world EX001 85 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out."
-platforms: []
+description: Real-world EX001 85 particle-pour sources covering tilt/IK inspection,
+  descend planning and timeline rendering. Network and credential helpers are filtered
+  out.
+platforms:
+- ex001
 inputs: []
 preconditions:
-  - original runtime and dependencies declared in SKILL.md
+- original runtime and dependencies declared in SKILL.md
 postconditions: []
-dependencies: []
+dependencies:
+- Pillow
+- numpy
+- 'original host module: openpath85'
+- scipy
 coverage:
   verified: []
   untested:
-    - full original runtime
+  - full original runtime
 strengths:
-  - source preserved with route and version
+- source preserved with route and version
 limitations:
-  - "Source snapshot only; hardware was not re-executed and claims keep the original evidence bounds."
+- Source snapshot only; hardware was not re-executed and claims keep the original
+  evidence bounds.
 evidence:
-  - evidence/validation.json
+- evidence/validation.json
 source:
-  origin: "85 real particle pour archive; filtered source"
+  origin: 85 real particle pour archive; filtered source
   source_commit: null
   source_sha256: null
+license: PolyForm-Noncommercial-1.0.0
+ownership: original
+description_en: Real-world EX001 85 particle-pour sources covering tilt/IK inspection,
+  descend planning and timeline rendering. Network and credential helpers are filtered
+  out.
+description_zh: EX001 85 真机颗粒倾倒源码，涵盖倾角及逆解检查、下降规划与时间线渲染。
+arm_count: 2
+execution_status: adapter-required
+skill_dependencies: []

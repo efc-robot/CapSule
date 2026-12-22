@@ -25,7 +25,8 @@
     "argparse",
     "json",
     "math",
-    "pathlib"
+    "pathlib",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -37,5 +38,10 @@
     "symbol": "pixel_error",
     "public_sha256": "ba1db1bb70979e83ea2e9f8145973f857f09172a93d480c88376b00282d3995a",
     "superseded_public_sha256": "62482cd40b2c245022de60fcde52533a33bf8ccd89cc2b9fcf957eddec7fd53d"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Compute wrist-image error from pen-holder and gripper labels",
+  "arm_count": 2,
+  "execution_status": "adapter-required"
 }

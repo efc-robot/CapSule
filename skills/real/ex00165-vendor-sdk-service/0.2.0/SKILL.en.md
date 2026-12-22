@@ -26,3 +26,5 @@ This version reads host and serial from CAPSULE_EX001_HOST and CAPSULE_EX001_SER
 The skill.py:call entrypoint fails closed until a local platform adapter and vendor runtime are installed. A repository checkout alone cannot open the on-site device.
 
 Device identity is represented by a local configuration marker. Configure it for the approved platform before execution.
+
+HTTP CLI binds only to loopback (127.0.0.1, ::1, localhost). Set a strong random CAPSULE_SDK_HTTP_TOKEN of at least 32 ASCII characters before startup. Every HTTP request requires Authorization: Bearer <token>. Site approval, vendor protections and exclusive session checks remain required.

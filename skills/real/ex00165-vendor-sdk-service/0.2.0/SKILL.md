@@ -24,3 +24,5 @@ EX001 65 vendor session and observation sources
 当前 skill.py:call 是失败关闭的适配入口。须先提供本地平台适配器和厂商运行时，单纯复制仓库不能连接现场设备。
 
 设备身份使用本地配置标记；需要按获批平台设置后才能执行。
+
+HTTP CLI 只允许回环监听（127.0.0.1、::1、localhost）。启动前设置强随机 CAPSULE_SDK_HTTP_TOKEN（至少 32 个 ASCII 字符），所有 HTTP 请求需要 Authorization: Bearer <token>。现场授权、厂商安全保护和独占会话仍须核验。

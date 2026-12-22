@@ -33,7 +33,8 @@
     "table_1000.experts.skills.hold.targets",
     "table_1000.experts.skills.hold.thin",
     "table_1000.experts.skills.place.strict",
-    "table_1000.experts.skills.push.motion"
+    "table_1000.experts.skills.push.motion",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -45,5 +46,10 @@
     "symbol": "grasp",
     "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
     "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Plan geometric grasp for a named object or part and check contact",
+  "arm_count": 1,
+  "execution_status": "adapter-required"
 }

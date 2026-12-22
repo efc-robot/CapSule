@@ -27,7 +27,8 @@
     "json_safety",
     "pathlib",
     "place",
-    "rightmost_target"
+    "rightmost_target",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [
     "sim/mahjong-bonus-pickup@0.1.0",
@@ -43,5 +44,10 @@
     "symbol": "run",
     "public_sha256": "41358f653ccefcbf2c1b72d05d9852314b2c6be51d85119166aeb79f7ef171e1",
     "superseded_public_sha256": "d56cb99e75be6ac254c132ea5ac8bce4376f159cfef54f3c2808c56b9a7d84fb"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Compose bonus-tile pickup, handover and placement",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

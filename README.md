@@ -16,9 +16,9 @@
 
 ## 从已有能力开始
 
-| Skill | Scene | Experience |
-| --- | --- | --- |
-| 查找原语、局部技能、组合和任务脚本 | 查找可复用的仿真场景和真机布置 | 查看验证证据、迁移方法和适用范围 |
+| Skill | Scene | Experience | Infrastructure |
+| --- | --- | --- | --- |
+| 查找原语、局部技能、组合和任务脚本 | 查找可复用的仿真场景和真机布置 | 查看验证证据、迁移方法和适用范围 | 检索归档基础设施源码 |
 | [技能目录](library/skills.md) | [场景目录](library/scenes.md) | [经验目录](library/experience.md) | [基础设施源码分类](library/infrastructure-assets.md) |
 
 ### Skill 怎么设计
@@ -28,6 +28,16 @@
 源码归档收录 728 条来源记录，按原始 SHA-256 去重得到 684 项源码资产。历史实现、诊断和辅助文件可从源码索引追溯，其中尚未直接关联 Skill 的源码另按用途分类，供检索与后续开发。[Skill 目录数据](library/catalog.json) · [源码资产索引](library/source-assets.md) · [基础设施源码分类](library/infrastructure-assets.md)
 
 ## 跑一个离线示例
+
+仅需代码与离线验证时，可以跳过 LFS 视频下载：
+
+```sh
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/efc-robot/CapSule.git
+cd CapSule
+python -m pip install -r requirements-replay.txt
+```
+
+需要完整证据摘要验证或观看视频时运行 `git lfs pull`。开发与 CI 依赖见 `requirements-dev.txt`，离线几何计算依赖见 `requirements-compute.txt`。
 
     python skills/shared/pixel-error/1.0.0/example.py
 
@@ -55,6 +65,6 @@ python skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py --verify
 
 同一路线的改动通过新版本发布。独立路线使用新 Skill ID，独立研究可使用 Fork。已有版本继续保留，由维护者审核 PR 并更新推荐版本。
 
-CapSule 独立建设。早期仿真资产和方法参考了 Table-1000。自有代码采用 PolyForm Noncommercial 1.0.0，适用文档与媒体采用 CC BY-NC 4.0。第三方内容沿用其原始条款。[许可](LICENSE) · [来源](NOTICE)
+CapSule 独立建设，维护者确认收录代码与资产均为原创。感谢 Table-1000 提供早期研究思路。源码、Skill、模型与研究资产采用 PolyForm Noncommercial 1.0.0，适用文档与媒体采用 CC BY-NC 4.0。[许可](LICENSE) · [来源](NOTICE)
 
 [完整交付汇报与验证边界](docs/DELIVERY.md)

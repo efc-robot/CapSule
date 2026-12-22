@@ -20,3 +20,5 @@ Experimental source snapshot. Some helpers are excluded; the remaining snapshot 
 The skill.py:call entrypoint fails closed until a local platform adapter and vendor runtime are installed. A repository checkout alone cannot open the on-site device.
 
 Device identity is represented by a local configuration marker. Configure it for the approved platform before execution.
+
+Archive limits: check85.py is withheld; the original Isaac_EX001 tower directory and site logs are absent. Historical pull85.py and run_approach require the original context. Use an approved local platform adapter.

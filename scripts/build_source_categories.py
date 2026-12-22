@@ -62,7 +62,7 @@ def main():
         records.append({
             'asset_id': primary['asset_id'], 'original_sha256': digest,
             'category_ids': categories,
-            'classification': 'filename-summary-import-and-source-root heuristic',
+            'classification': 'filename-summary-and-source-root heuristic',
             'review_status': 'unreviewed', 'confidence': confidence,
             'environment': primary.get('environment'),
             'paths': [{

@@ -17,7 +17,12 @@
     "Verify identity, current state, and protection before live use"
   ],
   "postconditions": [],
-  "dependencies": [],
+  "dependencies": [
+    "numpy",
+    "bundled/local module: paired_feedback_lean",
+    "bundled/local module: sdk65_runtime",
+    "approved vendor SDK x2robot==1.0.9"
+  ],
   "coverage": {
     "verified": [],
     "untested": [
@@ -37,6 +42,16 @@
   "source": {
     "origin": "EX001 65 vendor session and observation sources",
     "source_commit": null,
-    "source_sha256": null
-  }
+    "source_sha256": null,
+    "archive_path": "archive/source/65-real/sdk65_lean.py",
+    "public_sha256": "c8ea33e83087359234ed1e5ed27819cb326cd96e74b84f59330c7fb323eaf63c",
+    "previous_public_sha256": "899c1c4eb2c8de2d050eb23a69e09cec37ded562be469f4b0a2d440387bffcd1"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "EX001 65 single-owner vendor SDK service for staged observation, state readback, gripper and trajectory feedback, and recording.",
+  "description_zh": "EX001 65 单所有者 SDK 服务，涵盖分阶段观测、状态回读、夹爪与轨迹反馈和录制。",
+  "arm_count": 2,
+  "execution_status": "adapter-required",
+  "skill_dependencies": []
 }

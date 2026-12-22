@@ -15,7 +15,7 @@ The main delivery commit is 6d6604b, relative to ba91af7. It changed 1,255 files
 
 Recommended-version maturity is one verified, one partial and 90 experimental. Layer totals count distinct IDs through their recommended versions. Historical versions have their own count.
 
-The source Library indexes 728 records, 684 original digests and 44 duplicate copies. Public archive files comprise 724 Python sources and four explanatory placeholders for locally retained login-related originals. Site configuration was redacted in 167 records. After correcting public hashes, 149 original digests link to 89 Skill IDs. Each source record provides provenance, hashes, imports and related capabilities.
+The source Library indexes 728 records, 684 original digests and 44 duplicate copies. Public archive files comprise 724 Python sources and four explanatory placeholders for locally retained login-related originals. Site configuration was redacted in 177 records. After correcting public hashes, 149 original digests link to 89 Skill IDs. Each source record provides provenance, hashes, imports and related capabilities.
 
 The EX001 tower simulation Scene 1.0.0 includes robot and G-gripper models, workbench and blocks, cameras, calibration, replay XML, tracks and archived Isaac comparison data. Two real-workbench profiles record tower and desktop setup requirements. One bilingual archived-replay Experience is formally indexed. Other experience directions remain pending. The website includes 13 Git LFS showcase videos.
 
@@ -51,8 +51,10 @@ Full equivalence to the local research environment has not been achieved. Isaac 
 
 Bilingual entry documents exist. Some Chinese manifests and guides retain English content, and some English entries retain Chinese source descriptions. Scene and Experience Markdown indices still contain older pending directions. Editorial completion and further capability extraction remain open.
 
-Published 0.1.0 content was edited during the previous delivery to redact device identity. This was an exception to the agreed immutability rule. Earlier commits remain accessible, including earlier identifiers. Current-tree redaction did not purge Git history. Four login-related originals are represented by explanation pages. Table-1000 upstream licensing still requires confirmation, and CapSule-owned terms do not establish upstream redistribution rights.
+Published 0.1.0 content was edited during the previous delivery to redact device identity. This was an exception to the agreed immutability rule. Earlier commits remain accessible, including earlier identifiers. Current-tree redaction did not purge Git history. Four login-related originals are represented by explanation pages. The maintainers confirm that included code and assets are original; applicable CapSule licenses are recorded per asset.
 
 ## Integrity correction accompanying this report
 
 The final whitespace normalization in 6d6604b changed 724 archived Python files after their public hashes had been generated. This follow-up refreshes those 724 hashes and 69 Skill source references, preserves original and superseded public hashes, and regenerates the Library and website data. Source digests associated with Skills increased from 39 to 149. The checker now separates 92 Skill IDs from 95 version packages and reports recommended-version layer counts. The generated catalog retains the existing verified pixel-error status, and L4 candidate indexing no longer depends on untracked local .git files.
+
+Current corrections: the three Scene summary hashes referred to files without final newlines. Commit 6d6604b added final newlines without changing values; public checksums have been corrected. The current tree and model snapshot have been sanitized; Git history has been retained. Contract, dependency, evidence, negative and Scene checksum checks are now included.

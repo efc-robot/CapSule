@@ -1,12 +1,12 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "project": "CapSule",
   "full_source_archive": {
     "raw_files": 728,
     "unique_assets": 684,
     "duplicate_file_count": 44,
     "source_snapshot": 724,
-    "redacted_for_publication": 167,
+    "redacted_for_publication": 177,
     "local_only": 4,
     "source_formats": {
       ".py": 724,
@@ -14,8 +14,8 @@
     },
     "direct_source_links": 149,
     "publication": {
-      "source-snapshot": 557,
-      "parameterize-site-config": 167,
+      "source-snapshot": 547,
+      "parameterize-site-config": 177,
       "local-original": 4
     },
     "index": "source-assets.json"
@@ -28,7 +28,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Check homing samples against source recovery preconditions",
       "description_zh": "检查归位状态样本是否满足原恢复规程",
@@ -38,7 +41,8 @@
       "dependencies": [
         "dataclasses",
         "math",
-        "time"
+        "time",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -74,7 +78,8 @@
           "dependencies": [
             "dataclasses",
             "math",
-            "time"
+            "time",
+            "PyYAML==6.0.1"
           ],
           "skill_dependencies": [],
           "preconditions": [
@@ -99,14 +104,19 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "65 号搭塔视觉闭环",
-      "description": "在给定目标与观测上运行残差计算和局部对齐工作单元。",
+      "description": "Compute residuals and local alignment from specified targets and observations.",
       "description_zh": "在给定目标与观测上运行残差计算和局部对齐工作单元。",
       "entrypoint": "skill.py:Align",
       "manifest": "../skills/real/ex00165-align-worker/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "numpy"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "65 号搭塔视觉闭环",
@@ -122,13 +132,35 @@
         "依赖原任务标定与输入格式；不直接控制实机。"
       ],
       "verification": "existing-record",
-      "platforms": [],
+      "platforms": [
+        "ex001"
+      ],
       "spec_zh": "../skills/real/ex00165-align-worker/0.1.0/SKILL.md",
       "spec_en": "../skills/real/ex00165-align-worker/0.1.0/SKILL.en.md",
       "versions": [
         "0.1.0"
       ],
-      "hosts": [],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L1",
+          "entrypoint": "skill.py:Align",
+          "dependencies": [
+            "numpy"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "declared source runtime available"
+          ],
+          "postconditions": [],
+          "limitations": [
+            "依赖原任务标定与输入格式；不直接控制实机。"
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
       "code": "../skills/real/ex00165-align-worker/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-align-worker/0.1.0/example.py",
       "evidence": "../skills/real/ex00165-align-worker/0.1.0/evidence/validation.json"
@@ -140,7 +172,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Verify grasp bounds in the paired feedback loop",
       "description_zh": "验证双臂反馈循环中的夹持边界",
@@ -150,7 +185,8 @@
       "dependencies": [
         "math",
         "numpy",
-        "time"
+        "time",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -186,7 +222,8 @@
           "dependencies": [
             "math",
             "numpy",
-            "time"
+            "time",
+            "PyYAML==6.0.1"
           ],
           "skill_dependencies": [],
           "preconditions": [
@@ -211,7 +248,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Prepare a bounded action with independent planner review",
       "description_zh": "使用独立证据审核有界动作",
@@ -282,7 +322,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Validate camera and actuator timestamps with fault latching",
       "description_zh": "校验相机与执行器采样时间并锁存异常",
@@ -297,7 +340,8 @@
         "robot",
         "scipy.ndimage",
         "scipy.spatial.transform",
-        "vision"
+        "vision",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -338,7 +382,8 @@
             "robot",
             "scipy.ndimage",
             "scipy.spatial.transform",
-            "vision"
+            "vision",
+            "PyYAML==6.0.1"
           ],
           "skill_dependencies": [],
           "preconditions": [
@@ -363,7 +408,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Read a synchronized observation snapshot",
       "description_zh": "读取同步观测快照",
@@ -434,7 +482,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Call a read-only method registered by the owner service",
       "description_zh": "调用服务目录登记的只读方法",
@@ -505,7 +556,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Release an unarmed session through protection checks",
       "description_zh": "在保护检查下释放未激活会话",
@@ -576,7 +630,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Read the action receipt and execution status",
       "description_zh": "查询动作回执与执行状态",
@@ -647,7 +704,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Read paired RGB-D observations",
       "description_zh": "读取已配对的 RGB-D 观测",
@@ -718,7 +778,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Submit a previously reviewed action receipt once",
       "description_zh": "执行一次已经审核的动作回执",
@@ -789,7 +852,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Bind to an existing single-owner SDK session",
       "description_zh": "绑定到已有唯一 SDK 会话",
@@ -797,7 +863,8 @@
       "manifest": "../skills/real/ex00165-sdk-session/0.1.0/skill.yaml",
       "route": "guarded-session",
       "dependencies": [
-        "configured original EX001 owner client and Unix socket"
+        "configured original EX001 owner client and Unix socket",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -831,7 +898,8 @@
           "level": "L0",
           "entrypoint": "skill.py:call",
           "dependencies": [
-            "configured original EX001 owner client and Unix socket"
+            "configured original EX001 owner client and Unix socket",
+            "PyYAML==6.0.1"
           ],
           "skill_dependencies": [],
           "preconditions": [
@@ -856,7 +924,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Read robot protection and session status",
       "description_zh": "查询设备保护和会话状态",
@@ -927,10 +998,13 @@
       "recommended_version": "0.2.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "EX001 65 vendor control and motion sources",
       "description": "EX001 65 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions.",
-      "description_zh": "EX001 65 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions.",
+      "description_zh": "EX001 65 经审核的会话管理与运动调用源码，覆盖关节、末端位姿、升降、头部、夹爪、归位、停止与完成条件。",
       "entrypoint": "skill.py:call",
       "manifest": "../skills/real/ex00165-vendor-control-motion/0.2.0/skill.yaml",
       "route": "existing",
@@ -959,7 +1033,7 @@
       ],
       "verification": "existing-record",
       "platforms": [
-        "EX001"
+        "ex001"
       ],
       "spec_zh": "../skills/real/ex00165-vendor-control-motion/0.2.0/SKILL.md",
       "spec_en": "../skills/real/ex00165-vendor-control-motion/0.2.0/SKILL.en.md",
@@ -969,7 +1043,7 @@
       ],
       "hosts": [
         {
-          "platform": "EX001",
+          "platform": "ex001",
           "level": "L2",
           "entrypoint": "skill.py:call",
           "dependencies": [
@@ -1005,10 +1079,13 @@
       "recommended_version": "0.2.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "EX001 65 vendor session and observation sources",
       "description": "EX001 65 single-owner vendor SDK service for staged observation, state readback, gripper and trajectory feedback, and recording.",
-      "description_zh": "EX001 65 single-owner vendor SDK service for staged observation, state readback, gripper and trajectory feedback, and recording.",
+      "description_zh": "EX001 65 单所有者 SDK 服务，涵盖分阶段观测、状态回读、夹爪与轨迹反馈和录制。",
       "entrypoint": "skill.py:call",
       "manifest": "../skills/real/ex00165-vendor-sdk-service/0.2.0/skill.yaml",
       "route": "existing",
@@ -1021,7 +1098,10 @@
       "source": {
         "origin": "EX001 65 vendor session and observation sources",
         "source_commit": null,
-        "source_sha256": null
+        "source_sha256": null,
+        "archive_path": "archive/source/65-real/sdk65_lean.py",
+        "public_sha256": "c8ea33e83087359234ed1e5ed27819cb326cd96e74b84f59330c7fb323eaf63c",
+        "previous_public_sha256": "899c1c4eb2c8de2d050eb23a69e09cec37ded562be469f4b0a2d440387bffcd1"
       },
       "inputs": [],
       "preconditions": [
@@ -1037,7 +1117,7 @@
       ],
       "verification": "existing-record",
       "platforms": [
-        "EX001"
+        "ex001"
       ],
       "spec_zh": "../skills/real/ex00165-vendor-sdk-service/0.2.0/SKILL.md",
       "spec_en": "../skills/real/ex00165-vendor-sdk-service/0.2.0/SKILL.en.md",
@@ -1047,7 +1127,7 @@
       ],
       "hosts": [
         {
-          "platform": "EX001",
+          "platform": "ex001",
           "level": "L2",
           "entrypoint": "skill.py:call",
           "dependencies": [
@@ -1083,10 +1163,13 @@
       "recommended_version": "0.2.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "85 desktop scan archive; filtered source",
       "description": "EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out.",
-      "description_zh": "EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out.",
+      "description_zh": "EX001 85 桌面扫描与操作源码，覆盖几何、腕部拟合、接近、净空、夹持和观测。",
       "entrypoint": "skill.py:call",
       "manifest": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/skill.yaml",
       "route": "existing",
@@ -1115,7 +1198,7 @@
       ],
       "verification": "existing-record",
       "platforms": [
-        "EX001"
+        "ex001"
       ],
       "spec_zh": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/SKILL.md",
       "spec_en": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/SKILL.en.md",
@@ -1125,7 +1208,7 @@
       ],
       "hosts": [
         {
-          "platform": "EX001",
+          "platform": "ex001",
           "level": "L2",
           "entrypoint": "skill.py:call",
           "dependencies": [
@@ -1161,7 +1244,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Check device, initial-state and recording conditions before home",
       "description_zh": "核对归位前的设备、初态与录像",
@@ -1169,7 +1255,8 @@
       "manifest": "../skills/real/ex00185-home-check/0.1.0/skill.yaml",
       "route": "source-adapter",
       "dependencies": [
-        "x2robot.sdk"
+        "x2robot.sdk",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -1203,7 +1290,8 @@
           "level": "L1",
           "entrypoint": "skill.py:call",
           "dependencies": [
-            "x2robot.sdk"
+            "x2robot.sdk",
+            "PyYAML==6.0.1"
           ],
           "skill_dependencies": [],
           "preconditions": [
@@ -1228,9 +1316,12 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "85 号笔入笔筒离线评估",
-      "description": "读取已保存的标签、事件与标定，计算腕部图像误差和动作能力边界。",
+      "description": "Evaluate wrist-image error and action coverage from archived labels, events and calibration.",
       "description_zh": "读取已保存的标签、事件与标定，计算腕部图像误差和动作能力边界。",
       "entrypoint": "skill.py:main",
       "manifest": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/skill.yaml",
@@ -1251,13 +1342,33 @@
         "只做离线评估，不发送动作，不从像素直接产生运动量。"
       ],
       "verification": "existing-record",
-      "platforms": [],
+      "platforms": [
+        "ex001"
+      ],
       "spec_zh": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/SKILL.md",
       "spec_en": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/SKILL.en.md",
       "versions": [
         "0.1.0"
       ],
-      "hosts": [],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L1",
+          "entrypoint": "skill.py:main",
+          "dependencies": [],
+          "skill_dependencies": [],
+          "preconditions": [
+            "declared source runtime available"
+          ],
+          "postconditions": [],
+          "limitations": [
+            "只做离线评估，不发送动作，不从像素直接产生运动量。"
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
       "code": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/skill.py",
       "demo": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/example.py",
       "evidence": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/evidence/validation.json"
@@ -1269,14 +1380,22 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "85 real particle pour archive; filtered source",
       "description": "Real-world EX001 85 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out.",
-      "description_zh": "Real-world EX001 85 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out.",
+      "description_zh": "EX001 85 真机颗粒倾倒源码，涵盖倾角及逆解检查、下降规划与时间线渲染。",
       "entrypoint": "skill.py:tilt_pose",
       "manifest": "../skills/real/ex00185-particle-pour-baseline/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "Pillow",
+        "numpy",
+        "original host module: openpath85",
+        "scipy"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "85 real particle pour archive; filtered source",
@@ -1292,13 +1411,38 @@
         "Source snapshot only; hardware was not re-executed and claims keep the original evidence bounds."
       ],
       "verification": "existing-record",
-      "platforms": [],
+      "platforms": [
+        "ex001"
+      ],
       "spec_zh": "../skills/real/ex00185-particle-pour-baseline/0.1.0/SKILL.md",
       "spec_en": "../skills/real/ex00185-particle-pour-baseline/0.1.0/SKILL.en.md",
       "versions": [
         "0.1.0"
       ],
-      "hosts": [],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L3",
+          "entrypoint": "skill.py:tilt_pose",
+          "dependencies": [
+            "Pillow",
+            "numpy",
+            "original host module: openpath85",
+            "scipy"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "original runtime and dependencies declared in SKILL.md"
+          ],
+          "postconditions": [],
+          "limitations": [
+            "Source snapshot only; hardware was not re-executed and claims keep the original evidence bounds."
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
       "code": "../skills/real/ex00185-particle-pour-baseline/0.1.0/skill.py",
       "demo": "../skills/real/ex00185-particle-pour-baseline/0.1.0/example.py",
       "evidence": "../skills/real/ex00185-particle-pour-baseline/0.1.0/evidence/validation.json"
@@ -1310,7 +1454,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Compute wrist-image error from pen-holder and gripper labels",
       "description_zh": "用笔筒和夹爪标注计算腕图误差",
@@ -1321,7 +1468,8 @@
         "argparse",
         "json",
         "math",
-        "pathlib"
+        "pathlib",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -1358,7 +1506,8 @@
             "argparse",
             "json",
             "math",
-            "pathlib"
+            "pathlib",
+            "PyYAML==6.0.1"
           ],
           "skill_dependencies": [],
           "preconditions": [
@@ -1383,7 +1532,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Generate a continuous approach and hand it to the executor after callback review",
       "description_zh": "生成连续接近轨迹并经回调审核后交给执行器",
@@ -1397,7 +1549,8 @@
         "math",
         "numpy",
         "pathlib",
-        "time"
+        "time",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -1437,7 +1590,8 @@
             "math",
             "numpy",
             "pathlib",
-            "time"
+            "time",
+            "PyYAML==6.0.1"
           ],
           "skill_dependencies": [],
           "preconditions": [
@@ -1462,7 +1616,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 1,
       "source_origin": "see source manifest",
       "description": "Project calibrated wrist rays onto the known work surface",
       "description_zh": "将腕图校准像素射线投影到已知桌面",
@@ -1531,7 +1688,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Estimate board relative height within a validated reference bracket",
       "description_zh": "在经核验参考范围内估计板件相对高度",
@@ -1542,7 +1702,8 @@
         "cv2",
         "numpy",
         "scipy.optimize",
-        "scipy.spatial.transform"
+        "scipy.spatial.transform",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -1562,13 +1723,39 @@
       ],
       "limitations": [],
       "verification": "syntax-and-symbol",
-      "platforms": [],
+      "platforms": [
+        "ex001"
+      ],
       "spec_zh": "../skills/shared/ex001-board-relative-height/0.1.0/SKILL.md",
       "spec_en": "../skills/shared/ex001-board-relative-height/0.1.0/SKILL.en.md",
       "versions": [
         "0.1.0"
       ],
-      "hosts": [],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L1",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "cv2",
+            "numpy",
+            "scipy.optimize",
+            "scipy.spatial.transform",
+            "PyYAML==6.0.1"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Use matching source units, state, and scene."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
       "code": "../skills/shared/ex001-board-relative-height/0.1.0/skill.py",
       "evidence": "../skills/shared/ex001-board-relative-height/0.1.0/evidence/validation.json"
     },
@@ -1579,7 +1766,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Advance paired feedback from tracking error",
       "description_zh": "根据跟踪误差推进双臂反馈阶段",
@@ -1589,7 +1779,8 @@
       "dependencies": [
         "math",
         "numpy",
-        "time"
+        "time",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -1609,13 +1800,38 @@
       ],
       "limitations": [],
       "verification": "syntax-and-symbol",
-      "platforms": [],
+      "platforms": [
+        "ex001"
+      ],
       "spec_zh": "../skills/shared/ex001-paired-feedback-phase/0.1.0/SKILL.md",
       "spec_en": "../skills/shared/ex001-paired-feedback-phase/0.1.0/SKILL.en.md",
       "versions": [
         "0.1.0"
       ],
-      "hosts": [],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L0",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "math",
+            "numpy",
+            "time",
+            "PyYAML==6.0.1"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Use matching source units, state, and scene."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
       "code": "../skills/shared/ex001-paired-feedback-phase/0.1.0/skill.py",
       "evidence": "../skills/shared/ex001-paired-feedback-phase/0.1.0/evidence/validation.json"
     },
@@ -1626,7 +1842,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Select the nearest legal equivalent joint representation",
       "description_zh": "从等价关节角表示中选择最近的合法值",
@@ -1636,7 +1855,8 @@
       "dependencies": [
         "math",
         "numpy",
-        "xml.etree.ElementTree"
+        "xml.etree.ElementTree",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -1673,7 +1893,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Validate rigid-body and fluid data at an exact sample",
       "description_zh": "按采样编号校验刚体与粒子数据边界",
@@ -1682,7 +1905,8 @@
       "route": "source-adapter",
       "dependencies": [
         "json",
-        "numpy"
+        "numpy",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -1719,14 +1943,19 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "85 号桌面颗粒仿真回读审计",
-      "description": "核查记录与回读的刚体、关节和液体粒子字段并返回最大绝对偏差。",
+      "description": "Check archived and read-back rigid body, joint and particle fields and return maximum absolute differences.",
       "description_zh": "核查记录与回读的刚体、关节和液体粒子字段并返回最大绝对偏差。",
       "entrypoint": "skill.py:compare_readback",
       "manifest": "../skills/shared/liquid-state-audit/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "numpy"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "85 号桌面颗粒仿真回读审计",
@@ -1760,7 +1989,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Measure opposing edges in a rectified image",
       "description_zh": "用整平图像测量平行夹持的一对边缘",
@@ -1771,7 +2003,8 @@
         "cv2",
         "dataclasses",
         "itertools",
-        "numpy"
+        "numpy",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -1808,10 +2041,13 @@
       "recommended_version": "1.0.0",
       "status": "verified",
       "runtime_verified": true,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "offline-verified",
+      "arm_count": null,
       "source_origin": "local visual-servo assessment example",
       "description": "Compute image-space error between a target and gripper center.",
-      "description_zh": "Compute image-space error between a target and gripper center.",
+      "description_zh": "计算目标与夹爪中心之间的图像空间误差。",
       "entrypoint": "skill.py:run",
       "manifest": "../skills/shared/pixel-error/1.0.0/skill.yaml",
       "route": "existing",
@@ -1855,14 +2091,20 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "85 号颗粒倾倒实验的几何模块",
-      "description": "在调用者坐标系中根据观测瓶姿、腕部估计和目标碗位姿计算倾倒瓶身与 TCP 目标。",
+      "description": "Compute bottle and TCP pouring targets from observed bottle, wrist and bowl poses in the caller frame.",
       "description_zh": "在调用者坐标系中根据观测瓶姿、腕部估计和目标碗位姿计算倾倒瓶身与 TCP 目标。",
       "entrypoint": "skill.py:targets",
       "manifest": "../skills/shared/pour-target-geometry/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "numpy",
+        "scipy"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "85 号颗粒倾倒实验的几何模块",
@@ -1896,14 +2138,21 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "65 号真机定位与标定材料",
-      "description": "从像素射线、三角化和平面拟合估计局部几何位姿。",
+      "description": "Estimate local geometry and pose using pixel rays, triangulation and plane fitting.",
       "description_zh": "从像素射线、三角化和平面拟合估计局部几何位姿。",
       "entrypoint": "skill.py:solve_local_pose",
       "manifest": "../skills/shared/ray-pose-estimation/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "opencv-python-headless",
+        "numpy",
+        "scipy"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "65 号真机定位与标定材料",
@@ -1937,9 +2186,12 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "85 号颗粒倾倒仿真及迁移材料",
-      "description": "把粗粒度倾倒目标关节序列细分为受控的小步命令并保留收尾段。",
+      "description": "Densify coarse pouring joint targets into controlled small steps and preserve the finishing segment.",
       "description_zh": "把粗粒度倾倒目标关节序列细分为受控的小步命令并保留收尾段。",
       "entrypoint": "skill.py:paced_commands",
       "manifest": "../skills/shared/slow-pour-pacing/0.1.0/skill.yaml",
@@ -1978,7 +2230,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Aggregate contact evidence and flag sides needing adjustment",
       "description_zh": "汇总接触证据并标记需要调整的侧",
@@ -2021,7 +2276,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Check image depth encoder and ordering evidence",
       "description_zh": "校验图像深度关节与时间顺序证据",
@@ -2066,7 +2324,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Check grasp aperture and drift for object types",
       "description_zh": "检查物体夹持开度与漂移",
@@ -2111,7 +2372,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Parameterize and check a planned path",
       "description_zh": "插值并复核规划候选轨迹",
@@ -2119,7 +2383,8 @@
       "manifest": "../skills/shared/trajectory-rrt-parameterize/0.1.0/skill.yaml",
       "route": "source-adapter",
       "dependencies": [
-        "numpy"
+        "numpy",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2156,7 +2421,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Choose the next alignment step from paired wrist readings",
       "description_zh": "从双腕读数选择下一步对中动作",
@@ -2169,7 +2437,8 @@
         "dataclasses",
         "math",
         "recovery",
-        "typing"
+        "typing",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2206,7 +2475,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Fuse wrist measurements and report disagreement",
       "description_zh": "融合腕部测量并报告分歧",
@@ -2219,7 +2491,8 @@
         "dataclasses",
         "math",
         "recovery",
-        "typing"
+        "typing",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2256,7 +2529,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Derive a pregrasp pose from bowl and hand geometry",
       "description_zh": "根据碗和夹爪几何计算预抓姿态",
@@ -2267,7 +2543,8 @@
         "hashlib",
         "json",
         "numpy",
-        "pathlib"
+        "pathlib",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2304,7 +2581,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Compute tabletop clearance from vertices and object pose",
       "description_zh": "从物体顶点和姿态计算离桌净空",
@@ -2314,7 +2594,8 @@
       "dependencies": [
         "copy",
         "hashlib",
-        "numpy"
+        "numpy",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2351,7 +2632,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Select a transfer order from object and arm-base positions",
       "description_zh": "按物体与臂基座位置选择移运顺序",
@@ -2359,7 +2643,8 @@
       "manifest": "../skills/sim/bowls-transfer-order/0.1.0/skill.yaml",
       "route": "source-adapter",
       "dependencies": [
-        "math"
+        "math",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2396,7 +2681,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Build a gripper frame aligned to bowl-wall normals",
       "description_zh": "根据碗壁法向构建夹爪对齐坐标系",
@@ -2404,7 +2692,8 @@
       "manifest": "../skills/sim/bowls-wall-aligned-frame/0.1.0/skill.yaml",
       "route": "source-adapter",
       "dependencies": [
-        "numpy"
+        "numpy",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2441,15 +2730,20 @@
       "recommended_version": "0.1.0",
       "status": "partial",
       "runtime_verified": true,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "offline-verified",
+      "arm_count": 2,
       "source_origin": "EX001 65 Real2Sim replay archive",
       "description": "Replay the archived EX001 65 MuJoCo trajectories from the separately versioned Scene.",
-      "description_zh": "Replay the archived EX001 65 MuJoCo trajectories from the separately versioned Scene.",
+      "description_zh": "从独立版本 Scene 回放 EX001 65 MuJoCo 归档轨迹。",
       "entrypoint": "skill.py:main",
       "manifest": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.yaml",
       "route": "existing",
       "dependencies": [
-        "Scene ex001-tower-65-sim@1.0.0"
+        "Scene ex001-tower-65-sim@1.0.0",
+        "numpy==1.26.4",
+        "mujoco==4.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2472,13 +2766,40 @@
         "kinematic playback of archived trajectories; not a dynamics validation"
       ],
       "verification": "existing-record",
-      "platforms": [],
+      "platforms": [
+        "ex001"
+      ],
       "spec_zh": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md",
       "spec_en": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.en.md",
       "versions": [
         "0.1.0"
       ],
-      "hosts": [],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L2",
+          "entrypoint": "skill.py:main",
+          "dependencies": [
+            "Scene ex001-tower-65-sim@1.0.0",
+            "numpy==1.26.4",
+            "mujoco==4.0.1"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "NumPy and MuJoCo are installed",
+            "Scene ex001-tower-65-sim 1.0.0 is available in this repository"
+          ],
+          "postconditions": [
+            "verification mode checks saved joint endpoints for all three tracks"
+          ],
+          "limitations": [
+            "kinematic playback of archived trajectories; not a dynamics validation"
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
       "code": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py",
       "demo": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/example.py",
       "evidence": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/evidence/validation.json"
@@ -2490,14 +2811,20 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": 2,
       "source_origin": "65 号仿真与真机控制共用运动学资料",
-      "description": "基于标定提供正运动学、逆解、抓取坐标系和手臂路径规划。",
+      "description": "Provide calibrated forward and inverse kinematics, grasp frames and arm path planning.",
       "description_zh": "基于标定提供正运动学、逆解、抓取坐标系和手臂路径规划。",
       "entrypoint": "skill.py:plan",
       "manifest": "../skills/sim/ex00165-kinematics-planning/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "numpy",
+        "scipy"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "65 号仿真与真机控制共用运动学资料",
@@ -2513,13 +2840,36 @@
         "只生成运动学与路径结果；需外层运行时检查碰撞、同步与设备约束。"
       ],
       "verification": "existing-record",
-      "platforms": [],
+      "platforms": [
+        "ex001"
+      ],
       "spec_zh": "../skills/sim/ex00165-kinematics-planning/0.1.0/SKILL.md",
       "spec_en": "../skills/sim/ex00165-kinematics-planning/0.1.0/SKILL.en.md",
       "versions": [
         "0.1.0"
       ],
-      "hosts": [],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L1",
+          "entrypoint": "skill.py:plan",
+          "dependencies": [
+            "numpy",
+            "scipy"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "declared source runtime available"
+          ],
+          "postconditions": [],
+          "limitations": [
+            "只生成运动学与路径结果；需外层运行时检查碰撞、同步与设备约束。"
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
       "code": "../skills/sim/ex00165-kinematics-planning/0.1.0/skill.py",
       "demo": "../skills/sim/ex00165-kinematics-planning/0.1.0/example.py",
       "evidence": "../skills/sim/ex00165-kinematics-planning/0.1.0/evidence/validation.json"
@@ -2531,14 +2881,20 @@
       "recommended_version": "0.5.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": 2,
       "source_origin": "85 号仿真第五轮实验",
-      "description": "第五轮颗粒倾倒的操作与控制脚本来源，包含侧抓、右臂让位、向右倾倒、回正和释放流程。",
+      "description": "Round-five granular-pouring operation sources including side grasp, right-arm clearance, rightward pour, return and release.",
       "description_zh": "第五轮颗粒倾倒的操作与控制脚本来源，包含侧抓、右臂让位、向右倾倒、回正和释放流程。",
       "entrypoint": "skill.py:run_cap",
       "manifest": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "numpy",
+        "scipy"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "85 号仿真第五轮实验",
@@ -2554,13 +2910,36 @@
         "不可独立运行；作为原运行快照保存。真机整体效果按证据边界标注。"
       ],
       "verification": "existing-record",
-      "platforms": [],
+      "platforms": [
+        "ex001"
+      ],
       "spec_zh": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/SKILL.md",
       "spec_en": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/SKILL.en.md",
       "versions": [
         "0.5.0"
       ],
-      "hosts": [],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L3",
+          "entrypoint": "skill.py:run_cap",
+          "dependencies": [
+            "numpy",
+            "scipy"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "declared source runtime available"
+          ],
+          "postconditions": [],
+          "limitations": [
+            "不可独立运行；作为原运行快照保存。真机整体效果按证据边界标注。"
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
       "code": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/skill.py",
       "demo": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/example.py",
       "evidence": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/evidence/validation.json"
@@ -2572,14 +2951,19 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": 2,
       "source_origin": "85 号桌面颗粒倾倒仿真",
-      "description": "对 PhysX 粒子样本分类瓶内、碗内与碗外颗粒，核对方向估计和入碗持续留存。",
+      "description": "Classify PhysX particles in the bottle, bowl and outside the bowl and audit direction and retained particles.",
       "description_zh": "对 PhysX 粒子样本分类瓶内、碗内与碗外颗粒，核对方向估计和入碗持续留存。",
       "entrypoint": "skill.py:classify_particles",
       "manifest": "../skills/sim/ex00185-particle-pour-audit/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "numpy"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "85 号桌面颗粒倾倒仿真",
@@ -2595,13 +2979,35 @@
         "只核算给定记录；不产生运动，也不等同于真实颗粒计数。"
       ],
       "verification": "existing-record",
-      "platforms": [],
+      "platforms": [
+        "ex001"
+      ],
       "spec_zh": "../skills/sim/ex00185-particle-pour-audit/0.1.0/SKILL.md",
       "spec_en": "../skills/sim/ex00185-particle-pour-audit/0.1.0/SKILL.en.md",
       "versions": [
         "0.1.0"
       ],
-      "hosts": [],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L1",
+          "entrypoint": "skill.py:classify_particles",
+          "dependencies": [
+            "numpy"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "declared source runtime available"
+          ],
+          "postconditions": [],
+          "limitations": [
+            "只核算给定记录；不产生运动，也不等同于真实颗粒计数。"
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
       "code": "../skills/sim/ex00185-particle-pour-audit/0.1.0/skill.py",
       "demo": "../skills/sim/ex00185-particle-pour-audit/0.1.0/example.py",
       "evidence": "../skills/sim/ex00185-particle-pour-audit/0.1.0/evidence/validation.json"
@@ -2613,7 +3019,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Observe and aggregate simulation contact impulses",
       "description_zh": "接收并汇总仿真接触冲量",
@@ -2621,7 +3030,8 @@
       "manifest": "../skills/sim/isaac-contact-observer/0.1.0/skill.yaml",
       "route": "source-adapter",
       "dependencies": [
-        "contextlib"
+        "contextlib",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2658,7 +3068,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Convert a simulated depth array into a preview image",
       "description_zh": "将仿真深度数组转换为深度图预览",
@@ -2703,7 +3116,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Restore a recorded state to a compatible simulation environment",
       "description_zh": "将已记录状态恢复到相容的仿真环境",
@@ -2715,7 +3131,8 @@
         "json",
         "table_1000.common.serialization",
         "table_1000.scenes.recordings",
-        "torch"
+        "torch",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2752,7 +3169,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Run the observation-driven staged pouring sequence",
       "description_zh": "按观测运行分段倾倒逻辑",
@@ -2768,7 +3188,8 @@
         "tower_cap.finish_primitives",
         "tower_cap.legal_joint_representative",
         "tower_cap.motion",
-        "tower_cap.rightmost_target"
+        "tower_cap.rightmost_target",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2805,7 +3226,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Read pickup evidence and perform bonus-tile handover",
       "description_zh": "读取抓取证据并执行补牌交接",
@@ -2820,7 +3244,8 @@
         "numpy",
         "pathlib",
         "rightmost_target",
-        "xml.etree.ElementTree"
+        "xml.etree.ElementTree",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2857,7 +3282,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Pick up the bonus tile and preserve handover evidence",
       "description_zh": "抓起补牌并保留供交接的夹持证据",
@@ -2874,7 +3302,8 @@
         "numpy",
         "pathlib",
         "right_prepare",
-        "rightmost_target"
+        "rightmost_target",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -2911,7 +3340,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Compose bonus-tile pickup, handover and placement",
       "description_zh": "串联补牌抓取、交接与放置流程",
@@ -2926,7 +3358,8 @@
         "json_safety",
         "pathlib",
         "place",
-        "rightmost_target"
+        "rightmost_target",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [
         "sim/mahjong-bonus-pickup@0.1.0",
@@ -2967,7 +3400,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Place a bonus tile using same-job held-object evidence",
       "description_zh": "利用同一任务持物参考放置补牌",
@@ -2985,7 +3421,8 @@
         "numpy",
         "pathlib",
         "re",
-        "rightmost_target"
+        "rightmost_target",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -3022,7 +3459,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Reveal selected tiles from the observed entry state",
       "description_zh": "从已观测入口翻出指定目标牌",
@@ -3034,7 +3474,8 @@
         "numpy",
         "place",
         "rightmost_target",
-        "style"
+        "style",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -3071,7 +3512,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Construct a bonus-tile goal from poses and bounds",
       "description_zh": "从物体位姿和尺寸构造补牌目标",
@@ -3083,7 +3527,8 @@
         "json",
         "numpy",
         "pathlib",
-        "re"
+        "re",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -3120,7 +3565,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Topple one standing tile from a guarded approach state",
       "description_zh": "从已核验接近姿态推倒单张站立牌",
@@ -3132,7 +3580,8 @@
         "numpy",
         "place",
         "rightmost_target",
-        "style"
+        "style",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -3169,7 +3618,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Classify particles inside the bottle or bowl in the source pouring scene",
       "description_zh": "将特定倾倒场景的颗粒按瓶内与碗内分类",
@@ -3179,7 +3631,8 @@
       "dependencies": [
         "json",
         "numpy",
-        "pathlib"
+        "pathlib",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -3216,14 +3669,21 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "upstream worker_skills/bottles",
       "description": "Simulation bottle pickup, handover, carry and placement sources for the declared original scenario.",
-      "description_zh": "Simulation bottle pickup, handover, carry and placement sources for the declared original scenario.",
+      "description_zh": "仿真瓶子抓取、交接、搬运和放置源码。",
       "entrypoint": "skill.py:acquire",
       "manifest": "../skills/sim/robodojo-bottles/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "numpy",
+        "scipy",
+        "original host module: tower_cap"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "upstream worker_skills/bottles",
@@ -3257,14 +3717,21 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "upstream worker_skills/bowls",
       "description": "Simulation bowl-stacking route preserving approach, rim frames, ordering, release and native-adapter sources.",
-      "description_zh": "Simulation bowl-stacking route preserving approach, rim frames, ordering, release and native-adapter sources.",
+      "description_zh": "仿真叠碗源码，包含接近、碗沿坐标、排序、释放和原生适配。",
       "entrypoint": "skill.py:BowlsExpert",
       "manifest": "../skills/sim/robodojo-bowls/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "bundled/local module: order_selector",
+        "bundled/local module: relocation_geometry",
+        "bundled/local module: shared_skills"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "upstream worker_skills/bowls",
@@ -3298,14 +3765,30 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "upstream worker_skills/egg",
       "description": "Native placement motion and planning source for the original egg scenario.",
-      "description_zh": "Native placement motion and planning source for the original egg scenario.",
+      "description_zh": "仿真鸡蛋任务的原生放置动作与规划源码。",
       "entrypoint": "skill.py:NativePlacementMotion",
       "manifest": "../skills/sim/robodojo-egg/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "original host module: held_descent",
+        "original host module: held_placement",
+        "original host module: held_transit",
+        "original host module: holder_frame",
+        "original host module: ik_diagnostics",
+        "original host module: native_actions",
+        "original host module: native_held_execution",
+        "original host module: native_lowering",
+        "numpy",
+        "original host module: place_chain",
+        "original host module: placement_screening",
+        "original host module: rigid_transfer"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "upstream worker_skills/egg",
@@ -3339,14 +3822,22 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "旧仿真 worker_skills/fold",
-      "description": "旧仿真叠衣服策略的局部接触、折边与收尾来源。",
+      "description": "Local contacts, edge folding and finishing sources for the simulation garment-folding route.",
       "description_zh": "旧仿真叠衣服策略的局部接触、折边与收尾来源。",
       "entrypoint": "skill.py:run_takeover_suffix",
       "manifest": "../skills/sim/robodojo-fold/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "numpy",
+        "external Isaac Sim USD runtime",
+        "scipy",
+        "original host module: tower_cap"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "旧仿真 worker_skills/fold",
@@ -3380,14 +3871,22 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "旧仿真 worker_skills/liquid",
-      "description": "旧仿真倒液体技能的语义决策与分段倾倒来源。",
+      "description": "Semantic decision and staged pouring sources for the simulation liquid skill.",
       "description_zh": "旧仿真倒液体技能的语义决策与分段倾倒来源。",
       "entrypoint": "skill.py:run",
       "manifest": "../skills/sim/robodojo-liquid/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "numpy",
+        "scipy",
+        "bundled/local module: slow_pour_schedule",
+        "original host module: tower_cap"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "旧仿真 worker_skills/liquid",
@@ -3421,14 +3920,19 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "upstream mahjong_cap",
       "description": "Simulation mahjong route preserving push, pickup, handover, placement, continuity and frozen prior data.",
-      "description_zh": "Simulation mahjong route preserving push, pickup, handover, placement, continuity and frozen prior data.",
+      "description_zh": "仿真麻将任务源码，包含推、抓取、交接、放置、连续性和冻结先验数据。",
       "entrypoint": "skill.py:expert",
       "manifest": "../skills/sim/robodojo-mahjong/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "numpy"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "upstream mahjong_cap",
@@ -3462,14 +3966,19 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "upstream worker_skills/toast",
       "description": "Screened trajectory validation and execution source for the original toast task.",
-      "description_zh": "Screened trajectory validation and execution source for the original toast task.",
+      "description_zh": "仿真吐司任务的筛选轨迹验证与执行源码。",
       "entrypoint": "skill.py:execute_replay",
       "manifest": "../skills/sim/robodojo-toast/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "numpy"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "upstream worker_skills/toast",
@@ -3503,14 +4012,22 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "source-only",
+      "arm_count": null,
       "source_origin": "upstream tower_cap",
       "description": "Simulation tower route preserving pickup, carry, support release, withdrawal, paired motion, planner and contract modules.",
-      "description_zh": "Simulation tower route preserving pickup, carry, support release, withdrawal, paired motion, planner and contract modules.",
+      "description_zh": "仿真搭塔源码，涵盖抓取、搬运、支撑释放、撤离、双臂动作和规划。",
       "entrypoint": "skill.py:place_board_bimanual",
       "manifest": "../skills/sim/robodojo-tower/0.1.0/skill.yaml",
       "route": "existing",
-      "dependencies": [],
+      "dependencies": [
+        "numpy",
+        "scipy",
+        "threadpoolctl",
+        "original host module: tower_cap"
+      ],
       "skill_dependencies": [],
       "source": {
         "origin": "upstream tower_cap",
@@ -3544,7 +4061,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Return idle arms to their ready state",
       "description_zh": "让空闲臂回到准备位",
@@ -3565,7 +4085,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -3602,7 +4123,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Transfer a held object between arms",
       "description_zh": "将已持物体交接给另一只手",
@@ -3623,7 +4147,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -3660,7 +4185,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Operate an articulated drawer while bracing its cabinet",
       "description_zh": "扶稳柜体后沿关节方向操作抽屉",
@@ -3681,7 +4209,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -3718,7 +4247,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 1,
       "source_origin": "see source manifest",
       "description": "Close the simulated gripper",
       "description_zh": "闭合仿真夹爪",
@@ -3739,7 +4271,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -3776,7 +4309,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 1,
       "source_origin": "see source manifest",
       "description": "Plan geometric grasp for a named object or part and check contact",
       "description_zh": "根据场景物体或部件规划几何抓取并验收接触",
@@ -3797,7 +4333,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -3834,7 +4371,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Make workspace available for candidate poses",
       "description_zh": "为候选目标调整可达空间",
@@ -3855,7 +4395,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -3892,7 +4433,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Open the simulated gripper to the requested gap",
       "description_zh": "将仿真夹爪张开到指定开度",
@@ -3913,7 +4457,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -3950,7 +4495,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 1,
       "source_origin": "see source manifest",
       "description": "Pick the target and verify actual lift",
       "description_zh": "抓取目标并以实际抬升验收",
@@ -3971,7 +4519,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4008,7 +4557,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Place a held object in a constrained target region",
       "description_zh": "将持物放入满足约束的目标区域",
@@ -4029,7 +4581,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4066,7 +4619,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Push the designated part along a direction",
       "description_zh": "沿指定方向推动目标部件",
@@ -4087,7 +4643,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4124,7 +4681,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Release the grasp and retreat",
       "description_zh": "松开夹爪并沿安全方向撤离",
@@ -4145,7 +4705,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4182,7 +4743,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Slide a thin object to a graspable table edge",
       "description_zh": "将薄物体滑到可抓取的桌边",
@@ -4203,7 +4767,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4240,7 +4805,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Move the TCP by a world-frame displacement",
       "description_zh": "沿世界坐标位移移动工具端",
@@ -4261,7 +4829,8 @@
         "table_1000.experts.skills.hold.targets",
         "table_1000.experts.skills.hold.thin",
         "table_1000.experts.skills.place.strict",
-        "table_1000.experts.skills.push.motion"
+        "table_1000.experts.skills.push.motion",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4298,7 +4867,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Validate a toast replay trajectory against the current start state",
       "description_zh": "核对烤吐司回放轨迹与当前起点",
@@ -4306,7 +4878,8 @@
       "manifest": "../skills/sim/toast-screened-start-check/0.1.0/skill.yaml",
       "route": "source-adapter",
       "dependencies": [
-        "numpy"
+        "numpy",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4343,7 +4916,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Execute screened replay and check tracking in the original expert host",
       "description_zh": "在原专家宿主执行受检轨迹并观察到位",
@@ -4351,7 +4927,8 @@
       "manifest": "../skills/sim/toast-screened-trajectory-replay/0.1.0/skill.yaml",
       "route": "source-adapter",
       "dependencies": [
-        "numpy"
+        "numpy",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [
         "sim/toast-screened-start-check@0.1.0"
@@ -4390,7 +4967,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Plan and transport a held object in the tower runtime",
       "description_zh": "在原搭塔运行时规划并搬运已持物体",
@@ -4407,7 +4987,8 @@
         "preflight_model",
         "scipy.spatial.transform",
         "skill_contract",
-        "support_release"
+        "support_release",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4444,7 +5025,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Choose a continuous joint candidate among IK solutions",
       "description_zh": "从多组逆解中选择连续关节值",
@@ -4452,7 +5036,8 @@
       "manifest": "../skills/sim/tower-continuous-ik-choice/0.1.0/skill.yaml",
       "route": "source-adapter",
       "dependencies": [
-        "numpy"
+        "numpy",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4489,7 +5074,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Classify tower continuation state from history and grip evidence",
       "description_zh": "从动作历史与夹持观测判断搭塔接续入口",
@@ -4500,7 +5088,8 @@
         "numpy",
         "scipy.optimize",
         "scipy.spatial",
-        "scipy.spatial.transform"
+        "scipy.spatial.transform",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4537,7 +5126,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Compute a bounded tower feedback target",
       "description_zh": "计算有界的搭塔反馈目标",
@@ -4547,7 +5139,8 @@
       "dependencies": [
         "numpy",
         "preflight_model",
-        "scipy.spatial.transform"
+        "scipy.spatial.transform",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4584,7 +5177,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Pick and place a block with target support checks",
       "description_zh": "抓放积木并按目标支撑条件验收",
@@ -4601,7 +5197,8 @@
         "preflight_model",
         "scipy.spatial.transform",
         "skill_contract",
-        "support_release"
+        "support_release",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4638,7 +5235,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 2,
       "source_origin": "see source manifest",
       "description": "Place a board with two arms and release onto supports",
       "description_zh": "双臂放置板件并执行支撑释放",
@@ -4655,7 +5255,8 @@
         "preflight_model",
         "scipy.spatial.transform",
         "skill_contract",
-        "support_release"
+        "support_release",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4692,7 +5293,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Check stability in after-release pose samples",
       "description_zh": "检查释放后姿态样本稳定性",
@@ -4704,7 +5308,8 @@
         "numpy",
         "scipy.optimize",
         "scipy.spatial",
-        "scipy.spatial.transform"
+        "scipy.spatial.transform",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4741,7 +5346,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Release a held object after verifying support",
       "description_zh": "在验证支撑后释放持物",
@@ -4758,7 +5366,8 @@
         "preflight_model",
         "scipy.spatial.transform",
         "skill_contract",
-        "support_release"
+        "support_release",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4795,7 +5404,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Run the original tower strategy against a scene structure plan",
       "description_zh": "按照场景结构计划执行原搭塔策略",
@@ -4806,7 +5418,8 @@
         "json",
         "pathlib",
         "scene_adapter",
-        "skills"
+        "skills",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [
         "sim/tower-pick-place-block@0.1.0",
@@ -4846,7 +5459,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Check support geometry and contact clearance",
       "description_zh": "检查支撑接触与物体尺度间隙",
@@ -4858,7 +5474,8 @@
         "numpy",
         "scipy.optimize",
         "scipy.spatial",
-        "scipy.spatial.transform"
+        "scipy.spatial.transform",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4895,7 +5512,10 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": null,
       "source_origin": "see source manifest",
       "description": "Withdraw after release with a protected-object set",
       "description_zh": "根据保护集合撤离并可选回准备位",
@@ -4912,7 +5532,8 @@
         "preflight_model",
         "scipy.spatial.transform",
         "skill_contract",
-        "support_release"
+        "support_release",
+        "PyYAML==6.0.1"
       ],
       "skill_dependencies": [],
       "source": {
@@ -4945,36 +5566,107 @@
   ],
   "scenes": [
     {
-      "id": "ex001-tower-65-sim",
-      "environment": "sim",
-      "version": "1.0.0",
-      "status": "source-snapshot",
-      "runtime_verified": false,
-      "published": true,
-      "entry": "../scenes/sim/ex001-tower-65/1.0.0/SCENE.md",
-      "manifest": "../scenes/sim/ex001-tower-65/1.0.0/scene.yaml",
-      "inventory": "../docs/assets/ex001-65-simulation.md"
-    },
-    {
       "id": "ex00165-tower-workbench",
-      "environment": "real",
       "version": "1.0.0",
+      "environment": "real",
       "status": "setup-reference",
-      "entry": "../scenes/real/ex00165-tower-workbench/1.0.0/SCENE.md"
+      "runtime_verified": false,
+      "title": "EX001 65 tower workbench",
+      "title_zh": "EX001 65 号搭塔工作台",
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 2,
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "related_skills": [
+        "skills/real/ex00165-align-worker/0.1.0"
+      ],
+      "entry": "../scenes/real/ex00165-tower-workbench/1.0.0/SCENE.md",
+      "entry_en": "../scenes/real/ex00165-tower-workbench/1.0.0/SCENE.en.md",
+      "manifest": "../scenes/real/ex00165-tower-workbench/1.0.0/scene.yaml"
     },
     {
       "id": "ex00185-desktop-workbench",
-      "environment": "real",
       "version": "1.0.0",
+      "environment": "real",
       "status": "setup-reference",
-      "entry": "../scenes/real/ex00185-desktop-workbench/1.0.0/SCENE.md"
+      "runtime_verified": false,
+      "title": "EX001 85 desktop workbench",
+      "title_zh": "EX001 85 号桌面工作台",
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 2,
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "related_skills": [
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0"
+      ],
+      "entry": "../scenes/real/ex00185-desktop-workbench/1.0.0/SCENE.md",
+      "entry_en": "../scenes/real/ex00185-desktop-workbench/1.0.0/SCENE.en.md",
+      "manifest": "../scenes/real/ex00185-desktop-workbench/1.0.0/scene.yaml"
+    },
+    {
+      "id": "ex001-tower-65-sim",
+      "version": "1.0.0",
+      "environment": "sim",
+      "status": "source-snapshot",
+      "runtime_verified": false,
+      "title": "EX001 65 dual-arm tower simulation",
+      "models": {
+        "gripper_bundle": "models/ex001-g-gripper-usd.tgz",
+        "usd_entry": "usd_model/ex65.usd",
+        "configuration": "usd_model/configuration",
+        "bundle_sha256": "8f2f2277eb7e378f5a7bd2a4c24d9d32af7b383851b1f1d71cfe313d09fd621f",
+        "urdf_status": "reference-only; external mesh resources not included"
+      },
+      "replay": {
+        "scene": "replay/scene.xml",
+        "tracks": [
+          "replay/track1.json",
+          "replay/track2.json",
+          "replay/track3.json"
+        ],
+        "isaac": "replay/isaac",
+        "physical_comparison": "replay/ab",
+        "track_data": [
+          "replay/track1.npz",
+          "replay/track2.npz",
+          "replay/track3.npz"
+        ]
+      },
+      "related_skills": [
+        "skills/sim/ex00165-kinematics-planning/0.1.0",
+        "skills/real/ex00165-align-worker/0.1.0",
+        "skills/shared/ray-pose-estimation/0.1.0",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0"
+      ],
+      "title_zh": "EX001 65 号双臂搭塔仿真",
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 2,
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "entry": "../scenes/sim/ex001-tower-65/1.0.0/SCENE.md",
+      "entry_en": "../scenes/sim/ex001-tower-65/1.0.0/SCENE.en.md",
+      "manifest": "../scenes/sim/ex001-tower-65/1.0.0/scene.yaml"
     }
   ],
   "experience": [
     {
       "id": "ex001-tower-archive-replay",
       "status": "partial",
-      "entry": "../experience/real2sim/ex001-tower-archive-replay.md"
+      "title": "EX001 65 archived tower replay",
+      "title_zh": "EX001 65 号搭塔归档回放经验",
+      "license": "CC-BY-NC-4.0",
+      "skills": [
+        "sim/ex001-tower-real2sim-replay@0.1.0"
+      ],
+      "scenes": [
+        "ex001-tower-65-sim@1.0.0"
+      ],
+      "evidence": "../../skills/sim/ex001-tower-real2sim-replay/0.1.0/evidence/validation.json",
+      "entry": "../experience/real2sim/ex001-tower-archive-replay.md",
+      "entry_en": "../experience/real2sim/ex001-tower-archive-replay.en.md"
     }
   ],
   "skill_counts": {

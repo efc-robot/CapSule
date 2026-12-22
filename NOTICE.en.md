@@ -1,7 +1,9 @@
 # CapSule notices
 
-CapSule is a public repository maintained by the efc-robot organization.
+Chinese version: [NOTICE](NOTICE).
 
-Table-1000 is acknowledged as an upstream reference for early simulation assets, task scripts, and skill iteration. The public upstream repository is https://github.com/xucj98/table-1000. Its repository did not expose a machine-readable license file during this audit, so upstream terms must be confirmed before redistribution or commercial use. Reused third-party material keeps its original license and attribution. Each migrated asset must record its source and license before publication.
+CapSule is maintained by efc-robot. The maintainers confirm that the code and assets included here are original. Source code, Skills, models and research assets use PolyForm Noncommercial 1.0.0. Applicable documentation, Experience and media use CC BY-NC 4.0. See LICENSE.
 
-Experiments and evidence may be incomplete. Read the linked evidence and declared coverage before treating a Skill or Scene as verified.
+Table-1000 is acknowledged as an inspiration for early research methods. The source index retains experimental provenance and digests for traceability.
+
+Consult each asset's evidence and declared coverage before treating it as verified.

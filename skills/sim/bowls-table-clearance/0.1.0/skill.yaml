@@ -22,7 +22,8 @@
   "dependencies": [
     "copy",
     "hashlib",
-    "numpy"
+    "numpy",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
   "verification": "syntax-and-symbol",
@@ -34,5 +35,10 @@
     "symbol": "signed_clearance",
     "public_sha256": "d37e3a4cefb14800ec2210807f7f37c94285e0179768501025945eb4e00558d0",
     "superseded_public_sha256": "51d1b4b1ef3c1b64423364c755b76eecde580419921ac90f845c1b8b7d06bf5d"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Compute tabletop clearance from vertices and object pose",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

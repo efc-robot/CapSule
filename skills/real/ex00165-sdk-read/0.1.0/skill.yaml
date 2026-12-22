@@ -36,5 +36,10 @@
     "symbol": "SolClient.read",
     "public_sha256": "4338774cac82e83c229259a93828fcc68688de8b49a8a30522e8cd915a77d439",
     "superseded_public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Call a read-only method registered by the owner service",
+  "arm_count": 2,
+  "execution_status": "adapter-required"
 }

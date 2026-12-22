@@ -11,20 +11,18 @@ MODULE = 'paired_feedback_lean'
 ENTRY = 'run'
 
 def load_entrypoint():
-    if MODULE.startswith('table_1000.'):
-        if 'table_1000' not in sys.modules:
-            spec = importlib.util.spec_from_file_location('table_1000', PACKAGE_ROOT / '__init__.py', submodule_search_locations=[str(PACKAGE_ROOT)])
-            package = importlib.util.module_from_spec(spec)
-            sys.modules['table_1000'] = package
-            spec.loader.exec_module(package)
-        if Path(sys.modules['table_1000'].__file__).resolve().parent != PACKAGE_ROOT:
-            raise ImportError('Use a fresh process without another table_1000 installation')
-    elif str(PACKAGE_ROOT) not in sys.path:
-        sys.path.insert(0, str(PACKAGE_ROOT))
-    module = importlib.import_module(MODULE)
-    if Path(module.__file__).resolve() != SOURCE:
-        raise ImportError('Resolved module differs from the declared source snapshot')
-    return getattr(module, ENTRY)
+    import yaml
+    manifest = yaml.safe_load(Path(__file__).with_name('skill.yaml').read_text(encoding='utf-8'))
+    name = '_capsule_shared_loader'
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, ROOT / 'scripts/capsule_loader.py')
+        loader = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(loader)
+        sys.modules.setdefault(name, loader)
+    loader = sys.modules[name]
+    if Path(loader.__file__).resolve() != ROOT / 'scripts/capsule_loader.py':
+        raise ImportError('Unexpected CapSule loader path')
+    return loader.pinned_entrypoint(SOURCE, PACKAGE_ROOT, MODULE, ENTRY, manifest['source']['public_sha256'])
 
 def call(*args, **kwargs):
     return load_entrypoint()(*args, **kwargs)

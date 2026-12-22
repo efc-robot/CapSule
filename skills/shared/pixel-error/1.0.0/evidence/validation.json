@@ -4,5 +4,11 @@
   "case": "target [330,232], gripper [320,240], image [640,480]",
   "expected_error_norm_px": 12.806248474865697,
   "source": "local visual-servo assessment example",
-  "motion_submitted": false
+  "motion_submitted": false,
+  "expected_output": {
+    "error_u_px": 10.0,
+    "error_v_px": -8.0,
+    "error_u_normalized": 0.015625,
+    "error_v_normalized": -0.016666666666666666
+  }
 }

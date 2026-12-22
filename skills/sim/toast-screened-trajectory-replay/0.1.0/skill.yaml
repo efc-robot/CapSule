@@ -20,7 +20,8 @@
     "Returns the source result or raises its failure."
   ],
   "dependencies": [
-    "numpy"
+    "numpy",
+    "PyYAML==6.0.1"
   ],
   "skill_dependencies": [
     "sim/toast-screened-start-check@0.1.0"
@@ -34,5 +35,10 @@
     "symbol": "execute_replay",
     "public_sha256": "8a5d6d0cdc86c7e402a421707d25446913c7669e353304bf049e42dd04ca6a04",
     "superseded_public_sha256": "78f3611941462d884c0cc7a92601a73fe304485bbeb78e6b0115b6952d81c1d2"
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "Execute screened replay and check tracking in the original expert host",
+  "arm_count": null,
+  "execution_status": "adapter-required"
 }

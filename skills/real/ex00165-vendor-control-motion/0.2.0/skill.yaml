@@ -8,7 +8,7 @@
   "entrypoint": "skill.py:call",
   "description": "EX001 65 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions.",
   "platforms": [
-    "EX001"
+    "ex001"
   ],
   "inputs": [],
   "preconditions": [
@@ -48,5 +48,13 @@
     "origin": "EX001 65 vendor control and motion sources",
     "source_commit": null,
     "source_sha256": null
-  }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description_en": "EX001 65 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions.",
+  "description_zh": "EX001 65 经审核的会话管理与运动调用源码，覆盖关节、末端位姿、升降、头部、夹爪、归位、停止与完成条件。",
+  "arm_count": 2,
+  "execution_status": "adapter-required",
+  "skill_dependencies": [],
+  "recommended": true
 }

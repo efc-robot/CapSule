@@ -2058,7 +2058,7 @@
     "unique_assets": 684,
     "duplicate_file_count": 44,
     "source_snapshot": 724,
-    "redacted_for_publication": 177,
+    "redacted_for_publication": 178,
     "local_only": 4,
     "source_formats": {
       ".py": 724,
@@ -2066,8 +2066,8 @@
     },
     "direct_source_links": 149,
     "publication": {
-      "source-snapshot": 547,
-      "parameterize-site-config": 177,
+      "source-snapshot": 546,
+      "parameterize-site-config": 178,
       "local-original": 4
     }
   }

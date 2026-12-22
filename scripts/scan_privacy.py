@@ -16,6 +16,7 @@ PATTERNS = {
     'credential literal': re.compile(r'''(?i)\b(?:password|passwd|api[_-]?key|access[_-]?token|secret[_-]?key|client[_-]?secret|auth[_-]?token)\s*[:=]\s*["']([^"'\n]{3,})["']'''),
     'boot identifier': re.compile(r'''(?i)["']?boot_id["']?\s*:\s*["'][0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}["']'''),
     'device identity literal': re.compile(r'''(?im)^\s*(?:HOST|SERIAL|SN65|SN85|ROBOT_HOST|DEVICE_SN)\s*=\s*["']([^"'\n]+)["']'''),
+    'literal UUID fingerprint': re.compile(r'(?i)(?<![a-f0-9])[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?![a-f0-9])'),
     'hardware MAC': re.compile(r'(?i)(?<![0-9a-f:])(?:[0-9a-f]{2}:){5}[0-9a-f]{2}(?![0-9a-f:])'),
 }
 

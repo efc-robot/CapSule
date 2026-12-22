@@ -1,6 +1,6 @@
 {
-  "baseline_commit": "ba91af77c2423ffa2943fd6efd5d182511831d85",
-  "main_delivery_commit": "6d6604b3448197ed1237f008b485ca474ee0970a",
+  "baseline_commit": "317712607688afb8ebaa28a4b40ef066e0514a9b",
+  "main_delivery_commit": "8202dfba919ca4c4199ea6771d520e15284b97e2",
   "changes_in_main_delivery": [
     {
       "status": "M",

@@ -24,4 +24,4 @@ The counts below describe raw Python files in eight canonical local roots. They 
 
 达到“其他人拿到仓库后具备与本机相同的可执行能力”需要补齐运行环境、依赖版本、私有/厂商 SDK 的合法安装来源和真机配置。仅有源码快照不等于具备相同运行能力。
 
-历史候选盘点基线为 `4fb3765`。当前未关联资产以 [现行目录](../../library/infrastructure-assets.json) 为准。
+历史候选盘点基线为 `48f4d82`。当前未关联资产以 [现行目录](../../library/infrastructure-assets.json) 为准。

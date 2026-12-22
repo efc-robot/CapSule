@@ -36,7 +36,7 @@ cd CapSule
 python -m pip install -r requirements-replay.txt
 ```
 
-Run `git lfs pull` when you need full evidence checksum verification or the videos. Development dependencies are in `requirements-dev.txt` and offline geometry dependencies are in `requirements-compute.txt`.
+The pixel-error example runs without LFS. Before offline replay, download the scene XML with `git lfs pull --include="scenes/sim/ex001-tower-65/1.0.0/replay/scene.xml" --exclude=""`. Run `git lfs pull` to obtain the full evidence and generated source inventories, models and videos before running the complete structural checks. Development dependencies are in `requirements-dev.txt` and offline geometry dependencies are in `requirements-compute.txt`.
 
     python skills/shared/pixel-error/1.0.0/example.py
 

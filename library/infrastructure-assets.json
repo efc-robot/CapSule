@@ -3597,8 +3597,7 @@
           "summary": "Read-only probe of robot 65 over the wired SSH channel. No SDK connection, no motion.",
           "verification": "syntax-checked",
           "entrypoint": "source-only; not independently callable",
-          "adaptation": "inspect imports, platform, and task preconditions",
-          "previous_public_sha256": "0d2150e3d440cf04a40f06d78f0a99e41cc8eca1ae8c3acf5fd61eac9e844c30"
+          "adaptation": "inspect imports, platform, and task preconditions"
         }
       ]
     },
@@ -11702,8 +11701,7 @@
           "summary": "Vendor SDK startup sequence used by the previous EX001 work-position run.",
           "verification": "syntax-checked",
           "entrypoint": "source-only; not independently callable",
-          "adaptation": "inspect imports, platform, and task preconditions",
-          "previous_public_sha256": "a83cb88c57a76b0355717388a38d35f3596df82ba99ae461b436c6eb33595924"
+          "adaptation": "inspect imports, platform, and task preconditions"
         }
       ]
     },
@@ -15124,8 +15122,7 @@
           "summary": "65_first_sdk65_session",
           "verification": "syntax-checked",
           "entrypoint": "source-only; not independently callable",
-          "adaptation": "inspect imports, platform, and task preconditions",
-          "previous_public_sha256": "6c7dcd3b87c67c45a02ebbf469e37f0a74c0a6555441101881c25b5ee091edcd"
+          "adaptation": "inspect imports, platform, and task preconditions"
         }
       ]
     },
@@ -15522,7 +15519,7 @@
           "source_path": "65_first_sdk65_post.py",
           "public_path": "archive/source/65-real/65_first_sdk65_post.py",
           "public_sha256": "07f3b4ef90a19fd71ec6d51a0ae26e21c56f8aeeba1c6868de7a1737ed18b7b9",
-          "publication": "source-snapshot",
+          "publication": "parameterize-site-config",
           "imports": [
             "robot",
             "sdk65_session",
@@ -15533,8 +15530,7 @@
           "summary": "Single stage of the first support, fixed EX001 station. No retry of motor writes.",
           "verification": "syntax-checked",
           "entrypoint": "source-only; not independently callable",
-          "adaptation": "inspect imports, platform, and task preconditions",
-          "previous_public_sha256": "c53baad8eb52398115d2def1eb66493bcc69ede5195f7e70dff6e4f04d0f2e23"
+          "adaptation": "inspect imports, platform, and task preconditions"
         }
       ]
     },
@@ -18773,8 +18769,7 @@
           "summary": "Audited one-shot EX001 #65 initialization entry with local evidence package.",
           "verification": "syntax-checked",
           "entrypoint": "source-only; not independently callable",
-          "adaptation": "inspect imports, platform, and task preconditions",
-          "previous_public_sha256": "edd67254f526eee777fb8c08257514e4679850db228e98d2264d51f37d4268ff"
+          "adaptation": "inspect imports, platform, and task preconditions"
         },
         {
           "root": "legacy-tower-real",
@@ -18808,8 +18803,7 @@
           "summary": "Audited one-shot EX001 #65 initialization entry with local evidence package.",
           "verification": "syntax-checked",
           "entrypoint": "source-only; not independently callable",
-          "adaptation": "inspect imports, platform, and task preconditions",
-          "previous_public_sha256": "edd67254f526eee777fb8c08257514e4679850db228e98d2264d51f37d4268ff"
+          "adaptation": "inspect imports, platform, and task preconditions"
         }
       ]
     },

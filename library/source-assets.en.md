@@ -80,7 +80,7 @@
 | src-d37cdbed588ff98a | [65-real/65_1219离线_运行.py](../archive/source/65-real/65_1219离线_运行.py) | source-snapshot | PolyForm-Noncommercial-1.0.0 |  |
 | src-72bb09a51326577b | [65-real/65_before_guard_post_home_recovery.py](../archive/source/65-real/65_before_guard_post_home_recovery.py) | parameterize-site-config | PolyForm-Noncommercial-1.0.0 |  |
 | src-ed1f975c3cc904c5 | [65-real/65_before_guard_test_post_home_recovery.py](../archive/source/65-real/65_before_guard_test_post_home_recovery.py) | parameterize-site-config | PolyForm-Noncommercial-1.0.0 |  |
-| src-c53baad8eb523981 | [65-real/65_first_sdk65_post.py](../archive/source/65-real/65_first_sdk65_post.py) | source-snapshot | PolyForm-Noncommercial-1.0.0 |  |
+| src-c53baad8eb523981 | [65-real/65_first_sdk65_post.py](../archive/source/65-real/65_first_sdk65_post.py) | parameterize-site-config | PolyForm-Noncommercial-1.0.0 |  |
 | src-c1d42aec999122ec | [65-real/65_first_sdk65_session.py](../archive/source/65-real/65_first_sdk65_session.py) | parameterize-site-config | PolyForm-Noncommercial-1.0.0 |  |
 | src-ae5af86b97e39452 | [65-real/65_seal_camera_prefix.py](../archive/source/65-real/65_seal_camera_prefix.py) | source-snapshot | PolyForm-Noncommercial-1.0.0 |  |
 | src-41cc8e10039c2739 | [65-real/65_旧版续跑_legacy_camera_only.py](../archive/source/65-real/65_旧版续跑_legacy_camera_only.py) | source-snapshot | PolyForm-Noncommercial-1.0.0 |  |

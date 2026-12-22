@@ -37,7 +37,7 @@ cd CapSule
 python -m pip install -r requirements-replay.txt
 ```
 
-需要完整证据摘要验证或观看视频时运行 `git lfs pull`。开发与 CI 依赖见 `requirements-dev.txt`，离线几何计算依赖见 `requirements-compute.txt`。
+像素误差示例不依赖 LFS。离线回放前需下载场景 XML：`git lfs pull --include="scenes/sim/ex001-tower-65/1.0.0/replay/scene.xml" --exclude=""`。执行完整结构校验前运行 `git lfs pull`，获取完整证据、生成的源码索引、模型及视频。开发与 CI 依赖见 `requirements-dev.txt`，离线几何计算依赖见 `requirements-compute.txt`。
 
     python skills/shared/pixel-error/1.0.0/example.py
 

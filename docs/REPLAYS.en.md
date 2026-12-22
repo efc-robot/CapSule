@@ -20,4 +20,6 @@ python skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py --verify
 
 Scripts may all be preserved, but by responsibility. Cohesive modules can form one L2/L3 Skill with internal dependencies. Only a reusable unit with an independent interface and verification should become its own lower-level Skill. Historical snapshots are deduplicated by digest; experimental variants preserve provenance instead of inflating the Skill count.
 
-Correction: commit 6d6604b added final newlines to three Isaac/AB summary.json files without changing their numerical contents. SHA256SUMS now records the public bytes.
+Correction: commit 8202dfb added final newlines to three Isaac/AB summary.json files without changing their numerical contents. SHA256SUMS now records the public bytes.
+
+Following the history sanitization and LFS migration, scene XML, the model bundle and large source inventories are stored in LFS. GPU device fingerprints were replaced with placeholders and checksums updated; trajectories, replay videos and numerical results were retained. Fetch scene XML before offline replay and all LFS assets before full evidence verification.

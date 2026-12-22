@@ -34,7 +34,7 @@ Use [the manifest template](templates/skill.yaml). Provide ID, version, level, e
 - [ ] Exclude credentials, private addresses and device identities.
 - [ ] Update the Library and link Scenes or Experience.
 - [ ] Preserve earlier versions.
-- [ ] Run the offline, contract, unit and generation consistency checks.
+- [ ] Regenerate the three indexes in the order documented in the [usage guide](library/USAGE.en.md), then run offline, contract, unit, generation consistency and navigation checks.
 
 ## Fork workflow
 

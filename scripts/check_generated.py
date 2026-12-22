@@ -12,6 +12,7 @@ GENERATED = [
     'library/infrastructure-assets.json', 'library/infrastructure-assets.md',
     'library/infrastructure-assets.en.md', 'docs/inventory/full-source-archive.json',
     'docs/inventory/unavailable-level-targets.json', 'docs/site/capability-index.json',
+    'library/usage-index.json', 'library/skill-versions.md', 'library/skill-versions.en.md',
 ]
 
 
@@ -25,7 +26,7 @@ def main():
             count += 1
     before={path: (ROOT/path).read_bytes() for path in GENERATED}
     try:
-        for script in ('build_library.py','build_source_categories.py'):
+        for script in ('build_library.py','build_source_categories.py','build_usage_index.py'):
             subprocess.run([sys.executable,'-B',str(ROOT/'scripts'/script)], cwd=ROOT, check=True)
         changed=[path for path in GENERATED if (ROOT/path).read_bytes()!=before[path]]
         if changed:

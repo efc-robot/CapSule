@@ -46,14 +46,43 @@
   "interpretation": "Small synthetic cases only. Skill maturity remains experimental pending broader regression and target-runtime acceptance.",
   "site_viewport_checks": {
     "script": "scripts/check_site.py",
-    "viewports_px": [1440, 768, 390],
-    "locales": ["zh", "en"],
-    "themes": ["light", "dark"],
+    "viewports_px": [
+      1440,
+      768,
+      390
+    ],
+    "locales": [
+      "zh",
+      "en"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
     "runs": 12,
     "cards_per_run": 92,
     "links_per_card": 5,
     "horizontal_overflow": false,
     "page_errors": 0,
     "physical_device_test": false
+  },
+  "homepage_navigation_check": {
+    "reachable_markdown": 244,
+    "skill_ids": 92,
+    "version_packages": 95,
+    "source_records": 728,
+    "unique_source_digests": 684,
+    "skill_linked_digests": 149,
+    "classified_unlinked_digests": 535,
+    "missing_guides": [],
+    "empty_dependency_declarations": [
+      "ex00185-offline-visual-servo-assessment",
+      "pixel-error",
+      "slow-pour-pacing",
+      "tower-contact-veto"
+    ],
+    "broken_links": [],
+    "command": "python -B scripts/check_navigation.py",
+    "scope": "Local Markdown reachability from Chinese and English homepages, all Skill manifests and bilingual guides, linked source and evidence files, and usage-index dependency consistency. External links and target runtimes require separate checks."
   }
 }

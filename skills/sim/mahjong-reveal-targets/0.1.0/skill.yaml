@@ -11,24 +11,24 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "env, emit_action, last_command, targets"
+    "reveal_tiles(env,emit_action,last_command,targets): two or three distinct semantic hand labels, previous native command; reads all14 world xyz(m),wxyz poses and target linear/angular velocity (m/s,rad/s).",
+    "env_idx=0, world xyz(m),wxyz pose, six-joint radians, normalized grip [0,1]. emit_action(command,metadata) advances exactly one native step and owns native reward/recording; live host requires provenance and scene guards."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Sort measured X left-to-right; nontarget always Yup<7°, revealed Zup<30°, entry pending targets may temporarily transition. Mean remaining target X<0 selects left_arm else right_arm, use upright nontarget template reference."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Retreat/up .05 m first, max24 waits/25 observations, three consecutive target upright or faceup with velocity norms<.02 m/s/<.20 rad/s; then guard exempts only active, eight clearance grip-close steps to0; topple pending in order, three faceup_hold. Motion verifies one action/step, IK/limits/tracking; returns status='revealed',order,last_command.",
+    "Bad target count/labels ValueError; nontarget tilt, disturbed reveal, unstable entry, Motion/IK/terminal errors propagate; Motion may raise OfficialSuccess."
   ],
   "dependencies": [
-    "motion",
-    "numpy",
-    "place",
-    "rightmost_target",
-    "style",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "PyYAML==6.0.1",
+    "bundled mahjong_cap sibling modules",
+    "RoboDojo single-environment robot/layout/reward host and action emitter"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -42,5 +42,21 @@
   "ownership": "original",
   "description_en": "Reveal selected tiles from the observed entry state",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Two synthetic targets one revealed/one upright, actual26-point prior and ideal host;91 actions,2 settle,8 close,order [mahjong0_0,mahjong0_1]; tilted nontarget zero-action refusal."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual matching, motion settling, physical toppling/collision and reward."
+    ]
+  },
+  "strengths": [
+    "Measured entry phase, bounded stability observations and protected nontarget guards."
+  ],
+  "limitations": [
+    "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+    "Archive lacks adjacent assets; example resolves published robodojo-mahjong NPZ by actual digest to archived names. Missing enabled_collision_bounds.json is substituted only with explicit synthetic bounds; real runtime requires actual asset data."
+  ]
 }

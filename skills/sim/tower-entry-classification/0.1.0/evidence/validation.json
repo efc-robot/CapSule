@@ -1,11 +1,99 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/entry_state.py",
     "symbol": "classify_entry",
     "public_sha256": "2aabfbbc84980a28eccad5f240fe8b6efc4230068792dc717dd524205df6ce06",
     "superseded_public_sha256": "2910dbf6dcbd907eb71d185c898ce611094c84cf1f0ca6e8f843383cb75bd6ee"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1",
+    "threadpoolctl": "3.5.0"
+  },
+  "commands": [
+    "python -B skills/sim/tower-entry-classification/0.1.0/example.py",
+    "python -B -O skills/sim/tower-entry-classification/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch4_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic symmetric hulls and two frames yield paired/single/empty; historical relative drift .01m gives unresolved_closed_gripper; missing history rejected."
+  ],
+  "observed_output": {
+    "passed": true,
+    "cases": {
+      "paired": {
+        "mode": "paired_held_candidate",
+        "arms_by_object": {
+          "board": [
+            "left_arm",
+            "right_arm"
+          ]
+        }
+      },
+      "single": {
+        "mode": "single_held_candidate",
+        "arms_by_object": {
+          "board": [
+            "left_arm"
+          ]
+        }
+      },
+      "empty": {
+        "mode": "empty",
+        "arms_by_object": {}
+      }
+    },
+    "relative_drift_mode": "unresolved_closed_gripper",
+    "rejected": "actual state history required",
+    "physical_hold_verified": false
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "cases": {
+      "paired": {
+        "mode": "paired_held_candidate",
+        "arms_by_object": {
+          "board": [
+            "left_arm",
+            "right_arm"
+          ]
+        }
+      },
+      "single": {
+        "mode": "single_held_candidate",
+        "arms_by_object": {
+          "board": [
+            "left_arm"
+          ]
+        }
+      },
+      "empty": {
+        "mode": "empty",
+        "arms_by_object": {}
+      }
+    },
+    "relative_drift_mode": "unresolved_closed_gripper",
+    "rejected": "actual state history required",
+    "physical_hold_verified": false
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archived source SHA-256 matches manifest and evidence; wrong digest rejected by capsule_loader",
+    "Actual public entry wrong manifest digest rejected; module aliases, sys.path and bytecode setting restored"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+    "Actual calibration, contact force, physical lift; Runtime.adopt_entry separately requires ≥2 genuine prefix states matching live state."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

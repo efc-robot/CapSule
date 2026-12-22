@@ -22,7 +22,15 @@ def load_entrypoint():
     loader = sys.modules[name]
     if Path(loader.__file__).resolve() != ROOT / 'scripts/capsule_loader.py':
         raise ImportError('Unexpected CapSule loader path')
-    return loader.pinned_entrypoint(SOURCE, PACKAGE_ROOT, MODULE, ENTRY, manifest['source']['public_sha256'])
+    def invoke(*, guard, bus, r, obs, expected, counts):
+        # The archive contains top-level mode switching and homing. Load only
+        # startcheck, preserving its assertions even in optimized Python.
+        namespace = dict(guard=guard, bus=bus, r=r, obs=obs,
+                         expected=expected, counts=counts, __name__=MODULE)
+        scope = loader.pinned_definitions(SOURCE, manifest['source']['public_sha256'],
+                                          {ENTRY}, namespace)
+        return scope[ENTRY]()
+    return invoke
 
 def call(*args, **kwargs):
     return load_entrypoint()(*args, **kwargs)

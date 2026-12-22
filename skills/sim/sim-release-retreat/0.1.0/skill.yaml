@@ -11,33 +11,25 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "ctx, arm"
+    "ctx: Table-1000 expert context; ctx.skills() exposes scene Skills and ctx.solver(arm) motion solver; arm, object/part/body names must match scene.",
+    "release(ctx,arm): public arm only; native Motion.release(arm,upward=0.,backoff=0.,settle=0.) supports vertical/backoff m and wait s, public defaults used."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "arm must exist in held (source pop), with grasp.open_gap(m), target.names, carried/riders, carry_permissions, supports; solver supplies detach/open/sync/TCP/planning."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Pop/open to grasp.open_gap, deduplicated detach of object/payload/riders, revoke carry permissions, sync; default retreat TCP −X .05/.03m (without then with lift), RRTConnect, short .02m out then up, or vertical fallback; finally revoke finger permissions for target/carried/riders/supports. Public return None.",
+    "Unheld arm KeyError; planner error propagates with finally permission cleanup; object may already be released before retreat fails."
   ],
   "dependencies": [
-    "dataclasses",
-    "numpy",
-    "table_1000.experts.audit.trace",
-    "table_1000.experts.context",
-    "table_1000.experts.skills.base",
-    "table_1000.experts.skills.chain",
-    "table_1000.experts.skills.common",
-    "table_1000.experts.skills.hold.frames",
-    "table_1000.experts.skills.hold.handover",
-    "table_1000.experts.skills.hold.pick",
-    "table_1000.experts.skills.hold.targets",
-    "table_1000.experts.skills.hold.thin",
-    "table_1000.experts.skills.place.strict",
-    "table_1000.experts.skills.push.motion",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "PyYAML==6.0.1",
+    "mplib (native planner; source host version)",
+    "table_1000.experts context, solver, skills, audit and Isaac host"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -51,5 +43,20 @@
   "ownership": "original",
   "description_en": "Release the grasp and retreat",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Actual Motion.release and pinned standoff; mock detach box, first retreat −.05m, permission cleanup; stub retreat refusal still cleans permissions."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+      "Actual gripper/load release, collision, fallback routes and physical retreat."
+    ]
+  },
+  "strengths": [
+    "Detaches planning attachments and finally clears permissions."
+  ],
+  "limitations": [
+    "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion."
+  ]
 }

@@ -1,11 +1,71 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/85-real-scan/wrist85.py",
     "symbol": "project",
     "public_sha256": "5fa29b04b2e7996adef560579eb626503e5fbaabfe7de9e26c05f832648fe8ab",
     "superseded_public_sha256": "b68f1574eb1b46d8242da12e01e34896466de8e5745b7a8986d1bcefd527f033"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/real/ex00185-wrist-observation/0.1.0/example.py",
+    "python -B -O skills/real/ex00185-wrist-observation/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch2_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic K, zero distortion, identity transform and h=.5 plane; two pixels yield [0,0,.5] and [.05,-.1,.5] m; rotated parallel centre ray rejects."
+  ],
+  "observed_output": {
+    "passed": true,
+    "points_m": [
+      [
+        0.0,
+        0.0,
+        0.5
+      ],
+      [
+        0.05,
+        -0.1,
+        0.5
+      ]
+    ],
+    "rejected": "Ray is parallel to the work surface"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "points_m": [
+      [
+        0.0,
+        0.0,
+        0.5
+      ],
+      [
+        0.05,
+        -0.1,
+        0.5
+      ]
+    ],
+    "rejected": "Ray is parallel to the work surface"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Normal and optimized exit 0 with identical JSON",
+    "Current source digest matches the manifest; wrong digest rejected by capsule_loader.verified_source"
+  ],
+  "untested": [
+    "Physical wrist imaging, hand-eye calibration, table height, object geometry and motion."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

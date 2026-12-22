@@ -3,29 +3,29 @@
   "version": "0.1.0",
   "environment": "shared",
   "level": "L0",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Validate rigid-body and fluid data at an exact sample",
   "description_zh": "按采样编号校验刚体与粒子数据边界",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "data, step"
+    "data: mapping step_idx and fluid_step_idx (one-dimensional step identifiers), fluid_names (nonempty unique sequence or zero-dimensional NumPy JSON value), fluid_i_particles arrays indexed by fluid name order.",
+    "Each particle array is (number of fluid steps, positive particle count,3), coordinates are as recorded by caller, no unit or frame conversion. Optional fluid_i_velocities and task_reward_history are tested for key presence only. step: target exact step identifier convertible to int."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Exactly one match for step in each step array, unique fluid identities, nonempty particle axis and finite coordinates for the selected fluid row."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Returns dict step, rigid_row, fluid_row (0-based row indices), fluid_names, fluid_velocity_recorded, reward_history_recorded and full_original_state_proven=False. Optional flags indicate presence, never validation of the recorded values."
   ],
   "dependencies": [
-    "json",
-    "numpy",
+    "numpy==1.26.4",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -39,5 +39,19 @@
   "ownership": "original",
   "description_en": "Validate rigid-body and fluid data at an exact sample",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Synthetic step 20 resolves rigid row 1 and fluid row 1, one fluid/two particles, optional record flags absent or present. Reject duplicate rigid step, missing fluid step, empty names, zero particles and NaN in selected boundary."
+    ],
+    "untested": [
+      "Original simulation state, actual rigid/joint values and all particle steps, compare_readback, velocity/reward contents, solver/contact continuity and native success."
+    ]
+  },
+  "strengths": [
+    "Exact step matching and structural/finite checks without state mutation."
+  ],
+  "limitations": [
+    "Only reads one fluid boundary. Rigid row is located but rigid fields are not checked, optional record contents are not checked, and no original physical state equivalence is proven."
+  ]
 }

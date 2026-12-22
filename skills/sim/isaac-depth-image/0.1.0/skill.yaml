@@ -3,27 +3,28 @@
   "version": "0.1.0",
   "environment": "sim",
   "level": "L0",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Convert a simulated depth array into a preview image",
   "description_zh": "将仿真深度数组转换为深度图预览",
   "platforms": [],
   "route": "extracted-primitive",
   "inputs": [
-    "depth, far=2.0"
+    "depth is H×W numeric depth (m, camera depth); far display far limit (m, default 2)."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Caller supplies 2D array and finite positive far; no explicit far/shape validation."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "For depth>0 grey=255−clip(depth/far,0,1)×200, otherwise 0; cast to uint8 truncates, repeat 3 channels yielding H×W×3.",
+    "Nonpositive depth black, beyond far saturates 55; malformed shape/type may raise NumPy errors; invalid far/NaN have no guaranteed physical meaning."
   ],
   "dependencies": [
-    "numpy"
+    "numpy==1.26.4"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -37,5 +38,20 @@
   "ownership": "original",
   "description_en": "Convert a simulated depth array into a preview image",
   "arm_count": null,
-  "execution_status": "source-only"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Synthetic [[0,.5,1],[2,3,-1]] m gives [[0,205,155],[55,55,0]], equal channels; far=1, .5/1 gives 155/55."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual depth acquisition, calibration and metric accuracy."
+    ]
+  },
+  "strengths": [
+    "Extracted NumPy display mapping needs no Isaac."
+  ],
+  "limitations": [
+    "8-bit visualization cannot recover exact depth; no camera-frame/occlusion check."
+  ]
 }

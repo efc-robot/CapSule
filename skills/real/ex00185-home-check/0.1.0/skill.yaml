@@ -13,20 +13,21 @@
   ],
   "route": "source-adapter",
   "inputs": [
-    ""
+    "call(*,guard,bus,r,obs,expected,counts) binds the archived function's globals explicitly. guard() and bus() are site checks; r.system.get_static_info(timeout=2).device_sn; obs() returns joints and lift_m; expected maps joint names to radians; counts maps stream frame counts."
   ],
   "preconditions": [
-    "Use matching local calibration and the configured, supervised owner session for live calls."
+    "First guard and bus; identity equals the public source placeholder CONFIGURE_DEVICE_SERIAL; every expected joint difference <.005 rad; abs(lift_m−.5)<.002 m; both jaws abs(q)<.02 rad; min(counts)>10."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Calls guard again and returns None. Adapter compiles only digest-pinned startcheck, bypassing archived top-level mode switch/homing; source asserts remain active under -O.",
+    "Original predicate failures raise AssertionError; missing keys, empty counts, callback or SDK errors propagate."
   ],
   "dependencies": [
-    "x2robot.sdk",
-    "PyYAML==6.0.1"
+    "PyYAML==6.0.1",
+    "caller-provided guarded SDK-like r, guard/bus/obs callbacks and local site state"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -40,5 +41,19 @@
   "ownership": "original",
   "description_en": "Check device, initial-state and recording conditions before home",
   "arm_count": 2,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Mock r/readback/guard/bus, success callback order guard,bus,guard; count 10 and joint deviation refuse, no mode switch or homing."
+    ],
+    "untested": [
+      "Actual guard/bus implementation, device identity, acquisition/recording health and homing; full archived script."
+    ]
+  },
+  "strengths": [
+    "Reuses the precise gate while avoiding top-level hardware operations."
+  ],
+  "limitations": [
+    "Public source has a fixed placeholder identity; direct import is unsuitable as a live homing tool. Real identity and all callbacks need separate reviewed adaptation. This entry does not home."
+  ]
 }

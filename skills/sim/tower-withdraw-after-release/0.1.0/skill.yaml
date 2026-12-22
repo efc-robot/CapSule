@@ -11,29 +11,27 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "rt, arms, protect=(), return_home=True"
+    "rt has env, motion, scene, calibration, table, snapshot/read_object, references, held, sha, execute/call; object world pose xyz(m),wxyz, held reference 4×4 link6-to-object matrix, joints rad, normalized grip [0,1].",
+    "withdraw_after_release(rt,arms,protect=(),return_home=True): arm labels, protected structure labels, rt.home world tool ready poses, return_home selects park vs staging."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "rt.held is None; read protected initial world pose."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "If return_home, plan_clear(...return_home=False) then execute, replan home from measured state; otherwise one staging. Every stage protected drift≤.002m/2°, return actual_state,protected_structure stable/position_change_m/angle_change_deg/scope per object (before/after drift, not three samples).",
+    "Runtime.call uses SkillCall; row includes skill/version/source_sha256/parameters, mode, status/stage/reason, actions_used/remaining_budget, actual_state, evidence, times and postconditions if present. SkillInapplicable records inapplicable, other errors execution_failed; actual native-success control exception propagates after recording.",
+    "Active held ref inapplicable; protected drift/execution failure execution_failed."
   ],
   "dependencies": [
-    "copy",
-    "json",
-    "measured_geometry",
-    "numpy",
-    "pathlib",
-    "planner",
-    "preflight_model",
-    "scipy.spatial.transform",
-    "skill_contract",
-    "support_release",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "PyYAML==6.0.1",
+    "threadpoolctl==3.5.0",
+    "bundled tower_cap planner, preflight, skills and support modules",
+    "RoboDojo single-environment native S0 action runtime and actual asset/calibration inputs"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -47,5 +45,20 @@
   "ownership": "original",
   "description_en": "Withdraw after release with a protected-object set",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Stub two-stage withdrawal two actions stable; synthetic protected .003m drift fails after one; active held zero-action refusal."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+      "Actual safe withdrawal, pose replanning and structure perturbation."
+    ]
+  },
+  "strengths": [
+    "Separate staging before measured replan home, protected-structure thresholds."
+  ],
+  "limitations": [
+    "Actual S1/S2 source branches, SkillCall records (mode=offline-mock-contract) or orchestration are exercised with synthetic Runtime/certificates/actions/readback replacing native runtime and planning; completed is a mock-contract outcome."
+  ]
 }

@@ -11,33 +11,24 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "ctx, arm, gap=None"
+    "open_gripper(ctx,arm,gap=None): ctx.solver(arm) MotionSolver, arm host arm name, gap pad spacing m; None uses solver default OPEN_GAP=.08 m."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Original solver.gripper clips gap to [0,arm.max_gap], default GRIPPER_TIME=.6 s, CONTROL_HZ=25; valid arm/ctx and action stepping required."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "If gap>0 and abs(finger_gap−gap)<.002 m, send once; else max(1,round(.6/.04))=15 ctx.step({arm.name+'_gripper':[[gap]]}) calls; public entry returns None. Original traced records when ctx.trace enabled.",
+    "Unknown arm/host errors propagate; entry does not independently verify actual opening."
   ],
   "dependencies": [
-    "dataclasses",
-    "numpy",
-    "table_1000.experts.audit.trace",
-    "table_1000.experts.context",
-    "table_1000.experts.skills.base",
-    "table_1000.experts.skills.chain",
-    "table_1000.experts.skills.common",
-    "table_1000.experts.skills.hold.frames",
-    "table_1000.experts.skills.hold.handover",
-    "table_1000.experts.skills.hold.pick",
-    "table_1000.experts.skills.hold.targets",
-    "table_1000.experts.skills.hold.thin",
-    "table_1000.experts.skills.place.strict",
-    "table_1000.experts.skills.push.motion",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "PyYAML==6.0.1",
+    "table_1000.experts native context, solver, skills, audit and planner (MPlib/Isaac host)",
+    "SciPy==1.13.1",
+    "mplib (native planner; runtime version follows host)"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -51,5 +42,20 @@
   "ownership": "original",
   "description_en": "Open the simulated gripper to the requested gap",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Mock max_gap=.06 m clips default to .06,15 steps; .02→.021 m one step; unknown arm KeyError."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual gripper drive, physics, state and trace recording."
+    ]
+  },
+  "strengths": [
+    "Original solver gap clipping, near-opening shortcut and control period."
+  ],
+  "limitations": [
+    "Example uses digest-pinned actual public entry and selected MotionSolver/Base/Motion methods; native planner and physical ctx are stubs, trace=None."
+  ]
 }

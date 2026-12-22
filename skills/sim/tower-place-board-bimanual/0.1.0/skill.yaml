@@ -11,29 +11,27 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "rt, object_id, arms, goal, support_ids, return_home=True"
+    "rt has env, motion, scene, calibration, table, snapshot/read_object, references, held, sha, execute/call; object world pose xyz(m),wxyz, held reference 4×4 link6-to-object matrix, joints rad, normalized grip [0,1].",
+    "place_board_bimanual(rt,object_id,arms,goal,support_ids,return_home=True): two arms, two supports, goal world xyz(m),wxyz."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "len(arms)=2 distinct, len(support_ids)=2; _pick_place uses required_count=2,allow_table=False,yaw symmetries [0,180] degrees,observed_object_feedback=True,.006m/2° steps. Distinct support IDs further checked by support_report."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Acquire/capture if not held; carry protects both supports and uses common object feedback, release on both supports then withdraw protecting board/supports, parent record with snapshot.",
+    "Runtime.call uses SkillCall; row includes skill/version/source_sha256/parameters, mode, status/stage/reason, actions_used/remaining_budget, actual_state, evidence, times and postconditions if present. SkillInapplicable records inapplicable, other errors execution_failed; actual native-success control exception propagates after recording.",
+    "Bad arm count/duplicate arm or support count raises SkillInapplicable before rt.call; child refusal stops parent before later stages."
   ],
   "dependencies": [
-    "copy",
-    "json",
-    "measured_geometry",
-    "numpy",
-    "pathlib",
-    "planner",
-    "preflight_model",
-    "scipy.spatial.transform",
-    "skill_contract",
-    "support_release",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "PyYAML==6.0.1",
+    "threadpoolctl==3.5.0",
+    "bundled tower_cap planner, preflight, skills and support modules",
+    "RoboDojo single-environment native S0 action runtime and actual asset/calibration inputs"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -47,5 +45,20 @@
   "ownership": "original",
   "description_en": "Place a board with two arms and release onto supports",
   "arm_count": 2,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Synthetic paired board/two supports, actual support geometry and nine-step release, two-stage withdrawal;14 actions completed, goal [0,0,.05]; duplicate arm rejected."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+      "Actual paired timing, grasp, board slip, physical support stability and task."
+    ]
+  },
+  "strengths": [
+    "Paired common-object refs and double-support release contract, support predicate checks projected centre."
+  ],
+  "limitations": [
+    "Actual S1/S2 source branches, SkillCall records (mode=offline-mock-contract) or orchestration are exercised with synthetic Runtime/certificates/actions/readback replacing native runtime and planning; completed is a mock-contract outcome."
+  ]
 }

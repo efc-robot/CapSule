@@ -1,11 +1,60 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/65-real/post_home_recovery.py",
     "symbol": "valid_home",
     "public_sha256": "0f444d430cd2f63588f8695d57b5f81ba792fc37dfbb8a44bc70351119274b95",
     "superseded_public_sha256": "e38fbbe26e7577908b4f03418e71900a88be46e50ea59008dcc04c887a63d9d0"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/real/ex001-post-home-controller-check/0.1.0/example.py",
+    "python -B -O skills/real/ex001-post-home-controller-check/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch2_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Twelve 0.039 rad readings at lift 0.501 m pass; 0.04 rad, lift 0.503 m, 11 angles and NaN return false."
+  ],
+  "observed_output": {
+    "passed": true,
+    "results": {
+      "valid": true,
+      "joint_boundary": false,
+      "lift_outside": false,
+      "wrong_count": false,
+      "nonfinite": false
+    }
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "results": {
+      "valid": true,
+      "joint_boundary": false,
+      "lift_outside": false,
+      "wrong_count": false,
+      "nonfinite": false
+    }
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Normal and optimized exit 0 with identical JSON",
+    "Current source digest matches the manifest; wrong digest rejected by capsule_loader.verified_source",
+    "Optimized example preserves occupied source aliases and import path; wrong manifest source digest refuses before execution"
+  ],
+  "untested": [
+    "Physical homing, freshness, controller transition and restore_after_homing; hardware/simulation."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "environment": "shared",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Estimate board relative height within a validated reference bracket",
   "description_zh": "在经核验参考范围内估计板件相对高度",
@@ -13,23 +13,25 @@
   ],
   "route": "source-adapter",
   "inputs": [
-    "ref, side, signature, measurements, drift_mm, rotation_deg, opening_change_rad"
+    "ref: mapping side, signature, lo, hi, scale. lo/hi are measured optical heights in mm; scale is observed TCP change in mm divided by hi−lo, from motion_reference.",
+    "side: left or right, signature: reference identifier matching the reference; measurements: at least three stationary-pose mappings with kind=long, height_mm, threshold_span_mm, p90 (image residual in pixels), angle_deg and tests (threshold-support count).",
+    "drift_mm (mm), rotation_deg (degrees), opening_change_rad (radians) quantify change from the reference projection geometry."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Caller supplies a motion_reference-compatible bracket: 150 < lo < hi < 340 mm, 35 ≤ hi−lo ≤ 80 mm, 0.80 < scale < 1.2; side and signature must match. relative_height does not independently revalidate bracket construction.",
+    "0 ≤ drift_mm < 4, 0 ≤ rotation_deg < 2, 0 ≤ opening_change_rad < 0.015; each long-board measurement has 0 ≤ threshold_span_mm ≤ 12, 0 ≤ p90 ≤ 4, 0 ≤ angle_deg ≤ 10, tests ≥ 2; heights finite, spread ≤ 7 mm and median within inclusive bracket."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Returns dict change_mm=(median−lo)*scale, observed_range_mm=max−min, absolute_height_mm=None, motion_authorized=False. Heights are in the reference optical/TCP-relative convention, not absolute base-frame height."
   ],
   "dependencies": [
-    "cv2",
-    "numpy",
-    "scipy.optimize",
-    "scipy.spatial.transform",
+    "numpy==1.26.4",
+    "opencv-python-headless==4.10.0.84",
+    "scipy==1.13.1",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -43,5 +45,20 @@
   "ownership": "original",
   "description_en": "Estimate board relative height within a validated reference bracket",
   "arm_count": 2,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Synthetic bracket 200–250 mm, scale 1.1, heights 219/220/221 gives change 22 mm, range 2 mm; inclusive lower boundary gives zero change.",
+      "Reject wrong side, drift=4 mm, two observations, p90=4.1, spread 20 mm, median 251 mm outside bracket."
+    ],
+    "untested": [
+      "Real image outline/PnP, reference calibration and physical TCP accuracy, absolute height, grip clearance, real/sim motion or task success."
+    ]
+  },
+  "strengths": [
+    "Explicit reference identity, geometry and reliability gates; never returns motion authorization."
+  ],
+  "limitations": [
+    "Only long-board measurements from one stationary pose; cannot extrapolate or infer clearance. Imports OpenCV/SciPy for the archived module although the selected function uses NumPy."
+  ]
 }

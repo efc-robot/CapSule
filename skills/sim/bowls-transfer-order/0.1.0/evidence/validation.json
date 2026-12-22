@@ -1,11 +1,122 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/order_selector.py",
     "symbol": "select_order",
     "public_sha256": "23362a1e5812e77957982a5a1d2ae10f196f630b91a7fab31d09fad81f3e3559",
     "superseded_public_sha256": "a6b940c067f5ec4a63bb618a566c22812dc61e9d42f7a1ad7eb0899e2641142e"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/sim/bowls-transfer-order/0.1.0/example.py",
+    "python -B -O skills/sim/bowls-transfer-order/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch3_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Objects x=0,.3,.6, arms x=0,.6: bottom bowl1, bowl0→bowl1, bowl2→bowl0, middle tie left; NaN rejected."
+  ],
+  "observed_output": {
+    "passed": true,
+    "bottom": "bowl1",
+    "plan": [
+      [
+        "bowl0",
+        "bowl1"
+      ],
+      [
+        "bowl2",
+        "bowl0"
+      ]
+    ],
+    "references": {
+      "bowl0": {
+        "arm": "left",
+        "pickup_proxy_distance_m": 0.0,
+        "base_xy": [
+          0.0,
+          0.0
+        ]
+      },
+      "bowl1": {
+        "arm": "left",
+        "pickup_proxy_distance_m": 0.3,
+        "base_xy": [
+          0.0,
+          0.0
+        ]
+      },
+      "bowl2": {
+        "arm": "right",
+        "pickup_proxy_distance_m": 0.0,
+        "base_xy": [
+          0.6,
+          0.0
+        ]
+      }
+    },
+    "rejected": "finite XY pairs required"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "bottom": "bowl1",
+    "plan": [
+      [
+        "bowl0",
+        "bowl1"
+      ],
+      [
+        "bowl2",
+        "bowl0"
+      ]
+    ],
+    "references": {
+      "bowl0": {
+        "arm": "left",
+        "pickup_proxy_distance_m": 0.0,
+        "base_xy": [
+          0.0,
+          0.0
+        ]
+      },
+      "bowl1": {
+        "arm": "left",
+        "pickup_proxy_distance_m": 0.3,
+        "base_xy": [
+          0.0,
+          0.0
+        ]
+      },
+      "bowl2": {
+        "arm": "right",
+        "pickup_proxy_distance_m": 0.0,
+        "base_xy": [
+          0.6,
+          0.0
+        ]
+      }
+    },
+    "rejected": "finite XY pairs required"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archive SHA-256 and manifest match; wrong digest rejected by capsule_loader.verified_source",
+    "Public entry rejected wrong manifest digest and restored archive module aliases, sys.path and bytecode setting"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+    "Actual IK, collision, grasp stability and sequence success."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

@@ -13,26 +13,24 @@
   ],
   "route": "source-adapter",
   "inputs": [
-    "start, targets, right, review, execute_checked"
+    "start is six left-arm joints rad, targets a list of six-axis rad waypoints, right six fixed right-arm joints rad; review(rows,period) and execute_checked(rows,period) are caller callbacks."
   ],
   "preconditions": [
-    "Use matching local calibration and the configured, supervised owner session for live calls."
+    "Finite path shape=(len(targets)+1,6), strict axis bounds [-.02,0,-2.1,-.02,-.15,-.02] and [.3,2.2,0,1.1,.05,.25]; max adjacent change≤.24 rad; original interpolator requires 2..20 nodes.",
+    "Archived _execute_segment uses quintic interpolation, speed=.15 rad/s, period=.025 s; right arm fixed at every sample, left step≤.00375001 rad."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "One full path review(rows,period) must return exactly True; then one execute_checked(rows,period), returning its result (rows M×6 rad, period seconds).",
+    "ValueError bad shape/outside approach/unexpected node spacing/step or arm mismatch/path rejected, or interpolator/callback failures; rejected review prevents execution."
   ],
   "dependencies": [
-    "ast",
-    "hashlib",
-    "json",
-    "math",
-    "numpy",
-    "pathlib",
-    "time",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "PyYAML==6.0.1",
+    "bundled archive/source/65-real/sdk65_lean.py",
+    "caller-provided independent review and guarded executor"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -40,11 +38,26 @@
     "archive_path": "archive/source/85-real-scan/whole85.py",
     "symbol": "run_approach",
     "public_sha256": "297e7feb78961791a4c8b9962a1941b3181d9d2c1ae7f632797c89c02adb6435",
-    "superseded_public_sha256": "772c0a34499c0f4d5859310d4dae078974d2a559d9c13190480c64a6787f5d6d"
+    "superseded_public_sha256": "772c0a34499c0f4d5859310d4dae078974d2a559d9c13190480c64a6787f5d6d",
+    "interpolator_sha256": "c8ea33e83087359234ed1e5ed27819cb326cd96e74b84f59330c7fb323eaf63c"
   },
   "license": "PolyForm-Noncommercial-1.0.0",
   "ownership": "original",
   "description_en": "Generate a continuous approach and hand it to the executor after callback review",
   "arm_count": 2,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Two synthetic nodes give 31 rows, period .025 s, max step .0037389037 rad, endpoint matches; false review and .4 rad node change reject, executor called once."
+    ],
+    "untested": [
+      "Actual swept-path collision, real right-arm hold, controller and SDK execution."
+    ]
+  },
+  "strengths": [
+    "Both archive and interpolator digests checked; whole path reviewed before executor callback."
+  ],
+  "limitations": [
+    "Adapter resolves the missing historical path to bundled sdk65_lean.py and uses original _execute_segment; host must establish review and execution, sample uses mocks."
+  ]
 }

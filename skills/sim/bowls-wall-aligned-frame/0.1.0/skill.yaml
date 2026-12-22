@@ -3,28 +3,29 @@
   "version": "0.1.0",
   "environment": "sim",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Build a gripper frame aligned to bowl-wall normals",
   "description_zh": "根据碗壁法向构建夹爪对齐坐标系",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "outer_normal, inner_normal, outward_radial, object_rotation"
+    "outer_normal, inner_normal, outward_radial: finite local-object 3-vectors; object_rotation local-to-world 3×3 rotation. Vectors are dimensionless."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Norm≥1e-10, outer·inner<0; closing=unit(outer−inner) signed toward radial; local down=[0,0,-1] projected orthogonal to closing must be nondegenerate; object_rotation orthonormal det>0."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Unit tangent from projection, third axis unit(cross(tangent,closing)); returns world 3×3 object_rotation@column_stack(tangent,closing,cross).",
+    "ValueError for malformed/degenerate normal, nonopposing faces or invalid object rotation."
   ],
   "dependencies": [
-    "numpy",
+    "numpy==1.26.4",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -38,5 +39,20 @@
   "ownership": "original",
   "description_en": "Build a gripper frame aligned to bowl-wall normals",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "±X normals, +X radial and object Z rotation 90°: columns −Z,+Y,+X, determinant 1; same-facing walls and vertical closing rejected."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual wall-normal extraction, grasp/contact and reachability."
+    ]
+  },
+  "strengths": [
+    "Derived entirely from supplied wall geometry."
+  ],
+  "limitations": [
+    "Local down is object −Z; no position, force or gripper gap estimation."
+  ]
 }

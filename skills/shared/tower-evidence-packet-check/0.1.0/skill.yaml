@@ -3,27 +3,29 @@
   "version": "0.1.0",
   "environment": "shared",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Check image depth encoder and ordering evidence",
   "description_zh": "校验图像深度关节与时间顺序证据",
   "platforms": [],
   "route": "extracted-primitive",
   "inputs": [
-    "packet, previous=None, *, joint_limits"
+    "packet: head/left/right uint8 H×W×3 image arrays (original RGB), depth uint16 shape (360,640) in mm, q finite shape (2,6) in radians, grip finite shape (2,) angular aperture reading in radians, arms left/right order.",
+    "If previous is provided, both mappings must contain seq (sequence), stamp and published (original session simulation and elapsed publish seconds respectively; implementation only compares float order).",
+    "joint_limits: finite (2,6) lower and upper rows in rad, lower strictly less than upper per joint."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Every frame has 3 channels and sampled standard deviation frame[::8,::8].std() ≥3. Depth has ≥5000 nonzero pixels. q is within lower−.01 and upper+.01 rad inclusive. With previous, each seq/stamp/published must increase strictly."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Returns None on acceptance. Extraction injects limits instead of importing original robot calibration. No motion, image or coordinate transform, calibration acquisition or packet mutation."
   ],
   "dependencies": [
-    "numpy"
+    "numpy==1.26.4"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -37,5 +39,20 @@
   "ownership": "original",
   "description_en": "Check image depth encoder and ordering evidence",
   "arm_count": null,
-  "execution_status": "source-only"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Synthetic RGB variance, exactly 5000 nonzero depth, q at upper+.01 rad, finite grip and increasing counters accepted.",
+      "Reject constant right camera, 4999 depth, NaN encoder, q=1.011 with upper 1, each stale seq/stamp/published, and equal lower/upper limits."
+    ],
+    "untested": [
+      "Actual camera/depth content/calibration, frame synchrony or wall-clock freshness, grip bounds/force, real/sim acquisition and coordinated motion."
+    ]
+  },
+  "strengths": [
+    "Offline fail-closed gates for declared evidence shape/order and calibration boundary. Extracted no host dependency."
+  ],
+  "limitations": [
+    "Does not check exact image resolution, depth magnitude, grip aperture bounds, cross-frame synchronization or absolute time. Synthetic pass is not operational permission."
+  ]
 }

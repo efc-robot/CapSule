@@ -1,11 +1,99 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/65-real/align_contact.py",
     "symbol": "contact_veto",
     "public_sha256": "88dee78a27c87335f6277abdff784690307ca65aafdfcec54ec2a99b7f7285c8",
     "superseded_public_sha256": "31d7ff19135b2da10cd4549bd48c9faa917bc19d602c570ef9229c38ad055959"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/shared/tower-contact-veto/0.1.0/example.py",
+    "python -B -O skills/shared/tower-contact-veto/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_shared_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Left adjust/short_capture and absent right produce adjust=[left] and right=unknown; no_veto plus unknown yields empty adjust without deleting unknown; missing status rejected."
+  ],
+  "observed_output": {
+    "passed": true,
+    "flagged": {
+      "adjust": [
+        "left"
+      ],
+      "arms": {
+        "left": {
+          "status": "adjust",
+          "reason": "short_capture",
+          "coverage": 0.2
+        },
+        "right": {
+          "status": "unknown"
+        }
+      }
+    },
+    "no_adjust": {
+      "adjust": [],
+      "arms": {
+        "left": {
+          "status": "no_veto"
+        },
+        "right": {
+          "status": "unknown"
+        }
+      }
+    },
+    "missing_status": "status"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "flagged": {
+      "adjust": [
+        "left"
+      ],
+      "arms": {
+        "left": {
+          "status": "adjust",
+          "reason": "short_capture",
+          "coverage": 0.2
+        },
+        "right": {
+          "status": "unknown"
+        }
+      }
+    },
+    "no_adjust": {
+      "adjust": [],
+      "arms": {
+        "left": {
+          "status": "no_veto"
+        },
+        "right": {
+          "status": "unknown"
+        }
+      }
+    },
+    "missing_status": "status"
+  },
+  "checks_passed": [
+    "Explicit numeric and structural checks in example.py",
+    "Normal and optimized execution both exit 0 with identical JSON output",
+    "Current archived source SHA-256 matches the manifest and evidence",
+    "Extracted local primitive exercised independently of the archived host; source digest checked by the regression suite"
+  ],
+  "untested": [
+    "Upstream capture_screen image edge geometry, depth/coverage estimates, physical contact, load sharing and real/sim grasp or closure authorization."
+  ],
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

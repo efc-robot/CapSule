@@ -3,33 +3,30 @@
   "version": "0.1.0",
   "environment": "shared",
   "level": "L0",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Fuse wrist measurements and report disagreement",
   "description_zh": "融合腕部测量并报告分歧",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "side: str, edges_mm: Sequence[float], projected_mm: Optional[float], scale: float, cue: Optional[dict], cfg: dict"
+    "side: left/right. edges_mm: nonempty sequence of signed metric edge estimates (mm). projected_mm: projected offset (mm) or None. scale: pixels per mm at board top.",
+    "cue: mapping center_px (signed center cue in pixels before side conversion), gap_px (pixels), optional angle (degrees, default 0), or None. cfg: edge_spread_mm and disagree_mm (both mm, defaults 6 and 3)."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Caller supplies proper side, finite edge estimates, scale and calibrated cue with consistent wrist convention. Function explicitly tests cue/edges/projected presence and projected finiteness only."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Returns (Reading, None) or (None, \"unclear\"). Reading fields side, px (center_px for right, negated for left), dx_mm, metric_mm=mean(edges), projected_mm, scale, gap_px, angle_deg, edges_mm tuple, disagree.",
+    "Disagree if spread ≥ edge_spread_mm or abs(projected−metric) ≥ disagree_mm. When disagree choose smaller absolute magnitude (metric on tie); otherwise average metric and projected."
   ],
   "dependencies": [
-    "__future__",
-    "collections",
-    "dataclasses",
-    "math",
-    "recovery",
-    "typing",
-    "PyYAML==6.0.1"
+    "PyYAML==6.0.1",
+    "bundled archive module: tower.recovery"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -43,5 +40,20 @@
   "ownership": "original",
   "description_en": "Fuse wrist measurements and report disagreement",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Left edges [2,4], projected 4, cue center 10 gives metric 3, dx 3.5 mm, px −10, no disagreement. Right edges [1,9], projected 2 gives disagreement and conservative dx 2 mm.",
+      "Empty edges, NaN projection, absent cue return unclear."
+    ],
+    "untested": [
+      "Actual image extraction, optical metric calibration, finite/positive scale validation, physical gap/contact, downstream real/sim motion outcome."
+    ]
+  },
+  "strengths": [
+    "Conservative fusion with explicit disagreement flag, preserves input estimates and side-sign convention."
+  ],
+  "limitations": [
+    "Only selected measurement fusion. Invalid side falls into non-right sign branch; edge values, cue numbers and scale are not comprehensively validated. No actuator or coordinate transformation."
+  ]
 }

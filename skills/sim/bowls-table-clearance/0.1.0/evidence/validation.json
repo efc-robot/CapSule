@@ -1,11 +1,62 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/table_lift_evidence.py",
     "symbol": "signed_clearance",
     "public_sha256": "d37e3a4cefb14800ec2210807f7f37c94285e0179768501025945eb4e00558d0",
     "superseded_public_sha256": "51d1b4b1ef3c1b64423364c755b76eecde580419921ac90f845c1b8b7d06bf5d"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/sim/bowls-table-clearance/0.1.0/example.py",
+    "python -B -O skills/sim/bowls-table-clearance/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch3_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Nonzero origin yields lowest point [1,2.2,.78] m; tabletop .77/.79 gives +.01/−.01 m, length-2 origin rejected."
+  ],
+  "observed_output": {
+    "passed": true,
+    "above": 0.01,
+    "below": -0.01,
+    "support": [
+      1.0,
+      2.2,
+      0.78
+    ],
+    "rejected": "invalid_live_pose_frame"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "above": 0.01,
+    "below": -0.01,
+    "support": [
+      1.0,
+      2.2,
+      0.78
+    ],
+    "rejected": "invalid_live_pose_frame"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archive SHA-256 and manifest match; wrong digest rejected by capsule_loader.verified_source",
+    "Public entry rejected wrong manifest digest and restored archive module aliases, sys.path and bytecode setting"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+    "Actual USD vertex baking, cooked geometry, contact reports and support release."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

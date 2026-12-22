@@ -1,11 +1,57 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/65-real/paired_feedback_lean.py",
     "symbol": "choose_phase",
     "public_sha256": "0359091ae570a4112a028d017872a6755979d36c62045b24f0b411c938d5db29",
     "superseded_public_sha256": "1de2730c0c2d75aa7d76c210e37db076251ccf645399aae0e8ce3d4cba855cac"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/shared/ex001-paired-feedback-phase/0.1.0/example.py",
+    "python -B -O skills/shared/ex001-paired-feedback-phase/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_shared_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Four synthetic cases: exactly .008 m error holds .2; reachable candidate .6; cap .5 bisection from [0,1] yields .5; negative progress with cap below previous holds .4."
+  ],
+  "observed_output": {
+    "passed": true,
+    "phases": {
+      "tracking_hold": 0.2,
+      "candidate_reached": 0.6,
+      "bounded_bisection": 0.5,
+      "negative_progress_hold": 0.4
+    }
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "phases": {
+      "tracking_hold": 0.2,
+      "candidate_reached": 0.6,
+      "bounded_bisection": 0.5,
+      "negative_progress_hold": 0.4
+    }
+  },
+  "checks_passed": [
+    "Explicit numeric and structural checks in example.py",
+    "Normal and optimized execution both exit 0 with identical JSON output",
+    "Current archived source SHA-256 matches the manifest and evidence",
+    "Optimized adapter invocation restores pre-existing module aliases, sys.path and bytecode setting; mismatched source SHA-256 raises ValueError"
+  ],
+  "untested": [
+    "Paired FK/Jacobian correction, gripper readback, tracking deadlines, collision/force checks and native robot/simulator transport."
+  ],
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

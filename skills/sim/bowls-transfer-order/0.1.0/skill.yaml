@@ -3,28 +3,28 @@
   "version": "0.1.0",
   "environment": "sim",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Select a transfer order from object and arm-base positions",
   "description_zh": "按物体与臂基座位置选择移运顺序",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "object_xy, target_arm_base_xy"
+    "object_xy and target_arm_base_xy map labels to common world XY (m); exactly three objects and at least one target arm."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "All pairs length 2, finite and convertible to float; string label ordering breaks ties."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Nearest reference arm per object by (distance,arm label); enumerate bottom, score delivery distances from other source reference arms to bottom as (max,sum,bottom label), choose min. Larger delivery first, tied source label ordering. Returns rule, inputs, reference_arms, candidates, bottom, transfer_plan two [source,support] pairs, arm_choice_is_proxy_only=true, reachability_or_collision_guaranteed=false.",
+    "ValueError for wrong object/arm count, nonfinite XY or invalid transfer chain."
   ],
   "dependencies": [
-    "math",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -38,5 +38,20 @@
   "ownership": "original",
   "description_en": "Select a transfer order from object and arm-base positions",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Objects x=0,.3,.6, arms x=0,.6: bottom bowl1, bowl0→bowl1, bowl2→bowl0, middle tie left; NaN rejected."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual IK, collision, grasp stability and sequence success."
+    ]
+  },
+  "strengths": [
+    "Deterministic enumeration of three bottoms and transparent scores."
+  ],
+  "limitations": [
+    "Distance proxy does not force actual arm choice or establish reach/collision clearance."
+  ]
 }

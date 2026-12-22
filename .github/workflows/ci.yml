@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt -r requirements-compute.txt
       - run: python -B scripts/check_generated.py
       - run: python -B scripts/verify_capsule.py
       - run: python -B scripts/check_navigation.py

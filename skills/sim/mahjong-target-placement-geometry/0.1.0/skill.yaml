@@ -3,32 +3,30 @@
   "version": "0.1.0",
   "environment": "sim",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Construct a bonus-tile goal from poses and bounds",
   "description_zh": "从物体位姿和尺寸构造补牌目标",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "objects, bounds_by_label, gap_m=0.008"
+    "objects[label]['pose'] world xyz(m),wxyz quaternion for 14 semantic hand labels mahjong0_0..mahjong3_2 and mahjong4_0/1; bounds_by_label local min/max 3D metres, plus mahjong9_0 bonus bounds; gap_m default .008 m."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Finite nonnegative gap, finite poses, nonzero valid quaternions, min≤max; rotate eight local bbox corners to world offsets."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Rightmost by p_x+max(offset_x); nearest upright peer in XY (Yup<7°), or least Yup if none; goal x=right_edge+gap−bonus_min_x, y=rightmost y, z=peer_bottom−bonus_min_z, normalized peer quaternion.",
+    "Returns schema, hand_member_labels, bonus_label, right_direction_world, rightmost_label/pose/actual_right_edge_x, gap_m/computed_gap_m, bonus extents, goal_pose, upright_peer_label/available, peer_Yup_deg, table_z_from_measured_peer, Y_source/Z_source, official_final_xy_diagnostic (fixed [.319,-.15], .015 m threshold, no goal change), acceptance_gate_added=false, moves_any_hand_tile=false, member_edges.",
+    "ValueError for negative/nonfinite gap, nonfinite pose, invalid quaternion or bbox; missing labels/bounds KeyError."
   ],
   "dependencies": [
-    "itertools",
-    "json",
-    "numpy",
-    "pathlib",
-    "re",
+    "numpy==1.26.4",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -42,5 +40,20 @@
   "ownership": "original",
   "description_en": "Construct a bonus-tile goal from poses and bounds",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Fourteen synthetic tiles spaced .04 in x: goal [.548,-.12,.8,wxyz], rightmost mahjong4_1, gap .008, native diagnostic outside threshold without goal change; negative gap rejected."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual category collision bounds, scene label bindings and placing."
+    ]
+  },
+  "strengths": [
+    "Semantic membership and measured world edges, with unchanged native target conflict diagnostic."
+  ],
+  "limitations": [
+    "BBox geometry only; no slot/hand/robot collision or reward guarantee."
+  ]
 }

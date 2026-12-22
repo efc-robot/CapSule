@@ -22,7 +22,13 @@ def load_entrypoint():
     loader = sys.modules[name]
     if Path(loader.__file__).resolve() != ROOT / 'scripts/capsule_loader.py':
         raise ImportError('Unexpected CapSule loader path')
-    return loader.pinned_entrypoint(SOURCE, PACKAGE_ROOT, MODULE, ENTRY, manifest['source']['public_sha256'])
+    interpolator = ROOT / 'archive/source/65-real/sdk65_lean.py'
+    def invoke(*args, **kwargs):
+        loader.verified_source(interpolator, manifest['source']['interpolator_sha256'])
+        with loader.pinned_module(SOURCE, PACKAGE_ROOT, MODULE, manifest['source']['public_sha256']) as module:
+            module.legacy = interpolator
+            return module.run_approach(*args, **kwargs)
+    return invoke
 
 def call(*args, **kwargs):
     return load_entrypoint()(*args, **kwargs)

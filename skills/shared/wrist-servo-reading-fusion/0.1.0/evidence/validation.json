@@ -1,11 +1,116 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
     "symbol": "measure",
     "public_sha256": "773b5434ced428584c5a8a116253d1c175f9c87663774e1f51d6d02ccef231d9",
     "superseded_public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/shared/wrist-servo-reading-fusion/0.1.0/example.py",
+    "python -B -O skills/shared/wrist-servo-reading-fusion/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_shared_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Left edges [2,4], projected 4, cue center 10 gives metric 3, dx 3.5 mm, px −10, no disagreement. Right edges [1,9], projected 2 gives disagreement and conservative dx 2 mm.",
+    "Empty edges, NaN projection, absent cue return unclear."
+  ],
+  "observed_output": {
+    "passed": true,
+    "consistent": {
+      "side": "left",
+      "px": -10.0,
+      "dx_mm": 3.5,
+      "metric_mm": 3.0,
+      "projected_mm": 4.0,
+      "scale": 2.0,
+      "gap_px": 8.0,
+      "angle_deg": 5.0,
+      "edges_mm": [
+        2.0,
+        4.0
+      ],
+      "disagree": false
+    },
+    "disagreement": {
+      "side": "right",
+      "px": 10.0,
+      "dx_mm": 2.0,
+      "metric_mm": 5.0,
+      "projected_mm": 2.0,
+      "scale": 2.0,
+      "gap_px": 8.0,
+      "angle_deg": 5.0,
+      "edges_mm": [
+        1.0,
+        9.0
+      ],
+      "disagree": true
+    },
+    "unclear": [
+      "unclear",
+      "unclear",
+      "unclear"
+    ]
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "consistent": {
+      "side": "left",
+      "px": -10.0,
+      "dx_mm": 3.5,
+      "metric_mm": 3.0,
+      "projected_mm": 4.0,
+      "scale": 2.0,
+      "gap_px": 8.0,
+      "angle_deg": 5.0,
+      "edges_mm": [
+        2.0,
+        4.0
+      ],
+      "disagree": false
+    },
+    "disagreement": {
+      "side": "right",
+      "px": 10.0,
+      "dx_mm": 2.0,
+      "metric_mm": 5.0,
+      "projected_mm": 2.0,
+      "scale": 2.0,
+      "gap_px": 8.0,
+      "angle_deg": 5.0,
+      "edges_mm": [
+        1.0,
+        9.0
+      ],
+      "disagree": true
+    },
+    "unclear": [
+      "unclear",
+      "unclear",
+      "unclear"
+    ]
+  },
+  "checks_passed": [
+    "Explicit numeric and structural checks in example.py",
+    "Normal and optimized execution both exit 0 with identical JSON output",
+    "Current archived source SHA-256 matches the manifest and evidence",
+    "Optimized adapter invocation restores pre-existing module aliases, sys.path and bytecode setting; mismatched source SHA-256 raises ValueError"
+  ],
+  "untested": [
+    "Actual image extraction, optical metric calibration, finite/positive scale validation, physical gap/contact, downstream real/sim motion outcome."
+  ],
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

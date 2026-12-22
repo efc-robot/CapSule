@@ -3,32 +3,31 @@
   "version": "0.1.0",
   "environment": "sim",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Check support geometry and contact clearance",
   "description_zh": "检查支撑接触与物体尺度间隙",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "object_pose, object_vertices, supports, required_count=1, table_height=None, gap_limits=(-0.001, 0.003)"
+    "support_report(object_pose,object_vertices,supports,required_count=1,table_height=None,gap_limits=(-.001,.003)); object world xyz(m),wxyz, local N×3 vertices(m); supports entries id,pose,vertices; table_height world tabletop z(m), gap_limits m."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Distinct support identities, valid vertices/poses for XY convex hulls."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Object bottom, mean projected vertex center; support gap=bottom−max(support_z), XY hull LP overlap, gap within inclusive bounds for geometric_contact. Clip actual overlap polygons, union convex hull checks center (tolerance1e-6). supported=contact count≥required_count and projected center inside, or table_gap within limits with required_count=1.",
+    "Returns supported,details (object,vertical_gap_m,projection_overlap,center_inside,geometric_contact),projected_center_supported,table_gap_m,required_count,scope.",
+    "Duplicate id ValueError; hull/pose exceptions propagate; insufficient overlap/center/height returns false."
   ],
   "dependencies": [
-    "entry_state",
-    "numpy",
-    "scipy.optimize",
-    "scipy.spatial",
-    "scipy.spatial.transform",
+    "numpy==1.26.4",
+    "scipy==1.13.1",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -42,5 +41,20 @@
   "ownership": "original",
   "description_en": "Check support geometry and contact clearance",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Synthetic board passes two distinct supports, single fails required2, table fallback passes required1, +10mm height fails; duplicate id rejected."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+      "Actual contact forces, mesh, dynamic support or post-release stability."
+    ]
+  },
+  "strengths": [
+    "Actual overlap polygon hull and height checks for multi-support geometry."
+  ],
+  "limitations": [
+    "Convex projection/vertex mean geometry approximation, no contact-force or actual COM proof."
+  ]
 }

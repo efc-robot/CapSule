@@ -17,7 +17,7 @@ Code-as-Policy Sim–Real Units with Loop-verified Evidence
 | shared | 9 | 7 | 0 | 0 | 0 | 16 |
 | 合计 | 23 | 36 | 24 | 9 | 0 | 92 |
 
-以上按推荐版本对应的独立 Skill ID 统计。推荐版本状态为 verified 1 项、partial 1 项、experimental 90 项。
+以上按推荐版本对应的独立 Skill ID 统计。主交付时推荐版本状态为 verified 1 项、partial 1 项、experimental 90 项。四批离线契约更新覆盖 69 个 Skill（27 个纯计算、42 个依赖宿主的 Mock 契约），目录状态为 verified 1 项、partial 28 项、experimental 63 项。95 个版本均具备 coverage、strengths、limitations 与 example.py。
 
 ## 仓库内容
 
@@ -51,7 +51,7 @@ capsule search、capsule inspect 和 library.load 仍属拟议接口。现有可
 
 pixel-error@1.0.0 通过数值示例。ex001-tower-real2sim-replay@0.1.0 的三条轨迹分别验证 31、8、11 个保存端点，共 50 个，保持 partial 状态。
 
-四项补充合成样例已通过，分别为接触调整标记、证据包有效输入及旧帧拒绝、深度预览转换、笔任务标注像素误差。对应能力保持实验状态。详见 [补充验证记录](inventory/delivery-validation.json)。
+主交付时四项补充合成样例已通过，分别为接触调整标记、证据包有效输入及旧帧拒绝、深度预览转换、笔任务标注像素误差。当时对应能力保持实验状态。详见 [补充验证记录](inventory/delivery-validation.json)。后续 11 个 shared 与 16 个 real/sim 纯计算 Skill 已在 Python 3.12 普通及优化模式运行合成输入示例并通过明确数值和结构校验，保持 partial；另 42 个依赖宿主的 real/sim Skill 通过离线 Mock 契约例程，保持 experimental/adapter-required。实际覆盖见 [Skill 目录](../library/skills.md) 与各版本证据。
 
 完整性检查覆盖 728 个公开文件摘要和 95 个 Skill 版本入口、来源与证据文件。结构检查通过仅证明对应检查范围。
 

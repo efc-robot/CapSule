@@ -11,33 +11,26 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "ctx, obj, part=None, *, direction, distance, arm=None, shape=None, offset=None, body=None"
+    "ctx: Table-1000 expert context; ctx.skills() exposes scene Skills and ctx.solver(arm) motion solver; arm, object/part/body names must match scene.",
+    "obj scene object name, optional part/body geometric component, shape/offset explicit geometry and body-relative rigid transform; world positions/heights in m, joints and angle parameters mostly rad.",
+    "push(ctx,obj,part=None,*,direction,distance,arm=None,shape=None,offset=None,body=None): world 3D direction, distance m, specified arm or free-arm candidates."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Valid target, nonzero direction; native Motion.push normalizes direction. Enumerates push_contacts, computes remaining travel from observed displacement, tries without lift first (braced excludes additional lift), precontact .03m, IK/path and finger permissions."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Native push executes closed-hand contact, world straight drag or braced push, measures moved distance along direction; returns arm,tilt (downward tilt rad),moved (m). Retreat PlanningFailed records no retreat and still returns the push result.",
+    "No reachable push raises Unreachable; planner/host errors propagate or follow original candidate retry. Entry reports measured moved, without a separate minimum displacement gate."
   ],
   "dependencies": [
-    "dataclasses",
-    "numpy",
-    "table_1000.experts.audit.trace",
-    "table_1000.experts.context",
-    "table_1000.experts.skills.base",
-    "table_1000.experts.skills.chain",
-    "table_1000.experts.skills.common",
-    "table_1000.experts.skills.hold.frames",
-    "table_1000.experts.skills.hold.handover",
-    "table_1000.experts.skills.hold.pick",
-    "table_1000.experts.skills.hold.targets",
-    "table_1000.experts.skills.hold.thin",
-    "table_1000.experts.skills.place.strict",
-    "table_1000.experts.skills.push.motion",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "PyYAML==6.0.1",
+    "mplib (native planner; source host version)",
+    "table_1000.experts context, solver, skills, audit and Isaac host"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -51,5 +44,21 @@
   "ownership": "original",
   "description_en": "Push the designated part along a direction",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Actual wrapper forwards box/right/world +X/.04m; stub returns arm=right,tilt=0,moved=.04; synthetic planner refusal propagates."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+      "Real contacts, direction normalization, IK, pressure and actual displacement."
+    ]
+  },
+  "strengths": [
+    "Explicit target and world displacement interface."
+  ],
+  "limitations": [
+    "This run uses the digest-pinned public entry and specified archive methods where applicable; native ctx, planner, world and physical feedback are synthetic stubs, trace=None; no actual planning or motion.",
+    "Native Motion.push planning and motion are stubbed."
+  ]
 }

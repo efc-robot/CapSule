@@ -1,11 +1,82 @@
 {
-  "scope": "structural",
+  "scope": "offline-mock-contract",
   "source": {
     "archive_path": "archive/source/85-real-scan/whole85.py",
     "symbol": "run_approach",
     "public_sha256": "297e7feb78961791a4c8b9962a1941b3181d9d2c1ae7f632797c89c02adb6435",
-    "superseded_public_sha256": "772c0a34499c0f4d5859310d4dae078974d2a559d9c13190480c64a6787f5d6d"
+    "superseded_public_sha256": "772c0a34499c0f4d5859310d4dae078974d2a559d9c13190480c64a6787f5d6d",
+    "interpolator_sha256": "c8ea33e83087359234ed1e5ed27819cb326cd96e74b84f59330c7fb323eaf63c"
   },
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "runtime_verified": false,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/real/ex00185-reviewed-approach/0.1.0/example.py",
+    "python -B -O skills/real/ex00185-reviewed-approach/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch2_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Two synthetic nodes give 31 rows, period .025 s, max step .0037389037 rad, endpoint matches; false review and .4 rad node change reject, executor called once."
+  ],
+  "observed_output": {
+    "passed": true,
+    "output": {
+      "samples": 31,
+      "period_s": 0.025,
+      "max_step_rad": 0.0037389037,
+      "final": [
+        0.16,
+        0.55,
+        -0.55,
+        0.22,
+        0.01,
+        0.12
+      ]
+    },
+    "rejected": [
+      "path rejected",
+      "unexpected node spacing"
+    ]
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "output": {
+      "samples": 31,
+      "period_s": 0.025,
+      "max_step_rad": 0.0037389037,
+      "final": [
+        0.16,
+        0.55,
+        -0.55,
+        0.22,
+        0.01,
+        0.12
+      ]
+    },
+    "rejected": [
+      "path rejected",
+      "unexpected node spacing"
+    ]
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Normal and optimized exit 0 with identical JSON",
+    "Current source digest matches the manifest; wrong digest rejected by capsule_loader.verified_source",
+    "Optimized example preserves occupied source aliases and import path; wrong manifest source digest refuses before execution",
+    "Bundled interpolator public digest checked separately"
+  ],
+  "untested": [
+    "Actual swept-path collision, real right-arm hold, controller and SDK execution."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

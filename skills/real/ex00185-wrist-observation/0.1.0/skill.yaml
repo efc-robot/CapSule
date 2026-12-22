@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "environment": "real",
   "level": "L1",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Project calibrated wrist rays onto the known work surface",
   "description_zh": "将腕图校准像素射线投影到已知桌面",
@@ -13,20 +13,21 @@
   ],
   "route": "extracted-primitive",
   "inputs": [
-    "cam, pixels, h, *, K, D, cf"
+    "cam is a 4×4 optical-to-reference (original task base) transform, translation m; pixels N×2 pixel array; K 3×3 intrinsics, D OpenCV distortion, cf plane z-over-xy coefficients, h target plane intercept m."
   ],
   "preconditions": [
-    "Use matching local calibration and the configured, supervised owner session for live calls."
+    "Valid floating-point pixels, calibration, rotation and plane; n=[-cf[0],-cf[1],1], target plane n·X=h, cf[2] is unused by this entry."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "After undistortPoints construct optical ray [x,y,1], rotate to reference frame, t=cam[:3,3], return N×3 metre array t+vec*(h−n·t)/(vec·n).",
+    "Extracted local entry raises ValueError for abs(vec·n)<1e-10; OpenCV shape/type errors propagate."
   ],
   "dependencies": [
-    "numpy",
-    "opencv-python-headless"
+    "numpy==1.26.4",
+    "opencv-python-headless==4.10.0.84"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -40,5 +41,19 @@
   "ownership": "original",
   "description_en": "Project calibrated wrist rays onto the known work surface",
   "arm_count": 1,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Synthetic K, zero distortion, identity transform and h=.5 plane; two pixels yield [0,0,.5] and [.05,-.1,.5] m; rotated parallel centre ray rejects."
+    ],
+    "untested": [
+      "Physical wrist imaging, hand-eye calibration, table height, object geometry and motion."
+    ]
+  },
+  "strengths": [
+    "Parameterized extraction of original project formula avoids archive top-level file reads and image writes."
+  ],
+  "limitations": [
+    "Intersection only; does not fully validate finiteness, rotation orthogonality or intersections in front of the camera; caller supplies calibration."
+  ]
 }

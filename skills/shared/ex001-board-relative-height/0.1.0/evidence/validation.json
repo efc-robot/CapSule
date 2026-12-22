@@ -1,11 +1,86 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/65-real/boardheight.py",
     "symbol": "relative_height",
     "public_sha256": "faa2a53c7aa01407ba4aaa4a434281978b945050a845964421257fb0f4d207e7",
     "superseded_public_sha256": "a86e095fc290a75fdcbdb480eca5b52dcaec9a4521a8914de554f6464d7619bd"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/shared/ex001-board-relative-height/0.1.0/example.py",
+    "python -B -O skills/shared/ex001-board-relative-height/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_shared_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic bracket 200–250 mm, scale 1.1, heights 219/220/221 gives change 22 mm, range 2 mm; inclusive lower boundary gives zero change.",
+    "Reject wrong side, drift=4 mm, two observations, p90=4.1, spread 20 mm, median 251 mm outside bracket."
+  ],
+  "observed_output": {
+    "passed": true,
+    "relative": {
+      "change_mm": 22.0,
+      "observed_range_mm": 2.0,
+      "absolute_height_mm": null,
+      "motion_authorized": false
+    },
+    "lower_boundary": {
+      "change_mm": 0.0,
+      "observed_range_mm": 0.0,
+      "absolute_height_mm": null,
+      "motion_authorized": false
+    },
+    "rejected": [
+      "stale or wrong wrist",
+      "changed projection geometry",
+      "need at least three consistent images",
+      "unreliable outline",
+      "unstable measurement",
+      "extrapolation prohibited"
+    ]
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "relative": {
+      "change_mm": 22.0,
+      "observed_range_mm": 2.0,
+      "absolute_height_mm": null,
+      "motion_authorized": false
+    },
+    "lower_boundary": {
+      "change_mm": 0.0,
+      "observed_range_mm": 0.0,
+      "absolute_height_mm": null,
+      "motion_authorized": false
+    },
+    "rejected": [
+      "stale or wrong wrist",
+      "changed projection geometry",
+      "need at least three consistent images",
+      "unreliable outline",
+      "unstable measurement",
+      "extrapolation prohibited"
+    ]
+  },
+  "checks_passed": [
+    "Explicit numeric and structural checks in example.py",
+    "Normal and optimized execution both exit 0 with identical JSON output",
+    "Current archived source SHA-256 matches the manifest and evidence",
+    "Optimized adapter invocation restores pre-existing module aliases, sys.path and bytecode setting; mismatched source SHA-256 raises ValueError"
+  ],
+  "untested": [
+    "Real image outline/PnP, reference calibration and physical TCP accuracy, absolute height, grip clearance, real/sim motion or task success."
+  ],
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

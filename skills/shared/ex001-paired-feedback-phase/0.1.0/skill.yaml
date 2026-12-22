@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "environment": "shared",
   "level": "L0",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Advance paired feedback from tracking error",
   "description_zh": "根据跟踪误差推进双臂反馈阶段",
@@ -13,22 +13,21 @@
   ],
   "route": "source-adapter",
   "inputs": [
-    "previous, candidate, progress, length, error"
+    "previous, candidate: dimensionless phases with 0 ≤ previous ≤ candidate ≤ 1; the caller proposes the next phase.",
+    "progress: signed projection of mean TCP displacement along segment direction (m); length: segment displacement norm (m); error: norm of relative TCP separation error (m)."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Finite scalars in the stated range, length positive and error nonnegative. The original run enforces .001 < length < .32 m and computes progress/error from paired kinematics; choose_phase itself does not validate inputs."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Returns a scalar phase: if error ≥ .008 m, return previous; otherwise cap=(max(progress,0)+.009)/length. If smooth(candidate) ≤ cap return candidate, if smooth(previous) ≥ cap return previous; otherwise perform 14 bisections and return lower feasible phase. smooth(u)=u³(10+u(−15+6u))."
   ],
   "dependencies": [
-    "math",
-    "numpy",
-    "time",
+    "numpy==1.26.4",
     "PyYAML==6.0.1"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -42,5 +41,19 @@
   "ownership": "original",
   "description_en": "Advance paired feedback from tracking error",
   "arm_count": 2,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Four synthetic cases: exactly .008 m error holds .2; reachable candidate .6; cap .5 bisection from [0,1] yields .5; negative progress with cap below previous holds .4."
+    ],
+    "untested": [
+      "Paired FK/Jacobian correction, gripper readback, tracking deadlines, collision/force checks and native robot/simulator transport."
+    ]
+  },
+  "strengths": [
+    "Deterministic bounded phase advancement for valid inputs; no motion or clock access in the selected function."
+  ],
+  "limitations": [
+    "Only phase selection. The original run owns joint/trajectory limits, kinematics, checks and callbacks. Invalid phase ranges are a caller error."
+  ]
 }

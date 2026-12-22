@@ -1,11 +1,59 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
     "symbol": "support_report",
     "public_sha256": "1b6b142574afaec2c6de64cfcde3369db4f1a28fd9282a6f52ef60b1063d3b9b",
     "superseded_public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1",
+    "threadpoolctl": "3.5.0"
+  },
+  "commands": [
+    "python -B skills/sim/tower-support-contact/0.1.0/example.py",
+    "python -B -O skills/sim/tower-support-contact/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch4_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic board passes two distinct supports, single fails required2, table fallback passes required1, +10mm height fails; duplicate id rejected."
+  ],
+  "observed_output": {
+    "passed": true,
+    "paired": true,
+    "contact_count": 2,
+    "single": false,
+    "table": true,
+    "high": false,
+    "rejected": "support identities must be distinct"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "paired": true,
+    "contact_count": 2,
+    "single": false,
+    "table": true,
+    "high": false,
+    "rejected": "support identities must be distinct"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archived source SHA-256 matches manifest and evidence; wrong digest rejected by capsule_loader",
+    "Actual public entry wrong manifest digest rejected; module aliases, sys.path and bytecode setting restored"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+    "Actual contact forces, mesh, dynamic support or post-release stability."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

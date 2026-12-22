@@ -21,6 +21,6 @@ python -m pip install -r requirements-replay.txt
 python scripts/verify.py --scope offline
 ```
 
-`environments/isaac-sim.constraints.txt` 是来源约束记录，不是已验证的环境锁。当前能够以仓库内固定依赖直接重建并验证的是离线归档回放和 `pixel-error` 离线示例。
+`environments/isaac-sim.constraints.txt` 是来源约束记录，不是已验证的环境锁。使用仓库固定依赖可重建离线归档回放、`pixel-error` 示例和 27 个 Skill（11 shared、16 real/sim）的合成输入计算示例，均保持 partial 状态。另 42 个宿主依赖 Skill 有离线 Mock 契约示例且保持 experimental/adapter-required。原规划器、感知链路及真机与仿真闭环仍需各自验收。
 
 开发/结构/站点验证依赖：`pip install -r requirements-dev.txt`；离线几何计算可安装 `requirements-compute.txt`。Isaac、RoboDojo 与 SDK 仍依赖批准的外部运行时。

@@ -1,11 +1,65 @@
 {
-  "scope": "structural",
+  "scope": "offline-mock-contract",
   "source": {
     "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
     "symbol": "open_gripper",
     "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
     "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
   },
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "runtime_verified": false,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/sim/sim-open-gripper/0.1.0/example.py",
+    "python -B -O skills/sim/sim-open-gripper/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch3_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Mock max_gap=.06 m clips default to .06,15 steps; .02→.021 m one step; unknown arm KeyError."
+  ],
+  "observed_output": {
+    "passed": true,
+    "default_clipped_gap_m": 0.06,
+    "default_steps": 15,
+    "near_gap_m": 0.021,
+    "near_steps": 1,
+    "rejected": "KeyError"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "default_clipped_gap_m": 0.06,
+    "default_steps": 15,
+    "near_gap_m": 0.021,
+    "near_steps": 1,
+    "rejected": "KeyError"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archive SHA-256 and manifest match; wrong digest rejected by capsule_loader.verified_source",
+    "Public entry rejected wrong manifest digest and restored archive module aliases, sys.path and bytecode setting"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+    "Actual gripper drive, physics, state and trace recording."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true,
+  "fixture_source_digests": {
+    "archive/source/table1000-sim/experts/solver.py": "fc043ddc748ecc78214c5686585bcdd3f59ecb44eaf39bf90ffc94d3dd2d4db9",
+    "archive/source/table1000-sim/experts/skills/base.py": "7e270066923c42d27e6bd3287a382452692b72db09cedd3c3505cb46ec4276c8",
+    "archive/source/table1000-sim/experts/skills/push/motion.py": "3c7d0f57d852b840916b7fc472bcf4d2da40ca30ca8054b3af48b085f39041d5"
+  },
+  "fixture_components": [
+    "Selected pinned host methods invoked with a synthetic ctx/solver; 25 Hz source control convention",
+    "Native planner and unrelated host-only imports stubbed, actual public traced wrapper with trace=None"
+  ]
 }

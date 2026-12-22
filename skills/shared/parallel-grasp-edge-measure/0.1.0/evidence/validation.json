@@ -1,11 +1,75 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/65-real/parallel_grasp.py",
     "symbol": "measure_edges",
     "public_sha256": "d369414941ec6ef707430705580a4ac6294569c0e09c895f3a4a7849c6829446",
     "superseded_public_sha256": "4e048eda8a37ec3b4196315b56723f15fa35c7e0eae56ea98d081a6bda4ce6f7"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/shared/parallel-grasp-edge-measure/0.1.0/example.py",
+    "python -B -O skills/shared/parallel-grasp-edge-measure/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_shared_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic 200×240 BGR centered rectangle 80×140 px at .5 mm/px, jaw span 60 mm: width≈40 mm, overlap≈70 mm, near-zero midpoint/yaw; blank and 30 mm span return None; zero scale rejected."
+  ],
+  "observed_output": {
+    "passed": true,
+    "across_mm": -0.0625,
+    "yaw_deg": -0.0,
+    "width_mm": 40.0184,
+    "shared_mm": 69.375,
+    "midpoint_mm": [
+      -0.0625,
+      -0.375
+    ],
+    "normal": [
+      1.0,
+      -0.0
+    ],
+    "blank": null,
+    "too_wide": null,
+    "rejected": "Expected positive image scale and jaw span"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "across_mm": -0.0625,
+    "yaw_deg": -0.0,
+    "width_mm": 40.0184,
+    "shared_mm": 69.375,
+    "midpoint_mm": [
+      -0.0625,
+      -0.375
+    ],
+    "normal": [
+      1.0,
+      -0.0
+    ],
+    "blank": null,
+    "too_wide": null,
+    "rejected": "Expected positive image scale and jaw span"
+  },
+  "checks_passed": [
+    "Explicit numeric and structural checks in example.py",
+    "Normal and optimized execution both exit 0 with identical JSON output",
+    "Current archived source SHA-256 matches the manifest and evidence",
+    "Optimized adapter invocation restores pre-existing module aliases, sys.path and bytecode setting; mismatched source SHA-256 raises ValueError"
+  ],
+  "untested": [
+    "Real object images, occlusion, reflections, clutter, rotated/ambiguous edge combinations beyond the fixture, metric calibration, closed-loop grasp, true/sim load success."
+  ],
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

@@ -11,33 +11,24 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "ctx, arm, x=0.0, y=0.0, z=0.0, drag=None, least=1.0"
+    "move_by_displacement(ctx,arm,x=0.,y=0.,z=0.,drag=None,least=1.): world displacement m, optional drag (object,body) moved via held part, least minimum acceptable fraction; delegates ctx.skills().move_by_displacement(arm,(x,y,z),drag,least)."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Motion gets solver, held supports and drag/riders/contacts, sets constraint_arrival; straight first full screw, on failure stow and allowed PARTIALS (.75,.5,.25)≥least, then torso routes. Actual planner/geometry required."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Returns fraction from actual straight call; finally restores original constraint_arrival, releases drag/rider temporary permissions and held-support permissions. No drag needs none of those permissions.",
+    "Planner/host errors propagate; least is a planning-option threshold, no independent complete wrapper validation."
   ],
   "dependencies": [
-    "dataclasses",
-    "numpy",
-    "table_1000.experts.audit.trace",
-    "table_1000.experts.context",
-    "table_1000.experts.skills.base",
-    "table_1000.experts.skills.chain",
-    "table_1000.experts.skills.common",
-    "table_1000.experts.skills.hold.frames",
-    "table_1000.experts.skills.hold.handover",
-    "table_1000.experts.skills.hold.pick",
-    "table_1000.experts.skills.hold.targets",
-    "table_1000.experts.skills.hold.thin",
-    "table_1000.experts.skills.place.strict",
-    "table_1000.experts.skills.push.motion",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "PyYAML==6.0.1",
+    "table_1000.experts native context, solver, skills, audit and planner (MPlib/Isaac host)",
+    "SciPy==1.13.1",
+    "mplib (native planner; runtime version follows host)"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -51,5 +42,21 @@
   "ownership": "original",
   "description_en": "Move the TCP by a world-frame displacement",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Synthetic displacement [.04,0,-.02] m, least=.5, stub straight returns .75; planning refusal restores original constraint_arrival."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual screw/RRT, drag/rider/support permissions, collision/trajectory and trace."
+    ]
+  },
+  "strengths": [
+    "Original method restores constraint on exit/failure and returns partial fraction."
+  ],
+  "limitations": [
+    "Example uses digest-pinned actual public entry and selected MotionSolver/Base/Motion methods; native planner and physical ctx are stubs, trace=None.",
+    "Example covers no-drag path only; .75 is stub planning feedback."
+  ]
 }

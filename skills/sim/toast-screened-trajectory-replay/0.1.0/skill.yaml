@@ -11,22 +11,24 @@
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "expert, robot, target, result, start, stage"
+    "expert, robot, target (4×4 world TCP goal, m), result (status/position in rad), screened six-axis start rad, stage label. expert.rm.get_joint(robot)[0], plan_ee(0,robot.arm_name,result=result), record/execute/tool_pose callbacks."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Calls validate_replay: Success, 1..1400×6 finite trajectory, drift≤.001 rad and first delta≤.05 rad."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Records live_screen_replay_v82 (replanned=false,collision_clearance_certified=false), execute(list(plan_ee(...))); measure actual TCP translation norm(m) and trace-based rotation error(rad), record live_screen_tracking_v82; return None when position<.005 and angle<.06, otherwise at most 40 batches of ten empty actions and 41 observations.",
+    "Start-check rejection; nonfinite tracking live_screen_tracking_nonfinite, exhausted waits live_screen_tracking_failed; host errors propagate."
   ],
   "dependencies": [
-    "numpy",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "PyYAML==6.0.1",
+    "caller-provided RoboDojo expert, robot manager and action executor"
   ],
   "skill_dependencies": [
     "sim/toast-screened-start-check@0.1.0"
   ],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-mock-contract",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -40,5 +42,21 @@
   "ownership": "original",
   "description_en": "Execute screened replay and check tracking in the original expert host",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "adapter-required",
+  "coverage": {
+    "verified": [
+      "Mock initial error .05 m, trajectory batch then ten empty actions converge, execute sizes [1,10]; persistent error rejects after 40 wait batches."
+    ],
+    "untested": [
+      "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+      "Actual execution timing, collision, tool tracking, controller and task."
+    ]
+  },
+  "strengths": [
+    "Reuses screened trajectory and gates exit on reported tool pose."
+  ],
+  "limitations": [
+    "Coverage is limited to these synthetic host callbacks, input checks and result contract.",
+    "Does not replan or certify full collision clearance."
+  ]
 }

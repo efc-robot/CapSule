@@ -1,11 +1,55 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/feedback_target.py",
     "symbol": "bounded_target",
     "public_sha256": "fdc9e374b278752578bc6fb1b02f1c5b74adc80a760ca893c8925fab9d8e71de",
     "superseded_public_sha256": "992a3803f99d77c1b7bc3d1f7c5a2cab2e0fd25afea121472d8f5ec418e5b699"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1",
+    "threadpoolctl": "3.5.0"
+  },
+  "commands": [
+    "python -B skills/sim/tower-feedback-target/0.1.0/example.py",
+    "python -B -O skills/sim/tower-feedback-target/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch4_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic .2m translation with .1m limit yields fraction .5; 90° turn with1m tool offset gives .06368853, ratio .99999998; initial tool offset over limit yields recovery."
+  ],
+  "observed_output": {
+    "passed": true,
+    "nominal": 0.5,
+    "limited": 0.06368853,
+    "ratio": 0.99999998,
+    "recovery": "existing_subdivision_for_pair_recovery"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "nominal": 0.5,
+    "limited": 0.06368853,
+    "ratio": 0.99999998,
+    "recovery": "existing_subdivision_for_pair_recovery"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archived source SHA-256 matches manifest and evidence; wrong digest rejected by capsule_loader",
+    "Actual public entry wrong manifest digest rejected; module aliases, sys.path and bytecode setting restored"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts/collision, sensing and native task loop remain untested.",
+    "Actual pose feedback, replanning and paired execution."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

@@ -1,11 +1,108 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/85-real-pen/offline_visual_servo85.py",
     "symbol": "pixel_error",
     "public_sha256": "ba1db1bb70979e83ea2e9f8145973f857f09172a93d480c88376b00282d3995a",
     "superseded_public_sha256": "62482cd40b2c245022de60fcde52533a33bf8ccd89cc2b9fcf957eddec7fd53d"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/real/ex00185-pen-label-error/0.1.0/example.py",
+    "python -B -O skills/real/ex00185-pen-label-error/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch2_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Synthetic target [330,232] and grip [320,240] yield (10,-8) px, norm 12.806248474865697, normalized (0.015625,-0.0166667); centroid fallback [10,8] yields zero error; zero width raises."
+  ],
+  "observed_output": {
+    "passed": true,
+    "direct": {
+      "target_center_px": [
+        330,
+        232
+      ],
+      "gripper_center_px": [
+        320,
+        240
+      ],
+      "error_u_px": 10.0,
+      "error_v_px": -8.0,
+      "error_norm_px": 12.806248474865697,
+      "error_u_normalized": 0.015625,
+      "error_v_normalized": -0.016666666666666666
+    },
+    "centroid": {
+      "target_center_px": [
+        10.0,
+        8.0
+      ],
+      "gripper_center_px": [
+        10,
+        8
+      ],
+      "error_u_px": 0.0,
+      "error_v_px": 0.0,
+      "error_norm_px": 0.0,
+      "error_u_normalized": 0.0,
+      "error_v_normalized": 0.0
+    },
+    "rejected": "ZeroDivisionError"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "direct": {
+      "target_center_px": [
+        330,
+        232
+      ],
+      "gripper_center_px": [
+        320,
+        240
+      ],
+      "error_u_px": 10.0,
+      "error_v_px": -8.0,
+      "error_norm_px": 12.806248474865697,
+      "error_u_normalized": 0.015625,
+      "error_v_normalized": -0.016666666666666666
+    },
+    "centroid": {
+      "target_center_px": [
+        10.0,
+        8.0
+      ],
+      "gripper_center_px": [
+        10,
+        8
+      ],
+      "error_u_px": 0.0,
+      "error_v_px": 0.0,
+      "error_norm_px": 0.0,
+      "error_u_normalized": 0.0,
+      "error_v_normalized": 0.0
+    },
+    "rejected": "ZeroDivisionError"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Normal and optimized exit 0 with identical JSON",
+    "Current source digest matches the manifest; wrong digest rejected by capsule_loader.verified_source",
+    "Optimized example preserves occupied source aliases and import path; wrong manifest source digest refuses before execution"
+  ],
+  "untested": [
+    "Actual calibration/segmentation, depth and hand-eye mapping, timestamp association and grasp/place control."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

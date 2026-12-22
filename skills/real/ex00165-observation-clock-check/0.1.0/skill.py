@@ -22,7 +22,11 @@ def load_entrypoint():
     loader = sys.modules[name]
     if Path(loader.__file__).resolve() != ROOT / 'scripts/capsule_loader.py':
         raise ImportError('Unexpected CapSule loader path')
-    return loader.pinned_entrypoint(SOURCE, PACKAGE_ROOT, MODULE, ENTRY, manifest['source']['public_sha256'])
+    import numpy as np
+    scope = loader.pinned_definitions(SOURCE, manifest['source']['public_sha256'],
+                                      {'SERIAL', 'STREAMS', 'ObservationFault', 'Readback'},
+                                      {'np': np, '__name__': MODULE})
+    return scope[ENTRY]
 
 def call(*args, **kwargs):
     return load_entrypoint()(*args, **kwargs)

@@ -3,30 +3,30 @@
   "version": "0.1.0",
   "environment": "shared",
   "level": "L0",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Select the nearest legal equivalent joint representation",
   "description_zh": "从等价关节角表示中选择最近的合法值",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "raw, current, types, urdf_limits, hard_limits, soft_limits"
+    "raw and current: one-dimensional N joint vectors, radians for revolute/continuous, original consistent position units for non-rotational joints. types: N corresponding joint type strings.",
+    "urdf_limits, hard_limits, soft_limits: arrays of shape (N,2), each lower/upper in the same joint order and units. Infinite bounds are supported, NaN is rejected."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Same vector shape, matching N×2 limits, finite raw/current, no NaN in limits, types length N. Intersection lo=max of three lowers, hi=min of three uppers for each joint."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Returns (numpy.ndarray, info dict). info fields shift_turns (integer 2π shift), legal_lower, legal_upper, raw_delta=raw−current, normalized_delta=result−current. Non-rotational types use zero shift."
   ],
   "dependencies": [
-    "math",
-    "numpy",
-    "xml.etree.ElementTree",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "PyYAML==6.0.1",
+    "bundled archive module: table_1000.experts.robodojo_tower.tower_cap.rightmost_target"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -40,5 +40,20 @@
   "ownership": "original",
   "description_en": "Select the nearest legal equivalent joint representation",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Mixed revolute/continuous/prismatic synthetic vectors yield [0.2,0.3,0.1], shifts [−1,+1,0], legal lower [−0.4,−0.6,0], upper [0.4,0.6,0.3], normalized delta [.05,.05,.05].",
+      "Reject empty intersection, no equivalent, out-of-range prismatic value, nonfinite joint and shape mismatch."
+    ],
+    "untested": [
+      "URDF/runtime_limits extraction from an actual Isaac host, actual device limits, continuous unbounded edge cases, IK/collision and trajectories."
+    ]
+  },
+  "strengths": [
+    "Combines independent limit sources and reports the exact shifts and displacement vectors."
+  ],
+  "limitations": [
+    "Independent per-joint normalization only; does not verify collision or trajectory feasibility. Caller supplies correct joint types, units, array length and limits."
+  ]
 }

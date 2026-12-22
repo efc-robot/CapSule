@@ -24,13 +24,15 @@ dependencies 为空时仍需检查说明和源码。静态分析无法完整捕�
     git clone https://github.com/efc-robot/CapSule.git
     cd CapSule
     git lfs pull
-    python -m pip install -r requirements-dev.txt
+    python -m pip install -r requirements-dev.txt -r requirements-compute.txt
     python skills/shared/pixel-error/1.0.0/example.py
     python -B scripts/check_generated.py
     python -B scripts/verify_capsule.py
     python -B scripts/check_navigation.py
+    python -B scripts/verify.py --scope offline
+    python -B -m unittest discover -s tests -v
 
-结构及离线检查覆盖源码摘要、版本入口和两项离线示例。导航检查遍历从中英文主页可达的 Markdown，核对每个 Skill 版本清单、源码条目与说明链接。原仿真宿主、实时 SDK 和完整任务仍需分别验收。
+结构及离线检查覆盖源码摘要、版本入口、像素误差与归档回放。单元测试还以普通和优化模式运行 27 个纯计算 Skill 的合成输入示例和 42 个宿主依赖 Skill 的 Mock 契约示例，检查计算结果、拒绝边界、源码哈希及适配入口模块隔离。导航检查遍历从中英文主页可达的 Markdown，核对每个 Skill 版本清单、源码条目与说明链接。原仿真宿主、实时 SDK 和完整任务仍需分别验收。
 
 ## Agent 与维护者
 

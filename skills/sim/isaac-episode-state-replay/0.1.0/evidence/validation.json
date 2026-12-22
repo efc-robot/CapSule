@@ -1,11 +1,62 @@
 {
-  "scope": "structural",
+  "scope": "offline-mock-contract",
   "source": {
     "archive_path": "archive/source/table1000-sim/sim/isaaclab/replay.py",
     "symbol": "set_state",
     "public_sha256": "c89a0ff6c72d78e9ff3f947edc7fd984349d1d23fa021068c320f088fd6e9276",
     "superseded_public_sha256": "ed2b70e2d0772c3d6015bb063119e245b500e36e41a44188530e5902b620216e"
   },
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "runtime_verified": false,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/sim/isaac-episode-state-replay/0.1.0/example.py",
+    "python -B -O skills/sim/isaac-episode-state-replay/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_batch3_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Mock tensor/scene/PhysX callbacks reset→place→forward→update, relative=true, flags false/true; transfer refusal adds no callbacks."
+  ],
+  "observed_output": {
+    "passed": true,
+    "operations": [
+      "reset",
+      "place",
+      "forward",
+      "update"
+    ],
+    "relative": true,
+    "rejected": "synthetic tensor transfer refused"
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "operations": [
+      "reset",
+      "place",
+      "forward",
+      "update"
+    ],
+    "relative": true,
+    "rejected": "synthetic tensor transfer refused"
+  },
+  "checks_passed": [
+    "Explicit checks in example.py",
+    "Regular and optimized execution exit 0 with identical JSON",
+    "Current archive SHA-256 and manifest match; wrong digest rejected by capsule_loader.verified_source",
+    "Public entry rejected wrong manifest digest and restored archive module aliases, sys.path and bytecode setting"
+  ],
+  "untested": [
+    "Actual Isaac Sim/RoboDojo host, dynamics, contacts, camera/joint sensing and task loop remain untested.",
+    "Actual torch/HDF5 states, rendering, rigid bodies and velocities."
+  ],
+  "hardware_verified": false,
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

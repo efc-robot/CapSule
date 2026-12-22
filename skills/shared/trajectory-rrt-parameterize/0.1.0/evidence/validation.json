@@ -1,11 +1,198 @@
 {
-  "scope": "structural",
+  "scope": "offline-synthetic-example",
   "source": {
     "archive_path": "archive/source/table1000-sim/planning/rrt.py",
     "symbol": "parameterize",
     "public_sha256": "36a57990778bbaf0ef20017b0befb8db7918fda95aabefdcf52599648c7cdec7",
     "superseded_public_sha256": "b4850a458e5b6ce2c972ced9aa3b37e4f0f8e497d9b70fb4cb537045b38f5d90"
   },
+  "status": "partial",
+  "execution_status": "offline-verified",
+  "runtime_verified": true,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python-headless": "4.10.0.84",
+    "PyYAML": "6.0.1"
+  },
+  "commands": [
+    "python -B skills/shared/trajectory-rrt-parameterize/0.1.0/example.py",
+    "python -B -O skills/shared/trajectory-rrt-parameterize/0.1.0/example.py",
+    "python -B -m unittest discover -s tests -p test_shared_offline.py -v"
+  ],
+  "test_input_summary": [
+    "Injected deterministic TOPP fixture: 3 waypoints default shortcut to 2, duration 1; synthetic overshooting timing invokes 2 segment fallbacks, preserves 3 points and times [0,1,2], duration 2, 3 TOPP calls.",
+    "Stationary duration 0; raw limit/collision and synthetic TOPP RuntimeError return declared failure statuses."
+  ],
+  "observed_output": {
+    "passed": true,
+    "direct": {
+      "timing": "cubic",
+      "duration": 1.0,
+      "position": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    "fallback": {
+      "timing": "linear segments",
+      "duration": 2.0,
+      "position": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "time": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "topp_calls": 3
+    },
+    "stationary": {
+      "timing": "stationary",
+      "duration": 0.0
+    },
+    "raw_limit": {
+      "status": "joint_limit",
+      "reason": "joint_limit",
+      "stage": "raw",
+      "q": [
+        1.1,
+        0.0
+      ],
+      "limits": [
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ]
+    },
+    "raw_collision": {
+      "status": "path collision",
+      "reason": "path collision",
+      "collisions": [
+        [
+          "synthetic_a",
+          "synthetic_b"
+        ]
+      ],
+      "stage": "raw"
+    },
+    "timing_failure": {
+      "status": "time_parameterization",
+      "reason": "time_parameterization"
+    }
+  },
+  "optimized_observed_output": {
+    "passed": true,
+    "direct": {
+      "timing": "cubic",
+      "duration": 1.0,
+      "position": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    "fallback": {
+      "timing": "linear segments",
+      "duration": 2.0,
+      "position": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "time": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "topp_calls": 3
+    },
+    "stationary": {
+      "timing": "stationary",
+      "duration": 0.0
+    },
+    "raw_limit": {
+      "status": "joint_limit",
+      "reason": "joint_limit",
+      "stage": "raw",
+      "q": [
+        1.1,
+        0.0
+      ],
+      "limits": [
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ]
+    },
+    "raw_collision": {
+      "status": "path collision",
+      "reason": "path collision",
+      "collisions": [
+        [
+          "synthetic_a",
+          "synthetic_b"
+        ]
+      ],
+      "stage": "raw"
+    },
+    "timing_failure": {
+      "status": "time_parameterization",
+      "reason": "time_parameterization"
+    }
+  },
+  "checks_passed": [
+    "Explicit numeric and structural checks in example.py",
+    "Normal and optimized execution both exit 0 with identical JSON output",
+    "Current archived source SHA-256 matches the manifest and evidence",
+    "Optimized adapter invocation restores pre-existing module aliases, sys.path and bytecode setting; mismatched source SHA-256 raises ValueError"
+  ],
+  "untested": [
+    "Actual MPlib TOPP timing, OMPL/RRT path search (separate plan_rrt), physical trajectory dynamics, velocity/acceleration limit validation, real collision scene and robot execution."
+  ],
   "live_hardware_verified": false,
-  "original_simulation_verified": false
+  "original_simulation_verified": false,
+  "passed": true
 }

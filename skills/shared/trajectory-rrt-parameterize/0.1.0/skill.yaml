@@ -3,28 +3,31 @@
   "version": "0.1.0",
   "environment": "shared",
   "level": "L0",
-  "status": "experimental",
-  "runtime_verified": false,
+  "status": "partial",
+  "runtime_verified": true,
   "entrypoint": "skill.py:call",
   "description": "Parameterize and check a planned path",
   "description_zh": "插值并复核规划候选轨迹",
   "platforms": [],
   "route": "source-adapter",
   "inputs": [
-    "planner, path, time_step, check, *, simplify=None"
+    "planner: object exposing joint_limits N×2, move_group_joint_indices and TOPP(path,time_step) returning times, positions, velocities, accelerations, duration. path: nonempty waypoint matrix in move-group order, position units as planner (radians for rotational joints).",
+    "time_step: positive control period in planner time units (seconds in original planning context). check(rows): returns collision pairs, empty when accepted. simplify: optional callable mapping path to simplified path."
   ],
   "preconditions": [
-    "Use matching source units, state, and scene."
+    "Caller supplies correctly shaped path and planner/collision checker with consistent joint order and limits. Raw path must be finite, within limits and collision free according to check. Caller-supplied simplify/check must accurately preserve/inspect geometry."
   ],
   "postconditions": [
-    "Returns the source result or raises its failure."
+    "Success dict status=Success, time, position, velocity, acceleration arrays, duration, timing (stationary/cubic/linear segments); waypoints on nonstationary success. Limits in selected joint units, velocity and acceleration in corresponding per-time units.",
+    "Raw bounds/collision checked first; shortcuts checked if default simplify; TOPP called; if timed samples invalid/colliding retry two-point segments, join without duplicated segment-start sample and recheck. Stationary path returns duration 0 and zero derivatives."
   ],
   "dependencies": [
-    "numpy",
-    "PyYAML==6.0.1"
+    "numpy==1.26.4",
+    "PyYAML==6.0.1",
+    "caller-supplied planner.TOPP and collision checker (native MPlib integration not verified)"
   ],
   "skill_dependencies": [],
-  "verification": "syntax-and-symbol",
+  "verification": "offline-synthetic-example",
   "evidence": [
     "evidence/validation.json"
   ],
@@ -38,5 +41,20 @@
   "ownership": "original",
   "description_en": "Parameterize and check a planned path",
   "arm_count": null,
-  "execution_status": "adapter-required"
+  "execution_status": "offline-verified",
+  "coverage": {
+    "verified": [
+      "Injected deterministic TOPP fixture: 3 waypoints default shortcut to 2, duration 1; synthetic overshooting timing invokes 2 segment fallbacks, preserves 3 points and times [0,1,2], duration 2, 3 TOPP calls.",
+      "Stationary duration 0; raw limit/collision and synthetic TOPP RuntimeError return declared failure statuses."
+    ],
+    "untested": [
+      "Actual MPlib TOPP timing, OMPL/RRT path search (separate plan_rrt), physical trajectory dynamics, velocity/acceleration limit validation, real collision scene and robot execution."
+    ]
+  },
+  "strengths": [
+    "Rechecks raw and timed samples, falls back from invalid cubic timing to piecewise path timing."
+  ],
+  "limitations": [
+    "This offline example tests the wrapper orchestration with a fake planner and collision callback, not the actual TOPP algorithm. Real planner/scene adapter required for actual motion. No guarantee about continuous collision or dynamics beyond supplied checker."
+  ]
 }

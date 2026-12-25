@@ -16,6 +16,17 @@ CapSule accepts contributions through forks and pull requests reviewed by design
 
 For new Skills and versions, **complete the required relationship section** in the [PR template](.github/PULL_REQUEST_TEMPLATE.md). Update the [English](library/capabilities.en.md) and [Chinese](library/capabilities.md) guides with the goal, environment, level and versioned guide link. Maintainers review overlap and added value and request missing comparisons.
 
+<a id="add-capability"></a>
+
+## Adding an action category
+
+Any contributor may propose a new category alongside its first example or group existing assets in a PR. Maintainers review it through the usual process. No advance reservation is needed.
+
+1. **Compare goals and acceptance criteria.** Geometric and visual grasps both belong under Grasping. Tightening to a target torque could warrant Turning and fastening (illustrative ID `turn`). Add a row under an existing category for a finer step.
+2. **Update both guides.** Add a table entry and a corresponding section in [English](library/capabilities.en.md) and [Chinese](library/capabilities.md). Copy a nearby section and use the same unique lowercase English anchor in both files, such as `<a id="turn"></a>` linked by `#turn`. Include both names, scope and success criteria. Preserve existing anchors.
+3. **Link an example.** Include a versioned Skill guide, environment and level, or link a specific [archived script](library/source-assets.en.md) and describe the required adaptation. Open an issue for a request without an implementation. A Skill may serve several categories.
+4. **Explain the difference.** Compare the closest category and cite evidence in the PR. Maintainers check synonyms, anchors and links in both languages. The two Markdown guides define these groups and can reference existing Skill versions directly.
+
 ## Skills and infrastructure scripts
 
 Skills range from primitives to task scripts and can mix L0–L4 levels. When a parent Skill calls pixel error computation, for example, pin `shared/pixel-error@1.0.0` in `skill_dependencies`. Scripts tied to their original context may enter the infrastructure index. Document purpose, provenance, dependencies, adaptation conditions and why packaging is pending.

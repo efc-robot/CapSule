@@ -23,6 +23,8 @@ Use the [all-version index](library/skill-versions.en.md) or [usage-index.json](
 
 ## Contribution sequence
 
+Contributors may extend the action categories. When a goal and its acceptance criteria need a new category, [follow the guide](CONTRIBUTING.en.md#add-capability) to update both languages, link a real example and explain the boundary in the same PR.
+
 Version an existing route and give an independent approach its own ID. Check interfaces, units and state before sharing a common subskill. For new Skills and versions, complete “Relationship to existing capabilities” in the [PR template](.github/PULL_REQUEST_TEMPLATE.md) and update both capability guides. Support recommendation changes with comparable scenes and evidence.
 
 Search, read the instructions, check the conditions, implement, validate, update documentation and submit a PR. Use a fork for independent research. Hardware execution requires site procedure and approved entrypoints.

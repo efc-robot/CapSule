@@ -1,5 +1,7 @@
 # 按动作找能力 · Capability
 
+**每位贡献者都可以新增动作类型。** 下面的分类是起点。发现新的动作目标时，可以把分类和首个 Skill 或脚本一起提 PR。[如何新增动作类型](../CONTRIBUTING.md#add-capability)
+
 [English](capabilities.en.md) · [Library](README.md) · [全部版本与依赖](skill-versions.md) · [场景](scenes.md) · [经验](experience.md)
 
 先选动作，再选环境。点 Skill 名进入版本说明，比较输入、前置状态、完成条件和证据。同一个 Skill 可以出现在多个动作下。并列链接供筛选，实际调用关系以清单为准。

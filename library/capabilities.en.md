@@ -1,5 +1,7 @@
 # Find a Skill by goal · Capability
 
+**Anyone can add an action category.** The categories below are a starting point. Propose a new goal and its first Skill or script in the same PR. [How to add a category](../CONTRIBUTING.en.md#add-capability)
+
 [中文](capabilities.md) · [Library](README.en.md) · [All versions and dependencies](skill-versions.en.md) · [Scenes](scenes.en.md) · [Experience](experience.en.md)
 
 Choose a goal, then an environment. Each link opens a versioned guide. Compare inputs, preconditions, outcomes and evidence before selecting a route. A Skill may serve several goals. Adjacent links are candidates, and the manifest records actual dependencies.

@@ -13,6 +13,13 @@
 - 还缺什么？为什么选择新版本或独立路线？ / What gap remains? Why a new version or a separate approach?
 - 在什么条件下选新方案，什么时候沿用旧方案？ / When should users choose each approach? Include limits and trade-offs.
 
+## 新增动作类型时填写 / For a new action category only
+
+<!-- 任何贡献者均可新增分类。Any contributor may propose a category. -->
+
+- 中英文名称、共享锚点与两个目录链接 / Chinese and English names, shared anchor and links to both guides
+- 与最近分类的区别、完成条件、首个 Skill 或脚本链接 / Difference from the closest category, success criteria and first Skill or script link
+
 ## 复现与证据 / Reproduction and evidence
 
 - 运行入口、必要依赖、场景与成功判据 / Entry point, prerequisites, scene and success criteria

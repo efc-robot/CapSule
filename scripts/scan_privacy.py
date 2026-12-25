@@ -31,7 +31,7 @@ def scan_text(name, text):
                         continue
                 except ValueError:
                     continue
-            if label == 'device identity literal' and match.group(1) == 'SN' and str(name).endswith('tests/test_session.py'):
+            if label == 'device identity literal' and match.group(1) == 'SN' and Path(name).as_posix().endswith('tests/test_session.py'):
                 continue  # Mock serial in the archived unit fixture.
             if label in ('credential literal','device identity literal') and (match.group(1).lower().startswith(('configure_', 'example_', 'test_', 'fake', 'dummy')) or match.group(1) in ('localhost','127.0.0.1','wrong')):
                 continue

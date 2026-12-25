@@ -56,7 +56,7 @@ def main():
         'method': 'Manifest reading and AST inspection only. Sources are never imported or executed.',
         'versions': records,
     }
-    (library / 'usage-index.json').write_text(json.dumps(document, ensure_ascii=False, indent=2) + chr(10), encoding='utf-8')
+    (library / 'usage-index.json').write_text(json.dumps(document, ensure_ascii=False, indent=2) + chr(10), encoding='utf-8', newline='\n')
     for english in (False, True):
         lines = [
             '# All Skill versions and dependency clues' if english else '# 全部 Skill 版本与依赖线索', '',
@@ -83,7 +83,7 @@ def main():
             values = [f"{row['environment']}/{row['id']}@{row['version']}", row['status'], row['execution_status'], row['entrypoint'], deps, ', '.join(row['skill_dependencies']) or '—', ', '.join(row['observed_imports']) or 'See source', refs]
             lines.append('| ' + ' | '.join(str(value).replace('|', '&#124;').replace(chr(10), ' ') for value in values) + ' |')
         name = 'skill-versions.en.md' if english else 'skill-versions.md'
-        (library / name).write_text(chr(10).join(lines) + chr(10), encoding='utf-8')
+        (library / name).write_text(chr(10).join(lines) + chr(10), encoding='utf-8', newline='\n')
     print(json.dumps({'version_packages': len(records), 'skill_ids': document['skill_ids']}, ensure_ascii=False))
 
 

@@ -87,7 +87,7 @@ def main():
                      for key, value in CATEGORIES.items()],
         'assets': records,
     }
-    OUTPUT.write_text(json.dumps(document, ensure_ascii=False, indent=2) + chr(10), encoding='utf-8')
+    OUTPUT.write_text(json.dumps(document, ensure_ascii=False, indent=2) + chr(10), encoding='utf-8', newline='\n')
 
     for english in (False, True):
         lines = ['# Unlinked Infrastructure Source Index' if english else '# 未关联 Skill 的基础设施源码分类', '',
@@ -111,7 +111,7 @@ def main():
                     entry = f"{path.get('verification', 'unknown')} · {path.get('entrypoint', 'source only')}"
                     lines.append(f"| {item['asset_id']} | [{path['root']}/{path['source_path']}]({link}) | {summary} | {entry} |")
         filename = 'infrastructure-assets.en.md' if english else 'infrastructure-assets.md'
-        (ROOT / 'library' / filename).write_text(chr(10).join(lines).rstrip() + chr(10), encoding='utf-8')
+        (ROOT / 'library' / filename).write_text(chr(10).join(lines).rstrip() + chr(10), encoding='utf-8', newline='\n')
     print(json.dumps({'unlinked_unique_source_digests': len(records),
                       'category_counts': {key: len(grouped[key]) for key in CATEGORIES}}, ensure_ascii=False))
 

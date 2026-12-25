@@ -4,9 +4,23 @@
 
 CapSule 通过 Fork 与 Pull Request 接收贡献。仓库公开，合并由指定的维护者审核。
 
-## 所有可执行工作都按 Skill 管理
+## 同一个动作已有实现，怎么贡献？
+
+| 原则 | 贡献者与维护者的处理方式 |
+| --- | --- |
+| 优先复用 | 先[按动作查 Capability](library/capabilities.md)，再查[源码](library/source-assets.md)、[场景](library/scenes.md)、[经验](library/experience.md)、[Issue](https://github.com/efc-robot/CapSule/issues) 和 [PR](https://github.com/efc-robot/CapSule/pulls)。已有方案满足条件时直接用，复现结果可单独贡献。 |
+| 允许不同路线 | 相同目标可以有多种方法。独立路线用新 ID，说明适用对象、传感器、优缺点及选择条件。 |
+| 提炼公共能力 | 局部重合时核对输入输出、单位、起止状态和失败处理。兼容部分复用或提炼为子 Skill，记录实际调用的精确版本。 |
+| 保持版本不可变 | 同一路线改进发新版本，保留原目录。新增验证记录可单独写入 Experience，关联原版本和 Scene。 |
+| 按证据推荐 | 维护者结合场景、判据和可比证据决定推荐范围。证据不足时并列展示候选，分别标注离线、仿真、真机的验证边界。 |
+
+新增 Skill 或版本的 PR **必须填写**[模板](.github/PULL_REQUEST_TEMPLATE.md)中的“与已有能力的关系”。贡献者同步维护[中文](library/capabilities.md)和[英文](library/capabilities.en.md)动作目录，按目标列出对应环境、层级和版本说明链接。维护者据此检查重合范围和新增价值，缺少比较时请作者补充。
+
+## Skill 与基础设施脚本
 
 Skill 可以是底层原语、局部技能、组合流程或完整任务。一个任务可以在不同阶段使用不同粒度，细粒度 Skill 也可以独立调用。
+
+暂时依赖原项目上下文的实验脚本可以按基础设施源码贡献。请写清用途、来源、依赖、适配条件和暂未封装的原因，并在 Library 中提供检索入口。
 
 ## Skill 命名与版本
 
@@ -30,6 +44,7 @@ grasp-visual-servo/
     ├── skill.py
     ├── skill.yaml
     ├── SKILL.md
+    ├── SKILL.en.md
     ├── example.py
     └── evidence/
         └── validation.json
@@ -37,44 +52,13 @@ grasp-visual-servo/
 
 有离线行为或回归问题的 Skill 应附测试。真机证据可以链接本地或外部证据索引，大型录像与轨迹通过资源管理，不要求塞入 Git。
 
-## 最小清单示例
+## 版本依赖示例
+
+以下片段展示上层 Skill 调用像素误差计算时如何锁定版本。完整字段见[清单模板](templates/skill.yaml)。
 
 ```yaml
-id: grasp-visual-servo
-version: 1.0.0
-level: L2
-environment: real
-status: experimental
-entrypoint: skill.py:run
-description: 带局部反馈的视觉引导抓取。
-platforms:
-  - ex001
-inputs:
-  - target
-  - arm
-preconditions:
-  - gripper_empty
-  - target_visible
-postconditions:
-  - object_held
-dependencies:
-  - id: align-visual-servo
-    version: 1.0.0
-coverage:
-  verified:
-    - pen
-  untested:
-    - toothbrush
-strengths:
-  - 局部视觉纠偏
-limitations:
-  - 需要有效的腕部图像
-evidence:
-  - evidence/validation.json
-source:
-  origin: 实验室实验
-  source_commit: null
-  source_sha256: null
+skill_dependencies:
+  - shared/pixel-error@1.0.0
 ```
 
 ## PR 检查清单
@@ -92,7 +76,7 @@ source:
 
 1. Fork `https://github.com/efc-robot/CapSule`。
 2. 在 Fork 中创建研究分支。
-3. 添加或更新带版本的 Skill、Scene 或 Experience。
+3. 以一个目标为单位，贡献 Skill、基础设施脚本、Scene 或 Experience。
 4. 运行离线检查并更新目录。
 5. 向主仓库提交 Pull Request。
 6. 由指定维护者审核并合入。

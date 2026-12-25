@@ -4,9 +4,21 @@ Chinese: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 CapSule accepts contributions through forks and pull requests reviewed by designated maintainers.
 
-## Skills and versions
+## What if a similar Skill exists?
 
-Every executable contribution is a Skill, from primitives and local skills to composition and full task scripts. Tasks may mix L0–L4 levels. Create a new version for changes within the same technical route; use separate Skill IDs for distinct routes. Preserve previously published versions and record the source version.
+| Principle | Contributor and reviewer action |
+| --- | --- |
+| Reuse first | Search [capabilities by goal](library/capabilities.en.md), [sources](library/source-assets.en.md), [scenes](library/scenes.en.md), [experience](library/experience.en.md), [issues](https://github.com/efc-robot/CapSule/issues) and [PRs](https://github.com/efc-robot/CapSule/pulls). Reuse a match and contribute replication evidence separately. |
+| Allow alternatives | Give an independent method a new ID. Explain the objects, sensors, strengths, limits and conditions that favor each route. |
+| Extract common Skills | Compare inputs, outputs, units, initial and final states, and failure handling. Share compatible steps and pin the versions actually called. |
+| Keep versions immutable | Publish improvements to the same route as new versions. Preserve prior packages. Add new validation records as Experience linked to the tested version and Scene. |
+| Recommend based on evidence | Maintainers compare scenes, criteria and evidence. Keep candidates side by side when evidence is limited. Distinguish offline, simulation and hardware results. |
+
+For new Skills and versions, **complete the required relationship section** in the [PR template](.github/PULL_REQUEST_TEMPLATE.md). Update the [English](library/capabilities.en.md) and [Chinese](library/capabilities.md) guides with the goal, environment, level and versioned guide link. Maintainers review overlap and added value and request missing comparisons.
+
+## Skills and infrastructure scripts
+
+Skills range from primitives to task scripts and can mix L0–L4 levels. When a parent Skill calls pixel error computation, for example, pin `shared/pixel-error@1.0.0` in `skill_dependencies`. Scripts tied to their original context may enter the infrastructure index. Document purpose, provenance, dependencies, adaptation conditions and why packaging is pending.
 
 ## Version directory
 
@@ -40,7 +52,7 @@ Use [the manifest template](templates/skill.yaml). Provide ID, version, level, e
 
 1. Fork the CapSule repository.
 2. Create a research branch.
-3. Add or update a versioned Skill, Scene or Experience.
+3. Group related Skills, infrastructure scripts, Scenes or Experience around one goal.
 4. Run offline checks and regenerate the Library.
 5. Open a pull request to the main repository.
 6. Designated maintainers review and merge it.

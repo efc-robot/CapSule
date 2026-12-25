@@ -8,13 +8,15 @@
 
 **从 0 开始，滚雪球构建机器人环境的原子基石。**
 
-[在线站点](https://leftseinem.github.io/CapSule/) · [English](README.en.md) · [能力库](library/README.md) · [研发 SOP](docs/SOP.md) · [参与贡献](CONTRIBUTING.md)
+**[按动作找能力](library/capabilities.md)** · [能力库](library/README.md) · [研发 SOP](docs/SOP.md) · [参与贡献](CONTRIBUTING.md) · [在线站点](https://leftseinem.github.io/CapSule/) · [English](README.en.md)
 
 [![CapSule 研发闭环](docs/figures/sop-zh.png)](docs/SOP.md)
 
 </div>
 
 ## 从已有能力开始
+
+先选机器人要完成的动作，例如[抓取与夹持](library/capabilities.md#grasp)、[对中](library/capabilities.md#align)或[倾倒](library/capabilities.md#pour)。再按环境和验收条件选 Skill，核对版本与证据。准备贡献时，先比较同组实现和在研 PR。
 
 | Skill | Scene | Experience | Infrastructure |
 | --- | --- | --- | --- |
@@ -40,7 +42,7 @@ Library 为代码资产提供两个互相关联的入口。已按能力登记并
 仅需代码与离线验证时，可以跳过 LFS 视频下载：
 
 ```sh
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/efc-robot/CapSule.git
+GIT_LFS_SKIP_SMUDGE=1 git clone --config core.autocrlf=false https://github.com/efc-robot/CapSule.git
 cd CapSule
 python -m pip install -r requirements-replay.txt
 ```

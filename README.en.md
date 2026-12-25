@@ -10,11 +10,13 @@ A shared foundation for executable robot skills in research and engineering.
 
 [Delivery report and verified coverage](docs/DELIVERY.en.md)
 
-[Live website](https://leftseinem.github.io/CapSule/) · [中文](README.md) · [Library](library/README.en.md) · [R&D workflow](docs/SOP.en.md) · [Contribute](CONTRIBUTING.en.md)
+**[Find a Skill by goal](library/capabilities.en.md)** · [Library](library/README.en.md) · [R&D workflow](docs/SOP.en.md) · [Contribute](CONTRIBUTING.en.md) · [Live website](https://leftseinem.github.io/CapSule/) · [中文](README.md)
 
 [![CapSule development loop](docs/figures/sop-en.png)](docs/SOP.en.md)
 
 </div>
+
+Start with the action you need, such as [grasping](library/capabilities.en.md#grasp), [alignment](library/capabilities.en.md#align) or [pouring](library/capabilities.en.md#pour). Match the environment and success criteria, then check the version and evidence. Compare related implementations and open PRs before contributing.
 
 | Skill | Scene | Experience | Infrastructure |
 | --- | --- | --- | --- |
@@ -39,7 +41,7 @@ The archive indexes 728 source records representing 684 unique source assets by 
 To start with the code and offline verification, skip the LFS videos:
 
 ```sh
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/efc-robot/CapSule.git
+GIT_LFS_SKIP_SMUDGE=1 git clone --config core.autocrlf=false https://github.com/efc-robot/CapSule.git
 cd CapSule
 python -m pip install -r requirements-replay.txt
 ```

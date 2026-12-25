@@ -2,7 +2,7 @@
 
 [English](USAGE.en.md) · [返回 Library](README.md)
 
-从主页进入 [推荐 Skill 目录](skills.md)，或打开 [全部版本与依赖线索](skill-versions.md)。后者为全部 95 个版本提供清单、源码、双语说明、版本目录和证据入口。机器可读版本为 [usage-index.json](usage-index.json)。
+先[按动作找能力](capabilities.md)，再查[推荐 Skill](skills.md)和[全部版本与依赖线索](skill-versions.md)。版本表提供清单、源码、双语说明、版本目录和证据入口。机器可读版本为 [usage-index.json](usage-index.json)。
 
 基础设施脚本、实验实现、辅助工具和历史源码从 [全部源码索引](source-assets.md) 查找。尚未直接关联 Skill 的源码另有 [用途分类](infrastructure-assets.md)。[source-assets.json](source-assets.json) 可按来源路径、摘要、imports 和 related_skills 检索，[infrastructure-assets.json](infrastructure-assets.json) 可按用途标签检索。
 
@@ -20,8 +20,10 @@ dependencies 为空时仍需检查说明和源码。静态分析无法完整捕�
 
 安装 Git LFS 以取得大型模型、源码索引、场景 XML 与媒体。完整结构校验需要实际 LFS 对象。仅查看代码时可使用 GIT_LFS_SKIP_SMUDGE=1 克隆，按需获取两份大型源码索引 JSON；离线回放前获取 scene.xml，选择性下载命令见 [主页](../README.md)。
 
+下方克隆参数让 Windows 保留回放记录的 LF 换行，避免校验时出现文件摘要不匹配。该设置仅对本次克隆的仓库生效。
+
     git lfs install
-    git clone https://github.com/efc-robot/CapSule.git
+    git clone --config core.autocrlf=false https://github.com/efc-robot/CapSule.git
     cd CapSule
     git lfs pull
     python -m pip install -r requirements-dev.txt -r requirements-compute.txt

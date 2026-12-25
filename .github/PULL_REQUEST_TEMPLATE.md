@@ -1,0 +1,23 @@
+## 贡献目标 / Goal
+
+<!-- 可用中文或英文填写。Choose either language. One goal per PR. -->
+
+要完成的动作、环境、资产类型、ID 与版本 / Goal, environment, asset type, ID and version
+
+## 与已有能力的关系 / Relationship to existing capabilities
+
+<!-- 新增 Skill 或版本必填，其他改动可写 N/A 并说明理由。Required for new Skills and versions. For other changes, explain N/A. -->
+
+- 检索了哪个动作、哪些相似 Skill 和脚本？附版本及相关 Issue/PR。无匹配时写检索词。 / Capability, candidates, source paths and open issues or PRs. If none matched, list search terms.
+- 实际复用了什么？哪些公共步骤可以提炼？ / What did you reuse, at which versions? What could be shared?
+- 还缺什么？为什么选择新版本或独立路线？ / What gap remains? Why a new version or a separate approach?
+- 在什么条件下选新方案，什么时候沿用旧方案？ / When should users choose each approach? Include limits and trade-offs.
+
+## 复现与证据 / Reproduction and evidence
+
+- 运行入口、必要依赖、场景与成功判据 / Entry point, prerequisites, scene and success criteria
+- 已执行的检查、结果与证据链接，分开写离线、仿真和真机 / Checks, results and evidence links for offline, simulation and hardware separately
+- 失败案例、待验证项和缺失依赖 / Failures, untested cases and missing dependencies
+
+- [ ] 已保留历史版本并核对来源、许可与脱敏 / Preserved history and checked provenance, licensing and privacy
+- [ ] 已按需更新双语动作目录和 Library / Updated both capability guides and the Library where relevant

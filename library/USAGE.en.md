@@ -2,7 +2,7 @@
 
 [中文](USAGE.md) · [Library](README.en.md)
 
-Start with the [recommended Skill index](skills.en.md) or [all versions and dependency clues](skill-versions.en.md). The latter links manifests, code, bilingual guides, directories, and evidence for all 95 versions. The machine-readable companion is [usage-index.json](usage-index.json).
+Start with [capabilities by goal](capabilities.en.md), then check the [recommended Skill index](skills.en.md) and [all versions and dependency clues](skill-versions.en.md). The version table links manifests, code, bilingual guides, directories and evidence. The machine-readable companion is [usage-index.json](usage-index.json).
 
 Find infrastructure scripts, experimental implementations, helpers, and historical sources through the [full source index](source-assets.en.md). Sources without direct Skill associations also have [use categories](infrastructure-assets.en.md). Search [source-assets.json](source-assets.json) by path, digest, imports, and related_skills, or [infrastructure-assets.json](infrastructure-assets.json) by category.
 
@@ -20,8 +20,10 @@ Inspect imports, entrypoint, adaptation, verification, publication, provenance, 
 
 Install Git LFS for large model and catalog assets, scene XML, and media. The complete structural checks require the actual LFS payloads. For code-only exploration, clone with GIT_LFS_SKIP_SMUDGE=1; fetch the two large source-index JSON files on demand. Offline replay requires scene.xml (see the [homepage](../README.en.md) for the selective download command).
 
+The clone option below preserves LF endings for replay checksums on Windows. It applies only to this checkout.
+
     git lfs install
-    git clone https://github.com/efc-robot/CapSule.git
+    git clone --config core.autocrlf=false https://github.com/efc-robot/CapSule.git
     cd CapSule
     git lfs pull
     python -m pip install -r requirements-dev.txt -r requirements-compute.txt

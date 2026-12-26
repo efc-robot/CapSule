@@ -6,6 +6,10 @@
 
 Library 面向研究者和 AI Agent，提供 Skill、Scene、Experience 和归档源码的检索入口。全量源码 Library 有 728 份来源记录、684 个原始摘要（44 个重复副本、724 份 Python 源码和 4 份说明占位页）。按环境和 ID 统计实现，实时数量见目录。149 个源码摘要映射到 89 个 Skill ID，源文件别名与历史副本按哈希保持对应。其余来源仍可按路径、摘要和导入依赖检索。环境及 L0–L4 分布记录在 catalog.json。
 
+## 跟着两个任务找共享实现
+
+在仓库根目录依次运行 `python capsule.py tree shared/ex001-pink-cup-transfer` 和 `python capsule.py tree shared/ex001-plush-carrot-transfer`。两棵树都指向 [同一个搬运程序](../skills/shared/ex001-transfer/0.1.0/skill.py)。再读[现场记录](../experience/real2sim/ex001-tabletop-transfer.md)，看哪些结论可以带到下一项任务，哪些条件需要重新核对。
+
 ## Skill 与基础设施脚本怎样对应
 
 已登记的版本化能力包位于 skills/，通过 [Skill 目录](skills.md) 检索。基础设施脚本、实验实现、辅助工具和历史源码位于 archive/source/，通过 [全部源码索引](source-assets.md) 和 [用途分类](infrastructure-assets.md) 检索。脚本可以构成 Skill 的底层实现，一个 Skill 可以关联多个源文件，同一源文件也可以支持多个 Skill。已经建立的关联可在 source-assets.json 的 related_skills 字段反查。

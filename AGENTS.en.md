@@ -4,13 +4,31 @@ Chinese: [AGENTS.md](AGENTS.md).
 
 CapSule is a public shared foundation for executable robot skills. Simulation and real-world implementations are recorded separately and linked through Scenes and Experience.
 
-## Before editing
+## Before work · Find prior assets
+
+Identify the goal, success criteria and known hardware. Start with a similar task, then look for composite Skills, primitives and infrastructure sources. Check assumptions against [Scenes](library/scenes.en.md) and [Experience](library/experience.en.md). Briefly identify direct matches, adaptations and gaps, then proceed within the authorized scope.
 
 Start with [capabilities by goal](library/capabilities.en.md). Look up candidates by environment and ID in [catalog.json](library/catalog.json). Compare inputs, hardware, state and acceptance criteria. Check sources, scenes, experience, [open issues](https://github.com/efc-robot/CapSule/issues) and [PRs](https://github.com/efc-robot/CapSule/pulls). Record exact candidate versions, reuse, gaps and rationale. Mark unavailable sources as unchecked.
 
 Read the [homepage](README.en.md), [Library](library/README.en.md), [usage and dependency guide](library/USAGE.en.md), [architecture](docs/ARCHITECTURE.en.md), and [contribution guide](CONTRIBUTING.en.md). Search the Library for existing technical routes and reusable versions before adding a Skill.
 
 Use the [all-version index](library/skill-versions.en.md) or [usage-index.json](library/usage-index.json) for entries, manifests, guides, dependencies, and evidence. Search [all sources](library/source-assets.en.md), [infrastructure categories](library/infrastructure-assets.en.md), and [source-assets.json](library/source-assets.json) for scripts and historical implementations. Prepare declared dependencies, imports, original module context, and target-runtime adaptation. Acceptance follows recorded evidence.
+
+## During work · Compose, adapt and verify
+
+Trace declared dependencies with `python capsule.py tree ENV/ID`. Use `inspect` for version-specific contracts and evidence and `doctor` for environment clues. Distinguish candidates found, versions actually called and lessons consulted. Prefer task parameters or composition when they suffice. Recheck frames, units, calibration and acceptance criteria for a changed scene.
+
+## At handoff · Help the next task
+
+Briefly answer these questions in the handoff or PR. Explain which decision a prior lesson changed. Keep evidence claims within the scope checked.
+
+| Question | Include |
+| --- | --- |
+| What did you use? | Exact `environment/id@version`, scene or lesson links and the steps reused |
+| What changed? | Adaptations, new logic, observed results and untested cases |
+| What can others build on? | Applicable objects, requirements, reusable entry point and limits |
+
+Append Evidence for an independent replication. Put operating lessons, failure causes and orchestration insights in Experience. Contribute callable implementations under the rules below. Prepare a PR draft when requested and publish only with authorization.
 
 ## Asset rules
 

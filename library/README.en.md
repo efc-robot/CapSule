@@ -6,6 +6,10 @@ Choose a capability by goal, find an implementation by environment and Skill ID,
 
 The Library gives researchers and AI agents access to Skills, Scenes, Experience, and archived source. The Library indexes 728 source records, 684 original SHA-256 digests, and 44 duplicate copies. It includes 724 Python source files and four explanation placeholders. The catalog counts implementations by environment and ID. 149 unique source digests map to 89 Skill IDs, including hash-matched aliases and historical copies. The remaining sources are searchable by path, digest, and imports. Environment and L0-L4 counts are recorded in catalog.json.
 
+## Trace two tasks to a shared implementation
+
+From the repository root, run `python capsule.py tree shared/ex001-pink-cup-transfer` and `python capsule.py tree shared/ex001-plush-carrot-transfer`. Both trees point to [the same transfer program](../skills/shared/ex001-transfer/0.1.0/skill.py). Read the [field notes](../experience/real2sim/ex001-tabletop-transfer.en.md) to decide which lessons carry over and which conditions to check again.
+
 ## How Skills and infrastructure scripts relate
 
 Versioned capability packages live under skills/ and are discoverable in the [Skill index](skills.en.md). Infrastructure scripts, experimental implementations, helpers, and historical sources live under archive/source/ and are discoverable through the [full source index](source-assets.en.md) and [use categories](infrastructure-assets.en.md). Scripts implement Skills. One Skill may reference multiple source files, and one source file may support multiple Skills. Established associations are recorded in the related_skills field in source-assets.json.

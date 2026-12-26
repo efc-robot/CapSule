@@ -9,9 +9,9 @@
 <!-- 新增 Skill 或版本必填，其他改动可写 N/A 并说明理由。Required for new Skills and versions. For other changes, explain N/A. -->
 
 - 检索了哪个动作、哪些相似 Skill 和脚本？附版本及相关 Issue/PR。无匹配时写检索词。 / Capability, candidates, source paths and open issues or PRs. If none matched, list search terms.
-- 实际复用了什么？哪些公共步骤可以提炼？ / What did you reuse, at which versions? What could be shared?
+- 实际复用了哪些版本、场景或经验？它们解决了哪部分问题？ / Which versions, scenes or lessons did you use? What did they cover?
 - 还缺什么？为什么选择新版本或独立路线？ / What gap remains? Why a new version or a separate approach?
-- 在什么条件下选新方案，什么时候沿用旧方案？ / When should users choose each approach? Include limits and trade-offs.
+- 下一项任务能复用哪一段？请附入口、适用条件和仍应沿用旧方案的情况。 / What can the next task reuse? Link the entry point, state its prerequisites and explain when to keep the existing approach.
 
 ## 新增动作类型时填写 / For a new action category only
 

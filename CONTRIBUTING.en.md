@@ -11,10 +11,16 @@ CapSule accepts contributions through forks and pull requests reviewed by design
 | Reuse first | Search [capabilities by goal](library/capabilities.en.md), [sources](library/source-assets.en.md), [scenes](library/scenes.en.md), [experience](library/experience.en.md), [issues](https://github.com/efc-robot/CapSule/issues) and [PRs](https://github.com/efc-robot/CapSule/pulls). Reuse a match and contribute replication evidence separately. |
 | Allow alternatives | Give an independent method a new ID. Explain the objects, sensors, strengths, limits and conditions that favor each route. |
 | Extract common Skills | Compare inputs, outputs, units, initial and final states, and failure handling. Share compatible steps and pin the versions actually called. |
-| Keep versions immutable | Publish improvements to the same route as new versions. Preserve prior packages. Add new validation records as Experience linked to the tested version and Scene. |
+| Keep versions immutable | Publish improvements as new versions and preserve prior packages. Append replication results as Evidence linked to the tested version and Scene. Record lessons and interpretation in Experience. |
 | Recommend based on evidence | Maintainers compare scenes, criteria and evidence. Keep candidates side by side when evidence is limited. Distinguish offline, simulation and hardware results. |
 
 New Skills and versions must fill out the [relationship section](.github/PULL_REQUEST_TEMPLATE.md). Reviewers compare inputs, success criteria, methods and evidence. CI lists related implementations for review.
+
+## Explain the value to the next task
+
+Give one concrete example of what an existing implementation handled, what your change solved and where others could use it. For replication alone, provide the original version, scene, criterion and result.
+
+> Both the pink cup and plush carrot tasks call `shared/ex001-transfer@0.1.0` to generate an eight-stage transfer plan. Each task supplies object parameters. For a similar object, start with that sequence and check supported types, grasp offsets and site adapters. Existing evidence covers offline plans. Lateral transfer still needs hardware verification.
 
 <a id="add-capability"></a>
 

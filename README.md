@@ -12,6 +12,18 @@
 
 CapSule 用脚本表达机器人操作策略。研究者提供任务目标、场景和成功条件，必要时补充一两条示范。AI Agent 检索已有 Skill，把观测、抓取、对中等动作编排成任务脚本。经仿真或真机验证的技能、场景和经验回到 Library，供下一项任务复用。
 
+## v0.2 · 从动作目标找到可复用的实现
+
+闭爪、夹住物体、抓离桌面各有完成条件。先按动作找候选，再核对执行环境、机器人本体、场景和证据，锁定适用版本。[动作注册表](library/capabilities.md) · [本体、场景变体与证据](docs/REGISTRY.md)
+
+| 想做什么 | 在仓库根目录执行的只读命令 |
+| --- | --- |
+| 用别名找候选 | `python capsule.py search 抓住 --env sim` |
+| 追踪任务计划、共享步骤与底层会话接口 | `python capsule.py tree real/ex001-tabletop` |
+| 检查依赖和适配条件 | `python capsule.py doctor real/ex001-tabletop` |
+
+**EX001 桌面案例** · 粉杯和毛绒萝卜共用搬运计划。相关现场记录中，萝卜完成原地抬放，粉杯因画面超时在运动前停止。两项横向搬运仍待真机验收。[任务计划与现场观察](experience/real2sim/ex001-tabletop-transfer.md)
+
 ## 两条路径，两个实跑案例
 
 | 案例 | 研发路径 | 观察到的结果 |

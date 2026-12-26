@@ -4,6 +4,7 @@
 | Skill | 环境 | 层级 | 推荐版本 | 状态 | 执行边界 | 作用 | 说明 | 源码 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ex001-post-home-controller-check | real | L1 | 0.1.0 | partial | offline-verified | 检查归位状态样本是否满足原恢复规程 | [说明](../skills/real/ex001-post-home-controller-check/0.1.0/SKILL.md) | [源码](../skills/real/ex001-post-home-controller-check/0.1.0/skill.py) |
+| ex001-tabletop | real | L2 | 0.1.0 | experimental | adapter-required | EX001 桌面策略单阶段审核执行 | [说明](../skills/real/ex001-tabletop/0.1.0/SKILL.md) | [源码](../skills/real/ex001-tabletop/0.1.0/skill.py) |
 | ex00165-align-worker | real | L1 | 0.1.0 | experimental | adapter-required | 在给定目标与观测上运行残差计算和局部对齐工作单元。 | [说明](../skills/real/ex00165-align-worker/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-align-worker/0.1.0/skill.py) |
 | ex00165-gripper-feedback | real | L0 | 0.1.0 | experimental | adapter-required | 验证双臂反馈循环中的夹持边界 | [说明](../skills/real/ex00165-gripper-feedback/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-gripper-feedback/0.1.0/skill.py) |
 | ex00165-motion-guard | real | L0 | 0.1.0 | experimental | adapter-required | 使用独立证据审核有界动作 | [说明](../skills/real/ex00165-motion-guard/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-motion-guard/0.1.0/skill.py) |
@@ -26,7 +27,11 @@
 | ex00185-reviewed-approach | real | L2 | 0.1.0 | experimental | adapter-required | 生成连续接近轨迹并经回调审核后交给执行器 | [说明](../skills/real/ex00185-reviewed-approach/0.1.0/SKILL.md) | [源码](../skills/real/ex00185-reviewed-approach/0.1.0/skill.py) |
 | ex00185-wrist-observation | real | L1 | 0.1.0 | partial | offline-verified | 将腕图校准像素射线投影到已知桌面 | [说明](../skills/real/ex00185-wrist-observation/0.1.0/SKILL.md) | [源码](../skills/real/ex00185-wrist-observation/0.1.0/skill.py) |
 | ex001-board-relative-height | shared | L1 | 0.1.0 | partial | offline-verified | 在经核验参考范围内估计板件相对高度 | [说明](../skills/shared/ex001-board-relative-height/0.1.0/SKILL.md) | [源码](../skills/shared/ex001-board-relative-height/0.1.0/skill.py) |
+| ex001-orange-bottle-push | shared | L3 | 0.1.0 | experimental | adapter-required | EX001 橙瓶直立沿 −Y 推移 80 mm | [说明](../skills/shared/ex001-orange-bottle-push/0.1.0/SKILL.md) | [源码](../skills/shared/ex001-orange-bottle-push/0.1.0/skill.py) |
 | ex001-paired-feedback-phase | shared | L0 | 0.1.0 | partial | offline-verified | 根据跟踪误差推进双臂反馈阶段 | [说明](../skills/shared/ex001-paired-feedback-phase/0.1.0/SKILL.md) | [源码](../skills/shared/ex001-paired-feedback-phase/0.1.0/skill.py) |
+| ex001-pink-cup-transfer | shared | L3 | 0.1.0 | experimental | adapter-required | EX001 粉杯抓起后沿 +Y 移动 65 mm | [说明](../skills/shared/ex001-pink-cup-transfer/0.1.0/SKILL.md) | [源码](../skills/shared/ex001-pink-cup-transfer/0.1.0/skill.py) |
+| ex001-plush-carrot-transfer | shared | L3 | 0.1.0 | experimental | adapter-required | EX001 毛绒萝卜抓起后沿 +Y 移动 65 mm | [说明](../skills/shared/ex001-plush-carrot-transfer/0.1.0/SKILL.md) | [源码](../skills/shared/ex001-plush-carrot-transfer/0.1.0/skill.py) |
+| ex001-transfer | shared | L2 | 0.1.0 | experimental | adapter-required | EX001 右臂抓放流程 | [说明](../skills/shared/ex001-transfer/0.1.0/SKILL.md) | [源码](../skills/shared/ex001-transfer/0.1.0/skill.py) |
 | joint-angle-legal-representative | shared | L0 | 0.1.0 | partial | offline-verified | 从等价关节角表示中选择最近的合法值 | [说明](../skills/shared/joint-angle-legal-representative/0.1.0/SKILL.md) | [源码](../skills/shared/joint-angle-legal-representative/0.1.0/skill.py) |
 | liquid-boundary-readback | shared | L0 | 0.1.0 | partial | offline-verified | 按采样编号校验刚体与粒子数据边界 | [说明](../skills/shared/liquid-boundary-readback/0.1.0/SKILL.md) | [源码](../skills/shared/liquid-boundary-readback/0.1.0/skill.py) |
 | liquid-state-audit | shared | L1 | 0.1.0 | experimental | source-only | 核查记录与回读的刚体、关节和液体粒子字段并返回最大绝对偏差。 | [说明](../skills/shared/liquid-state-audit/0.1.0/SKILL.md) | [源码](../skills/shared/liquid-state-audit/0.1.0/skill.py) |
@@ -45,6 +50,7 @@
 | bowls-table-clearance | sim | L1 | 0.1.0 | partial | offline-verified | 从物体顶点和姿态计算离桌净空 | [说明](../skills/sim/bowls-table-clearance/0.1.0/SKILL.md) | [源码](../skills/sim/bowls-table-clearance/0.1.0/skill.py) |
 | bowls-transfer-order | sim | L1 | 0.1.0 | partial | offline-verified | 按物体与臂基座位置选择移运顺序 | [说明](../skills/sim/bowls-transfer-order/0.1.0/SKILL.md) | [源码](../skills/sim/bowls-transfer-order/0.1.0/skill.py) |
 | bowls-wall-aligned-frame | sim | L1 | 0.1.0 | partial | offline-verified | 根据碗壁法向构建夹爪对齐坐标系 | [说明](../skills/sim/bowls-wall-aligned-frame/0.1.0/SKILL.md) | [源码](../skills/sim/bowls-wall-aligned-frame/0.1.0/skill.py) |
+| ex001-tabletop | sim | L2 | 0.1.0 | experimental | adapter-required | EX001 桌面策略仿真调度 | [说明](../skills/sim/ex001-tabletop/0.1.0/SKILL.md) | [源码](../skills/sim/ex001-tabletop/0.1.0/skill.py) |
 | ex001-tower-real2sim-replay | sim | L2 | 0.1.0 | partial | offline-verified | 从独立版本 Scene 回放 EX001 65 MuJoCo 归档轨迹。 | [说明](../skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md) | [源码](../skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py) |
 | ex00165-kinematics-planning | sim | L1 | 0.1.0 | experimental | source-only | 基于标定提供正运动学、逆解、抓取坐标系和手臂路径规划。 | [说明](../skills/sim/ex00165-kinematics-planning/0.1.0/SKILL.md) | [源码](../skills/sim/ex00165-kinematics-planning/0.1.0/skill.py) |
 | ex00185-desktop-pour-round5 | sim | L3 | 0.5.0 | experimental | source-only | 第五轮颗粒倾倒的操作与控制脚本来源，包含侧抓、右臂让位、向右倾倒、回正和释放流程。 | [说明](../skills/sim/ex00185-desktop-pour-round5/0.5.0/SKILL.md) | [源码](../skills/sim/ex00185-desktop-pour-round5/0.5.0/skill.py) |

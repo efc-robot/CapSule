@@ -1,0 +1,4 @@
+id: wrist-rgb
+version: 1.0.0
+modality: rgb
+mount: wrist

@@ -1,0 +1,51 @@
+id: runtime
+zh: 连接与设备管理
+en: Connections and devices
+owner: capsule-maintainers
+source_category: runtime
+actions:
+- id: bind-session
+  zh: 接入会话
+  en: Bind session
+  aliases:
+  - 连接
+  - connect
+  success_zh: 绑定唯一现有会话
+  success_en: Bind the existing owner session
+  skills:
+  - real/ex00165-sdk-session
+  - real/ex00165-vendor-sdk-service
+- id: release-session
+  zh: 释放会话
+  en: Release session
+  aliases: []
+  success_zh: 确认会话已释放
+  success_en: Confirm session release
+  skills:
+  - real/ex00165-sdk-release
+- id: read-state
+  zh: 查询设备状态
+  en: Read device state
+  aliases: []
+  success_zh: 取得当前状态或保护回读
+  success_en: Return device or protection state
+  skills:
+  - real/ex00165-sdk-read
+  - real/ex00165-sdk-status
+- id: reviewed-command
+  zh: 审核后提交
+  en: Submit reviewed command
+  aliases: []
+  success_zh: 返回单次提交回执
+  success_en: Return a single submission receipt
+  skills:
+  - real/ex00165-sdk-run-reviewed
+  - real/ex00165-vendor-control-motion
+- id: receipt
+  zh: 查询回执
+  en: Check receipt
+  aliases: []
+  success_zh: 按编号取得命令状态
+  success_en: Resolve the command by ID
+  skills:
+  - real/ex00165-sdk-result

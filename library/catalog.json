@@ -1,24 +1,1106 @@
 {
-  "schema_version": 4,
   "project": "CapSule",
-  "full_source_archive": {
-    "raw_files": 728,
-    "unique_assets": 684,
-    "duplicate_file_count": 44,
-    "source_snapshot": 724,
-    "redacted_for_publication": 178,
-    "local_only": 4,
-    "source_formats": {
-      ".py": 724,
-      ".md": 4
+  "schema_version": 5,
+  "domains": [
+    {
+      "id": "align",
+      "zh": "定位、标定与对中",
+      "en": "Localization, calibration and alignment",
+      "owner": "capsule-maintainers",
+      "source_category": "calibration",
+      "actions": [
+        {
+          "id": "estimate-pose",
+          "zh": "估计局部位姿",
+          "en": "Estimate local pose",
+          "aliases": [],
+          "success_zh": "输出指定坐标系中的位置或姿态",
+          "success_en": "Return geometry in a specified frame",
+          "skills": [
+            "real/ex00185-wrist-observation",
+            "shared/ex001-board-relative-height",
+            "shared/ray-pose-estimation",
+            "sim/bowls-wall-aligned-frame"
+          ],
+          "domain": "align",
+          "sources": []
+        },
+        {
+          "id": "image-error",
+          "zh": "像素误差",
+          "en": "Image offset",
+          "aliases": [
+            "对齐误差",
+            "pixel error"
+          ],
+          "success_zh": "返回目标与参考点偏差",
+          "success_en": "Report target displacement in pixels",
+          "skills": [
+            "shared/pixel-error",
+            "real/ex00185-pen-label-error",
+            "real/ex00185-offline-visual-servo-assessment"
+          ],
+          "domain": "align",
+          "sources": []
+        },
+        {
+          "id": "center",
+          "zh": "视觉对中",
+          "en": "Visual alignment",
+          "aliases": [
+            "对正",
+            "对齐",
+            "align target"
+          ],
+          "success_zh": "根据观测返回对中调整或残差",
+          "success_en": "Return correction or residual from observations",
+          "skills": [
+            "real/ex00165-align-worker",
+            "shared/wrist-servo-decision"
+          ],
+          "domain": "align",
+          "sources": []
+        }
+      ],
+      "path": "capabilities/align.yaml"
     },
-    "direct_source_links": 149,
-    "publication": {
-      "source-snapshot": 546,
-      "parameterize-site-config": 178,
-      "local-original": 4
+    {
+      "id": "grasp",
+      "zh": "抓取与夹持",
+      "en": "Grasping and holding",
+      "owner": "capsule-maintainers",
+      "source_category": "grasp",
+      "actions": [
+        {
+          "id": "open-gripper",
+          "zh": "张爪",
+          "en": "Open gripper",
+          "aliases": [],
+          "success_zh": "按给定开度执行张开",
+          "success_en": "Apply the requested opening",
+          "skills": [
+            "sim/sim-open-gripper"
+          ],
+          "domain": "grasp",
+          "sources": []
+        },
+        {
+          "id": "close-gripper",
+          "zh": "闭爪",
+          "en": "Close gripper",
+          "aliases": [
+            "合爪"
+          ],
+          "success_zh": "完成闭合指令",
+          "success_en": "Complete the close command",
+          "skills": [
+            "sim/sim-close-gripper"
+          ],
+          "domain": "grasp",
+          "sources": []
+        },
+        {
+          "id": "grip-check",
+          "zh": "检查夹持",
+          "en": "Inspect grip",
+          "aliases": [],
+          "success_zh": "检查开度漂移或夹持反馈",
+          "success_en": "Check aperture drift or grasp feedback",
+          "skills": [
+            "real/ex00165-gripper-feedback",
+            "shared/tower-grip-aperture-check"
+          ],
+          "domain": "grasp",
+          "sources": []
+        },
+        {
+          "id": "pregrasp",
+          "zh": "预抓定位",
+          "en": "Prepare grasp",
+          "aliases": [],
+          "success_zh": "给出可用边缘或候选姿态",
+          "success_en": "Return edges or a candidate pose",
+          "skills": [
+            "shared/parallel-grasp-edge-measure",
+            "sim/bowls-pregrasp-geometry"
+          ],
+          "domain": "grasp",
+          "sources": []
+        },
+        {
+          "id": "grasp-object",
+          "zh": "抓取",
+          "en": "Grasp object",
+          "aliases": [
+            "抓住",
+            "夹取",
+            "grasp"
+          ],
+          "success_zh": "目标建立有效夹持",
+          "success_en": "Establish a hold on the object",
+          "skills": [
+            "sim/sim-grasp-geometric"
+          ],
+          "domain": "grasp",
+          "sources": []
+        },
+        {
+          "id": "pick",
+          "zh": "抓起并试抬",
+          "en": "Pick with lift",
+          "aliases": [
+            "拾取",
+            "抓起来",
+            "pick up"
+          ],
+          "success_zh": "物体实际离开支撑面且夹持保持",
+          "success_en": "Verify object lift and retention",
+          "skills": [
+            "sim/sim-pick-with-lift",
+            "sim/mahjong-bonus-pickup"
+          ],
+          "domain": "grasp",
+          "sources": []
+        }
+      ],
+      "related": [
+        "sim/tower-pick-place-block"
+      ],
+      "path": "capabilities/grasp.yaml"
     },
-    "index": "source-assets.json"
+    {
+      "id": "motion",
+      "zh": "运动与规划",
+      "en": "Motion and planning",
+      "owner": "capsule-maintainers",
+      "source_category": "motion",
+      "actions": [
+        {
+          "id": "choose-ik",
+          "zh": "关节解选择",
+          "en": "Select joint solution",
+          "aliases": [],
+          "success_zh": "选取合法连续关节值",
+          "success_en": "Select a legal continuous solution",
+          "skills": [
+            "shared/joint-angle-legal-representative",
+            "sim/tower-continuous-ik-choice"
+          ],
+          "domain": "motion",
+          "sources": []
+        },
+        {
+          "id": "plan-path",
+          "zh": "轨迹规划",
+          "en": "Plan trajectory",
+          "aliases": [],
+          "success_zh": "返回符合约束的轨迹候选",
+          "success_en": "Return a constrained candidate trajectory",
+          "skills": [
+            "shared/trajectory-rrt-parameterize",
+            "sim/ex00165-kinematics-planning"
+          ],
+          "domain": "motion",
+          "sources": []
+        },
+        {
+          "id": "ready",
+          "zh": "回准备位",
+          "en": "Return to ready pose",
+          "aliases": [],
+          "success_zh": "空闲臂达到准备姿态",
+          "success_en": "Idle arm reaches ready pose",
+          "skills": [
+            "sim/sim-arm-ready"
+          ],
+          "domain": "motion",
+          "sources": []
+        },
+        {
+          "id": "approach",
+          "zh": "接近目标",
+          "en": "Approach target",
+          "aliases": [],
+          "success_zh": "检查连续接近路径及回执",
+          "success_en": "Review approach path and receipt",
+          "skills": [
+            "real/ex00185-reviewed-approach"
+          ],
+          "domain": "motion",
+          "sources": []
+        },
+        {
+          "id": "displace",
+          "zh": "末端位移",
+          "en": "Move tool",
+          "aliases": [
+            "移动",
+            "move"
+          ],
+          "success_zh": "核对请求位移的完成比例",
+          "success_en": "Report displacement fraction",
+          "skills": [
+            "sim/sim-tcp-world-displacement"
+          ],
+          "domain": "motion",
+          "sources": []
+        },
+        {
+          "id": "make-room",
+          "zh": "调整空间",
+          "en": "Make room",
+          "aliases": [],
+          "success_zh": "目标可达空间满足约束",
+          "success_en": "Meet clearance requirements",
+          "skills": [
+            "sim/sim-make-room"
+          ],
+          "domain": "motion",
+          "sources": []
+        },
+        {
+          "id": "retreat",
+          "zh": "撤离",
+          "en": "Withdraw",
+          "aliases": [],
+          "success_zh": "离开受保护区域",
+          "success_en": "Clear the protected region",
+          "skills": [
+            "sim/tower-withdraw-after-release",
+            "sim/sim-release-retreat"
+          ],
+          "domain": "motion",
+          "sources": []
+        },
+        {
+          "id": "feedback",
+          "zh": "反馈控制",
+          "en": "Update feedback",
+          "aliases": [],
+          "success_zh": "输出下一受限目标或阶段",
+          "success_en": "Return the next bounded target or phase",
+          "skills": [
+            "shared/ex001-paired-feedback-phase",
+            "sim/tower-feedback-target",
+            "real/ex00165-vendor-control-motion"
+          ],
+          "domain": "motion",
+          "sources": []
+        },
+        {
+          "id": "review-motion",
+          "zh": "动作审核",
+          "en": "Review motion",
+          "aliases": [],
+          "success_zh": "按独立证据接受或拒绝",
+          "success_en": "Accept or veto using independent evidence",
+          "skills": [
+            "real/ex00165-motion-guard"
+          ],
+          "domain": "motion",
+          "sources": []
+        }
+      ],
+      "path": "capabilities/motion.yaml"
+    },
+    {
+      "id": "observe",
+      "zh": "感知与观测",
+      "en": "Perception and observation",
+      "owner": "capsule-maintainers",
+      "source_category": "perception",
+      "actions": [
+        {
+          "id": "snapshot",
+          "zh": "同步观测",
+          "en": "Capture observation",
+          "aliases": [
+            "取图",
+            "RGB-D"
+          ],
+          "success_zh": "取得带时间信息的观测",
+          "success_en": "Return a timestamped observation",
+          "skills": [
+            "real/ex00165-readback-observe",
+            "real/ex00165-sdk-rgbd",
+            "real/ex00185-desktop-scan-toolkit"
+          ],
+          "domain": "observe",
+          "sources": []
+        },
+        {
+          "id": "depth-preview",
+          "zh": "深度预览",
+          "en": "Render depth",
+          "aliases": [],
+          "success_zh": "输出深度预览图",
+          "success_en": "Produce a depth image",
+          "skills": [
+            "sim/isaac-depth-image"
+          ],
+          "domain": "observe",
+          "sources": []
+        },
+        {
+          "id": "measure-edges",
+          "zh": "边缘测量",
+          "en": "Measure edges",
+          "aliases": [],
+          "success_zh": "返回夹持边缘对",
+          "success_en": "Locate both grip edges",
+          "skills": [
+            "shared/parallel-grasp-edge-measure"
+          ],
+          "domain": "observe",
+          "sources": []
+        },
+        {
+          "id": "fuse-wrist",
+          "zh": "腕部融合",
+          "en": "Fuse wrist readings",
+          "aliases": [],
+          "success_zh": "报告测量及分歧",
+          "success_en": "Report measurement and disagreement",
+          "skills": [
+            "shared/wrist-servo-reading-fusion"
+          ],
+          "domain": "observe",
+          "sources": []
+        },
+        {
+          "id": "observe-contact",
+          "zh": "观测接触",
+          "en": "Observe contact",
+          "aliases": [],
+          "success_zh": "汇总接触冲量",
+          "success_en": "Summarize contact impulses",
+          "skills": [
+            "sim/isaac-contact-observer"
+          ],
+          "domain": "observe",
+          "sources": []
+        }
+      ],
+      "path": "capabilities/observe.yaml"
+    },
+    {
+      "id": "place",
+      "zh": "放置与插入",
+      "en": "Placement and insertion",
+      "owner": "capsule-maintainers",
+      "source_category": "grasp",
+      "actions": [
+        {
+          "id": "placement-target",
+          "zh": "放置定位",
+          "en": "Compute placement",
+          "aliases": [],
+          "success_zh": "返回放置目标几何",
+          "success_en": "Return placement geometry",
+          "skills": [
+            "sim/mahjong-target-placement-geometry",
+            "sim/robodojo-egg"
+          ],
+          "domain": "place",
+          "sources": []
+        },
+        {
+          "id": "place-object",
+          "zh": "放置物体",
+          "en": "Place object",
+          "aliases": [],
+          "success_zh": "在目标区域稳定释放",
+          "success_en": "Release stably in the target region",
+          "skills": [
+            "sim/mahjong-place-tile",
+            "sim/sim-place-held-in-region",
+            "sim/tower-pick-place-block",
+            "sim/tower-place-board-bimanual"
+          ],
+          "domain": "place",
+          "sources": []
+        },
+        {
+          "id": "release",
+          "zh": "释放持物",
+          "en": "Release object",
+          "aliases": [],
+          "success_zh": "确认支撑条件后解除夹持",
+          "success_en": "Release after checking support",
+          "skills": [
+            "sim/tower-runtime-support-release",
+            "sim/sim-release-retreat"
+          ],
+          "domain": "place",
+          "sources": []
+        }
+      ],
+      "related": [
+        "real/ex00185-offline-visual-servo-assessment",
+        "real/ex00185-pen-label-error",
+        "sim/tower-release-stability"
+      ],
+      "path": "capabilities/place.yaml"
+    },
+    {
+      "id": "pour",
+      "zh": "倾倒与控流",
+      "en": "Pouring and flow control",
+      "owner": "capsule-maintainers",
+      "source_category": "task",
+      "actions": [
+        {
+          "id": "pour-target",
+          "zh": "倾倒定位",
+          "en": "Plan pouring pose",
+          "aliases": [],
+          "success_zh": "返回瓶身与末端目标",
+          "success_en": "Return vessel and tool targets",
+          "skills": [
+            "shared/pour-target-geometry"
+          ],
+          "domain": "pour",
+          "sources": []
+        },
+        {
+          "id": "pace-pour",
+          "zh": "控流节拍",
+          "en": "Pace pouring",
+          "aliases": [],
+          "success_zh": "生成受控分段序列",
+          "success_en": "Generate a paced sequence",
+          "skills": [
+            "shared/slow-pour-pacing"
+          ],
+          "domain": "pour",
+          "sources": []
+        },
+        {
+          "id": "pour-material",
+          "zh": "倾倒",
+          "en": "Pour material",
+          "aliases": [
+            "倒水",
+            "倒入",
+            "pour"
+          ],
+          "success_zh": "按场景判据核验目标容器留存",
+          "success_en": "Check retention under scene criteria",
+          "skills": [
+            "sim/liquid-observed-pour-sequence",
+            "sim/ex00185-desktop-pour-round5",
+            "sim/robodojo-liquid",
+            "real/ex00185-particle-pour-baseline"
+          ],
+          "domain": "pour",
+          "sources": []
+        },
+        {
+          "id": "count-particles",
+          "zh": "颗粒分类与留存",
+          "en": "Classify particles",
+          "aliases": [],
+          "success_zh": "按区域核对粒子数",
+          "success_en": "Check counts by region",
+          "skills": [
+            "sim/particle-pour-region-classification",
+            "sim/ex00185-particle-pour-audit"
+          ],
+          "domain": "pour",
+          "sources": []
+        }
+      ],
+      "path": "capabilities/pour.yaml"
+    },
+    {
+      "id": "push",
+      "zh": "推动与滑动",
+      "en": "Pushing and sliding",
+      "owner": "capsule-maintainers",
+      "source_category": "motion",
+      "actions": [
+        {
+          "id": "push-object",
+          "zh": "推动",
+          "en": "Push object",
+          "aliases": [],
+          "success_zh": "目标按方向移动",
+          "success_en": "Move the object in the requested direction",
+          "skills": [
+            "sim/sim-push-object"
+          ],
+          "domain": "push",
+          "sources": []
+        },
+        {
+          "id": "plan-push",
+          "zh": "生成推动计划",
+          "en": "Plan a push",
+          "aliases": [],
+          "success_zh": "返回推移方向和距离",
+          "success_en": "Return push direction and distance",
+          "skills": [
+            "shared/ex001-orange-bottle-push"
+          ],
+          "domain": "push",
+          "sources": []
+        },
+        {
+          "id": "slide",
+          "zh": "滑至边缘",
+          "en": "Slide to edge",
+          "aliases": [],
+          "success_zh": "目标移至可抓取边缘",
+          "success_en": "Reach a graspable edge",
+          "skills": [
+            "sim/sim-slide-to-table-edge"
+          ],
+          "domain": "push",
+          "sources": []
+        },
+        {
+          "id": "drawer",
+          "zh": "抽屉操作",
+          "en": "Operate drawer",
+          "aliases": [],
+          "success_zh": "达到指定关节开度",
+          "success_en": "Reach target joint opening",
+          "skills": [
+            "sim/sim-braced-drawer"
+          ],
+          "domain": "push",
+          "sources": []
+        },
+        {
+          "id": "turn-tile",
+          "zh": "翻牌",
+          "en": "Turn tiles",
+          "aliases": [],
+          "success_zh": "目标牌达到要求朝向",
+          "success_en": "Reach target tile orientation",
+          "skills": [
+            "sim/mahjong-reveal-targets",
+            "sim/mahjong-topple-tile"
+          ],
+          "domain": "push",
+          "sources": []
+        }
+      ],
+      "path": "capabilities/push.yaml"
+    },
+    {
+      "id": "runtime",
+      "zh": "连接与设备管理",
+      "en": "Connections and devices",
+      "owner": "capsule-maintainers",
+      "source_category": "runtime",
+      "actions": [
+        {
+          "id": "bind-session",
+          "zh": "接入会话",
+          "en": "Bind session",
+          "aliases": [
+            "连接",
+            "connect"
+          ],
+          "success_zh": "绑定唯一现有会话",
+          "success_en": "Bind the existing owner session",
+          "skills": [
+            "real/ex00165-sdk-session",
+            "real/ex00165-vendor-sdk-service"
+          ],
+          "domain": "runtime",
+          "sources": []
+        },
+        {
+          "id": "release-session",
+          "zh": "释放会话",
+          "en": "Release session",
+          "aliases": [],
+          "success_zh": "确认会话已释放",
+          "success_en": "Confirm session release",
+          "skills": [
+            "real/ex00165-sdk-release"
+          ],
+          "domain": "runtime",
+          "sources": []
+        },
+        {
+          "id": "read-state",
+          "zh": "查询设备状态",
+          "en": "Read device state",
+          "aliases": [],
+          "success_zh": "取得当前状态或保护回读",
+          "success_en": "Return device or protection state",
+          "skills": [
+            "real/ex00165-sdk-read",
+            "real/ex00165-sdk-status"
+          ],
+          "domain": "runtime",
+          "sources": []
+        },
+        {
+          "id": "reviewed-command",
+          "zh": "审核后提交",
+          "en": "Submit reviewed command",
+          "aliases": [],
+          "success_zh": "返回单次提交回执",
+          "success_en": "Return a single submission receipt",
+          "skills": [
+            "real/ex00165-sdk-run-reviewed",
+            "real/ex00165-vendor-control-motion"
+          ],
+          "domain": "runtime",
+          "sources": []
+        },
+        {
+          "id": "receipt",
+          "zh": "查询回执",
+          "en": "Check receipt",
+          "aliases": [],
+          "success_zh": "按编号取得命令状态",
+          "success_en": "Resolve the command by ID",
+          "skills": [
+            "real/ex00165-sdk-result"
+          ],
+          "domain": "runtime",
+          "sources": []
+        }
+      ],
+      "path": "capabilities/runtime.yaml"
+    },
+    {
+      "id": "task",
+      "zh": "完整任务与任务阶段",
+      "en": "Tasks and task stages",
+      "owner": "capsule-maintainers",
+      "source_category": "task",
+      "actions": [
+        {
+          "id": "build-tower",
+          "zh": "搭塔",
+          "en": "Build tower",
+          "aliases": [],
+          "success_zh": "按任务判据核对结构和支撑",
+          "success_en": "Check structure and supports",
+          "skills": [
+            "sim/robodojo-tower",
+            "sim/tower-structure-strategy"
+          ],
+          "domain": "task",
+          "sources": []
+        },
+        {
+          "id": "stack-bowls",
+          "zh": "叠碗",
+          "en": "Stack bowls",
+          "aliases": [],
+          "success_zh": "核对叠放次序与终态",
+          "success_en": "Check stack order and end state",
+          "skills": [
+            "sim/robodojo-bowls"
+          ],
+          "domain": "task",
+          "sources": []
+        },
+        {
+          "id": "fold",
+          "zh": "叠衣",
+          "en": "Fold clothing",
+          "aliases": [],
+          "success_zh": "核对衣物折叠终态",
+          "success_en": "Check folded state",
+          "skills": [
+            "sim/robodojo-fold"
+          ],
+          "domain": "task",
+          "sources": []
+        },
+        {
+          "id": "toast",
+          "zh": "烤吐司",
+          "en": "Toast preparation",
+          "aliases": [],
+          "success_zh": "核对原任务轨迹与终态",
+          "success_en": "Check task trajectory and final state",
+          "skills": [
+            "sim/robodojo-toast"
+          ],
+          "domain": "task",
+          "sources": []
+        },
+        {
+          "id": "mahjong",
+          "zh": "麻将补牌",
+          "en": "Replenish tiles",
+          "aliases": [],
+          "success_zh": "核对补牌落位",
+          "success_en": "Check final tile placement",
+          "skills": [
+            "sim/robodojo-mahjong",
+            "sim/mahjong-bonus-suffix"
+          ],
+          "domain": "task",
+          "sources": []
+        },
+        {
+          "id": "tabletop-stage",
+          "zh": "桌面任务调度",
+          "en": "Dispatch tabletop stages",
+          "aliases": [
+            "桌面抓放",
+            "tabletop"
+          ],
+          "success_zh": "仿真逐阶段确认，真机预览或查询单步回执",
+          "success_en": "Confirm simulation stages or preview and reconcile a hardware stage",
+          "skills": [
+            "real/ex001-tabletop",
+            "sim/ex001-tabletop"
+          ],
+          "domain": "task",
+          "sources": []
+        }
+      ],
+      "related": [
+        "real/ex00185-particle-pour-baseline",
+        "sim/ex00185-desktop-pour-round5",
+        "sim/liquid-observed-pour-sequence",
+        "sim/robodojo-bottles",
+        "sim/robodojo-egg",
+        "sim/robodojo-liquid"
+      ],
+      "path": "capabilities/task.yaml"
+    },
+    {
+      "id": "transfer",
+      "zh": "搬运与交接",
+      "en": "Transport and handover",
+      "owner": "capsule-maintainers",
+      "source_category": "motion",
+      "actions": [
+        {
+          "id": "order-transfer",
+          "zh": "搬运排序",
+          "en": "Order transfers",
+          "aliases": [],
+          "success_zh": "返回目标移运顺序",
+          "success_en": "Return an ordered target list",
+          "skills": [
+            "sim/bowls-transfer-order"
+          ],
+          "domain": "transfer",
+          "sources": []
+        },
+        {
+          "id": "carry",
+          "zh": "持物搬运",
+          "en": "Carry held object",
+          "aliases": [
+            "搬移",
+            "transport"
+          ],
+          "success_zh": "保持夹持到达目标区",
+          "success_en": "Reach destination while holding",
+          "skills": [
+            "sim/tower-carry-held-object",
+            "sim/robodojo-bottles"
+          ],
+          "domain": "transfer",
+          "sources": []
+        },
+        {
+          "id": "handover",
+          "zh": "双臂交接",
+          "en": "Bimanual handover",
+          "aliases": [
+            "递交",
+            "hand off"
+          ],
+          "success_zh": "接收臂稳定持物",
+          "success_en": "Receiving arm holds the object",
+          "skills": [
+            "sim/sim-bimanual-handover",
+            "sim/mahjong-bonus-handover"
+          ],
+          "domain": "transfer",
+          "sources": []
+        },
+        {
+          "id": "plan-transfer",
+          "zh": "生成抓放计划",
+          "en": "Plan a transfer",
+          "aliases": [
+            "搬运计划",
+            "pick and place plan"
+          ],
+          "success_zh": "返回含目标和顺序的抓放计划",
+          "success_en": "Return ordered stages and target displacement",
+          "skills": [
+            "shared/ex001-pink-cup-transfer",
+            "shared/ex001-plush-carrot-transfer",
+            "shared/ex001-transfer"
+          ],
+          "domain": "transfer",
+          "sources": []
+        }
+      ],
+      "path": "capabilities/transfer.yaml"
+    },
+    {
+      "id": "verify",
+      "zh": "验证、回放与恢复",
+      "en": "Verification, replay and recovery",
+      "owner": "capsule-maintainers",
+      "source_category": "replay",
+      "actions": [
+        {
+          "id": "home-check",
+          "zh": "归位检查",
+          "en": "Check home state",
+          "aliases": [],
+          "success_zh": "返回归位状态检查结果",
+          "success_en": "Return homing checks",
+          "skills": [
+            "real/ex001-post-home-controller-check",
+            "real/ex00185-home-check"
+          ],
+          "domain": "verify",
+          "sources": []
+        },
+        {
+          "id": "check-freshness",
+          "zh": "时序核验",
+          "en": "Check freshness",
+          "aliases": [],
+          "success_zh": "拒绝无效或过期采样",
+          "success_en": "Reject invalid or stale samples",
+          "skills": [
+            "real/ex00165-observation-clock-check",
+            "shared/tower-evidence-packet-check"
+          ],
+          "domain": "verify",
+          "sources": []
+        },
+        {
+          "id": "support-check",
+          "zh": "接触与净空核验",
+          "en": "Check support and clearance",
+          "aliases": [],
+          "success_zh": "判断支撑或间隙约束",
+          "success_en": "Assess support or clearance constraints",
+          "skills": [
+            "shared/tower-contact-veto",
+            "sim/bowls-table-clearance",
+            "sim/tower-support-contact"
+          ],
+          "domain": "verify",
+          "sources": []
+        },
+        {
+          "id": "stability",
+          "zh": "释放稳定性",
+          "en": "Check stability",
+          "aliases": [],
+          "success_zh": "判断释放后的姿态漂移",
+          "success_en": "Assess pose drift after release",
+          "skills": [
+            "sim/tower-release-stability"
+          ],
+          "domain": "verify",
+          "sources": []
+        },
+        {
+          "id": "liquid-check",
+          "zh": "流体状态核验",
+          "en": "Check liquid state",
+          "aliases": [],
+          "success_zh": "核对采样边界或状态差异",
+          "success_en": "Check sample boundaries or state differences",
+          "skills": [
+            "shared/liquid-boundary-readback",
+            "shared/liquid-state-audit"
+          ],
+          "domain": "verify",
+          "sources": []
+        },
+        {
+          "id": "resume-check",
+          "zh": "接续入口判断",
+          "en": "Select restart",
+          "aliases": [],
+          "success_zh": "核对状态并判断可接续点",
+          "success_en": "Check state for a compatible restart",
+          "skills": [
+            "sim/tower-entry-classification",
+            "sim/toast-screened-start-check"
+          ],
+          "domain": "verify",
+          "sources": []
+        },
+        {
+          "id": "replay",
+          "zh": "回放",
+          "en": "Replay",
+          "aliases": [],
+          "success_zh": "按指定状态或轨迹核验回放",
+          "success_en": "Check playback against recorded states or paths",
+          "skills": [
+            "sim/ex001-tower-real2sim-replay",
+            "sim/isaac-episode-state-replay",
+            "sim/toast-screened-trajectory-replay"
+          ],
+          "domain": "verify",
+          "sources": []
+        }
+      ],
+      "related": [
+        "shared/tower-grip-aperture-check",
+        "sim/ex00185-particle-pour-audit"
+      ],
+      "path": "capabilities/verify.yaml"
+    }
+  ],
+  "parts": {
+    "robots": {
+      "ex001@1.0.0": {
+        "id": "ex001",
+        "version": "1.0.0",
+        "arms": 2,
+        "platform": "ex001",
+        "path": "embodiments/robots/ex001.yaml"
+      }
+    },
+    "grippers": {
+      "g@1.0.0": {
+        "id": "g",
+        "version": "1.0.0",
+        "type": "parallel",
+        "feedback": "aperture",
+        "path": "embodiments/grippers/g.yaml"
+      }
+    },
+    "sensors": {
+      "head-rgbd@1.0.0": {
+        "id": "head-rgbd",
+        "version": "1.0.0",
+        "modality": "rgbd",
+        "mount": "head",
+        "path": "embodiments/sensors/head-rgbd.yaml"
+      },
+      "wrist-rgb@1.0.0": {
+        "id": "wrist-rgb",
+        "version": "1.0.0",
+        "modality": "rgb",
+        "mount": "wrist",
+        "path": "embodiments/sensors/wrist-rgb.yaml"
+      }
+    }
+  },
+  "embodiments": {
+    "ex001-dual-g@1.0.0": {
+      "id": "ex001-dual-g",
+      "version": "1.0.0",
+      "zh": "EX001 双臂与 G 型夹爪",
+      "en": "EX001 dual arm with G grippers",
+      "robot": "ex001@1.0.0",
+      "gripper": "g@1.0.0",
+      "sensors": [
+        "head-rgbd@1.0.0",
+        "wrist-rgb@1.0.0"
+      ],
+      "requires": [
+        "Device-specific calibration",
+        "SDK owner adapter for hardware",
+        "Scene adapter for simulation"
+      ],
+      "path": "embodiments/configurations/ex001-dual-g.yaml",
+      "platform": "ex001",
+      "arms": 2
+    }
+  },
+  "variants": {
+    "pink-cup-desktop@1.0.0": {
+      "id": "pink-cup-desktop",
+      "version": "1.0.0",
+      "zh": "倒置粉杯桌面场景",
+      "en": "Inverted pink cup on workbench",
+      "base": "real/ex00185-desktop-workbench@1.0.0",
+      "embodiment": "ex001-dual-g@1.0.0",
+      "objects": [
+        "pink-cup"
+      ],
+      "initial_state": "supported on workbench",
+      "goal": "transfer +65 mm in task Y",
+      "calibration": "site-required",
+      "frame": "task coordinates, confirm alignment at deployment",
+      "path": "scenes/variants/pink-cup-desktop.yaml",
+      "environment": "real"
+    },
+    "plush-carrot-desktop@1.0.0": {
+      "id": "plush-carrot-desktop",
+      "version": "1.0.0",
+      "zh": "连体毛绒萝卜桌面场景",
+      "en": "Plush carrot on workbench",
+      "base": "real/ex00185-desktop-workbench@1.0.0",
+      "embodiment": "ex001-dual-g@1.0.0",
+      "objects": [
+        "plush-carrot"
+      ],
+      "initial_state": "supported on workbench",
+      "goal": "in-place lift and return",
+      "calibration": "site-required",
+      "frame": "task coordinates, confirm alignment at deployment",
+      "path": "scenes/variants/plush-carrot-desktop.yaml",
+      "environment": "real"
+    }
+  },
+  "observations": {
+    "tabletop-plans": {
+      "id": "tabletop-plans",
+      "scope": "offline",
+      "skill": "shared/ex001-transfer@0.1.0",
+      "result": "passed",
+      "criteria": "Ordered plan and displacement match the offline fixture",
+      "zh": "共享搬运计划的步骤与目标位移通过离线比较。",
+      "en": "Ordered transfer steps and displacement matched the offline fixture.",
+      "intervention": "none",
+      "artifact": "tests/test_ex001_tabletop.py",
+      "source_sha256": "47d17b24c974d09757e9421a57fa39814201a76c365acba071c97f762fd1702b",
+      "path": "evidence/offline/tabletop-plans.yaml",
+      "environment": "offline"
+    },
+    "pink-cup-desktop": {
+      "id": "pink-cup-desktop",
+      "scope": "field-observation",
+      "result": "stopped",
+      "skill": "shared/ex001-pink-cup-transfer@0.1.0",
+      "variant": "pink-cup-desktop@1.0.0",
+      "embodiment": "ex001-dual-g@1.0.0",
+      "criteria": "Object released and supported at +65 mm in task Y",
+      "zh": "画面超时保护在运动前停止，搬运待验证。",
+      "en": "Stale video stopped the trial before motion. Transfer untested.",
+      "intervention": "Supervised field observation, different execution context from the published plan",
+      "artifact": "experience/real2sim/ex001-tabletop-transfer.md",
+      "source_sha256": "37c9e2e2e3664bfb158839d17fd01c0b2bc625c733b69ed1b0298e28711822ef",
+      "path": "evidence/real/pink-cup-desktop.yaml",
+      "environment": "real"
+    },
+    "plush-carrot-desktop": {
+      "id": "plush-carrot-desktop",
+      "scope": "field-observation",
+      "result": "partial",
+      "skill": "shared/ex001-plush-carrot-transfer@0.1.0",
+      "variant": "plush-carrot-desktop@1.0.0",
+      "embodiment": "ex001-dual-g@1.0.0",
+      "criteria": "Object released and supported at +65 mm in task Y",
+      "zh": "原地抬放后另行松爪归位，横移未执行。",
+      "en": "In-place lift and return, then separate release and homing. Lateral transfer untested.",
+      "intervention": "Supervised field observation, different execution context from the published plan",
+      "artifact": "experience/real2sim/ex001-tabletop-transfer.md",
+      "source_sha256": "186316a58b0da0561c28588cf5bdc5cf63d6f7b7463bce06526aca36f31b2fa9",
+      "path": "evidence/real/plush-carrot-desktop.yaml",
+      "environment": "real"
+    }
   },
   "skills": [
     {
@@ -96,7 +1178,134 @@
       ],
       "code": "../skills/real/ex001-post-home-controller-check/0.1.0/skill.py",
       "demo": "../skills/real/ex001-post-home-controller-check/0.1.0/example.py",
-      "evidence": "../skills/real/ex001-post-home-controller-check/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex001-post-home-controller-check/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "home-check"
+      ],
+      "selection": {
+        "skill": "real/ex001-post-home-controller-check",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
+    },
+    {
+      "id": "ex001-tabletop",
+      "environment": "real",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 1,
+      "source_origin": "EX001 tabletop CAP experiment",
+      "description": "EX001 reviewed tabletop stage",
+      "description_zh": "EX001 桌面策略单阶段审核执行",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex001-tabletop/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [
+        "pathlib",
+        "runpy",
+        "math",
+        "configured EX001 owner session and site planner with next_stage, check_observation and reserve"
+      ],
+      "skill_dependencies": [
+        "shared/ex001-orange-bottle-push@0.1.0",
+        "shared/ex001-pink-cup-transfer@0.1.0",
+        "shared/ex001-plush-carrot-transfer@0.1.0",
+        "real/ex00165-sdk-session@0.1.0",
+        "real/ex00165-readback-observe@0.1.0",
+        "real/ex00165-sdk-read@0.1.0",
+        "real/ex00165-motion-guard@0.1.0",
+        "real/ex00165-sdk-run-reviewed@0.1.0",
+        "real/ex00165-sdk-result@0.1.0"
+      ],
+      "source": {
+        "origin": "EX001 tabletop CAP experiment",
+        "archive_sha256": "7e3a17754d6783035fd81bbcf6082eb37766e00513c945076e673e74cc2453f4"
+      },
+      "inputs": [
+        "task",
+        "owner",
+        "planner",
+        "review",
+        "submit=False"
+      ],
+      "preconditions": [
+        "Supervised single-owner SDK session with active recording, matched calibration, site planner and independent reviewer."
+      ],
+      "postconditions": [
+        "Preview or one receipt state. No automatic continuation or resubmission."
+      ],
+      "limitations": [
+        "Adapter required. Hardware unverified."
+      ],
+      "verification": "existing-record",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex001-tabletop/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex001-tabletop/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L2",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "pathlib",
+            "runpy",
+            "math",
+            "configured EX001 owner session and site planner with next_stage, check_observation and reserve"
+          ],
+          "skill_dependencies": [
+            "shared/ex001-orange-bottle-push@0.1.0",
+            "shared/ex001-pink-cup-transfer@0.1.0",
+            "shared/ex001-plush-carrot-transfer@0.1.0",
+            "real/ex00165-sdk-session@0.1.0",
+            "real/ex00165-readback-observe@0.1.0",
+            "real/ex00165-sdk-read@0.1.0",
+            "real/ex00165-motion-guard@0.1.0",
+            "real/ex00165-sdk-run-reviewed@0.1.0",
+            "real/ex00165-sdk-result@0.1.0"
+          ],
+          "preconditions": [
+            "Supervised single-owner SDK session with active recording, matched calibration, site planner and independent reviewer."
+          ],
+          "postconditions": [
+            "Preview or one receipt state. No automatic continuation or resubmission."
+          ],
+          "limitations": [
+            "Adapter required. Hardware unverified."
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex001-tabletop/0.1.0/skill.py",
+      "demo": "../skills/real/ex001-tabletop/0.1.0/example.py",
+      "evidence": "../skills/real/ex001-tabletop/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "tabletop-stage"
+      ],
+      "selection": {
+        "skill": "real/ex001-tabletop",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-align-worker",
@@ -164,7 +1373,19 @@
       ],
       "code": "../skills/real/ex00165-align-worker/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-align-worker/0.1.0/example.py",
-      "evidence": "../skills/real/ex00165-align-worker/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-align-worker/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "center"
+      ],
+      "selection": {
+        "skill": "real/ex00165-align-worker",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "align"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-gripper-feedback",
@@ -252,7 +1473,19 @@
       ],
       "code": "../skills/real/ex00165-gripper-feedback/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-gripper-feedback/0.1.0/example.py",
-      "evidence": "../skills/real/ex00165-gripper-feedback/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-gripper-feedback/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "grip-check"
+      ],
+      "selection": {
+        "skill": "real/ex00165-gripper-feedback",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "grasp"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-motion-guard",
@@ -345,7 +1578,19 @@
       ],
       "code": "../skills/real/ex00165-motion-guard/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-motion-guard/0.1.0/example.py",
-      "evidence": "../skills/real/ex00165-motion-guard/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-motion-guard/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "review-motion"
+      ],
+      "selection": {
+        "skill": "real/ex00165-motion-guard",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-observation-clock-check",
@@ -425,7 +1670,19 @@
       ],
       "code": "../skills/real/ex00165-observation-clock-check/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-observation-clock-check/0.1.0/example.py",
-      "evidence": "../skills/real/ex00165-observation-clock-check/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-observation-clock-check/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "check-freshness"
+      ],
+      "selection": {
+        "skill": "real/ex00165-observation-clock-check",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-readback-observe",
@@ -511,7 +1768,19 @@
       ],
       "code": "../skills/real/ex00165-readback-observe/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-readback-observe/0.1.0/example.py",
-      "evidence": "../skills/real/ex00165-readback-observe/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-readback-observe/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "snapshot"
+      ],
+      "selection": {
+        "skill": "real/ex00165-readback-observe",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "observe"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-sdk-read",
@@ -597,7 +1866,19 @@
       ],
       "code": "../skills/real/ex00165-sdk-read/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-sdk-read/0.1.0/example.py",
-      "evidence": "../skills/real/ex00165-sdk-read/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-sdk-read/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "read-state"
+      ],
+      "selection": {
+        "skill": "real/ex00165-sdk-read",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "runtime"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-sdk-release",
@@ -683,7 +1964,19 @@
       ],
       "code": "../skills/real/ex00165-sdk-release/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-sdk-release/0.1.0/example.py",
-      "evidence": "../skills/real/ex00165-sdk-release/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-sdk-release/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "release-session"
+      ],
+      "selection": {
+        "skill": "real/ex00165-sdk-release",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "runtime"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-sdk-result",
@@ -769,7 +2062,19 @@
       ],
       "code": "../skills/real/ex00165-sdk-result/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-sdk-result/0.1.0/example.py",
-      "evidence": "../skills/real/ex00165-sdk-result/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-sdk-result/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "receipt"
+      ],
+      "selection": {
+        "skill": "real/ex00165-sdk-result",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "runtime"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-sdk-rgbd",
@@ -855,7 +2160,19 @@
       ],
       "code": "../skills/real/ex00165-sdk-rgbd/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-sdk-rgbd/0.1.0/example.py",
-      "evidence": "../skills/real/ex00165-sdk-rgbd/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-sdk-rgbd/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "snapshot"
+      ],
+      "selection": {
+        "skill": "real/ex00165-sdk-rgbd",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "observe"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-sdk-run-reviewed",
@@ -941,7 +2258,19 @@
       ],
       "code": "../skills/real/ex00165-sdk-run-reviewed/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-sdk-run-reviewed/0.1.0/example.py",
-      "evidence": "../skills/real/ex00165-sdk-run-reviewed/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-sdk-run-reviewed/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "reviewed-command"
+      ],
+      "selection": {
+        "skill": "real/ex00165-sdk-run-reviewed",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "runtime"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-sdk-session",
@@ -1024,7 +2353,19 @@
       ],
       "code": "../skills/real/ex00165-sdk-session/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-sdk-session/0.1.0/example.py",
-      "evidence": "../skills/real/ex00165-sdk-session/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-sdk-session/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "bind-session"
+      ],
+      "selection": {
+        "skill": "real/ex00165-sdk-session",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "runtime"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-sdk-status",
@@ -1110,7 +2451,19 @@
       ],
       "code": "../skills/real/ex00165-sdk-status/0.1.0/skill.py",
       "demo": "../skills/real/ex00165-sdk-status/0.1.0/example.py",
-      "evidence": "../skills/real/ex00165-sdk-status/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-sdk-status/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "read-state"
+      ],
+      "selection": {
+        "skill": "real/ex00165-sdk-status",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "runtime"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-vendor-control-motion",
@@ -1191,7 +2544,22 @@
       ],
       "code": "../skills/real/ex00165-vendor-control-motion/0.2.0/skill.py",
       "demo": "../skills/real/ex00165-vendor-control-motion/0.2.0/example.py",
-      "evidence": "../skills/real/ex00165-vendor-control-motion/0.2.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-vendor-control-motion/0.2.0/evidence/validation.json",
+      "capabilities": [
+        "feedback",
+        "reviewed-command"
+      ],
+      "selection": {
+        "skill": "real/ex00165-vendor-control-motion",
+        "version": "0.2.0",
+        "reason": "Preserve the reviewed platform adapter boundary and public configuration in the existing default.",
+        "path": "registry/recommendations/real/ex00165-vendor-control-motion.yaml"
+      },
+      "domains": [
+        "motion",
+        "runtime"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-vendor-sdk-service",
@@ -1275,7 +2643,20 @@
       ],
       "code": "../skills/real/ex00165-vendor-sdk-service/0.2.0/skill.py",
       "demo": "../skills/real/ex00165-vendor-sdk-service/0.2.0/example.py",
-      "evidence": "../skills/real/ex00165-vendor-sdk-service/0.2.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00165-vendor-sdk-service/0.2.0/evidence/validation.json",
+      "capabilities": [
+        "bind-session"
+      ],
+      "selection": {
+        "skill": "real/ex00165-vendor-sdk-service",
+        "version": "0.2.0",
+        "reason": "Preserve the reviewed platform adapter boundary and public configuration in the existing default.",
+        "path": "registry/recommendations/real/ex00165-vendor-sdk-service.yaml"
+      },
+      "domains": [
+        "runtime"
+      ],
+      "observations": []
     },
     {
       "id": "ex00185-desktop-scan-toolkit",
@@ -1356,7 +2737,20 @@
       ],
       "code": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/skill.py",
       "demo": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/example.py",
-      "evidence": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/evidence/validation.json",
+      "capabilities": [
+        "snapshot"
+      ],
+      "selection": {
+        "skill": "real/ex00185-desktop-scan-toolkit",
+        "version": "0.2.0",
+        "reason": "Preserve the reviewed platform adapter boundary and public configuration in the existing default.",
+        "path": "registry/recommendations/real/ex00185-desktop-scan-toolkit.yaml"
+      },
+      "domains": [
+        "observe"
+      ],
+      "observations": []
     },
     {
       "id": "ex00185-home-check",
@@ -1435,7 +2829,19 @@
       ],
       "code": "../skills/real/ex00185-home-check/0.1.0/skill.py",
       "demo": "../skills/real/ex00185-home-check/0.1.0/example.py",
-      "evidence": "../skills/real/ex00185-home-check/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00185-home-check/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "home-check"
+      ],
+      "selection": {
+        "skill": "real/ex00185-home-check",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "ex00185-offline-visual-servo-assessment",
@@ -1499,7 +2905,23 @@
       ],
       "code": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/skill.py",
       "demo": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/example.py",
-      "evidence": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "image-error"
+      ],
+      "selection": {
+        "skill": "real/ex00185-offline-visual-servo-assessment",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "related_domains": [
+        "place"
+      ],
+      "domains": [
+        "align",
+        "place"
+      ],
+      "observations": []
     },
     {
       "id": "ex00185-particle-pour-baseline",
@@ -1573,7 +2995,23 @@
       ],
       "code": "../skills/real/ex00185-particle-pour-baseline/0.1.0/skill.py",
       "demo": "../skills/real/ex00185-particle-pour-baseline/0.1.0/example.py",
-      "evidence": "../skills/real/ex00185-particle-pour-baseline/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00185-particle-pour-baseline/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "pour-material"
+      ],
+      "selection": {
+        "skill": "real/ex00185-particle-pour-baseline",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "related_domains": [
+        "task"
+      ],
+      "domains": [
+        "pour",
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "ex00185-pen-label-error",
@@ -1650,7 +3088,23 @@
       ],
       "code": "../skills/real/ex00185-pen-label-error/0.1.0/skill.py",
       "demo": "../skills/real/ex00185-pen-label-error/0.1.0/example.py",
-      "evidence": "../skills/real/ex00185-pen-label-error/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00185-pen-label-error/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "image-error"
+      ],
+      "selection": {
+        "skill": "real/ex00185-pen-label-error",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "related_domains": [
+        "place"
+      ],
+      "domains": [
+        "align",
+        "place"
+      ],
+      "observations": []
     },
     {
       "id": "ex00185-reviewed-approach",
@@ -1736,7 +3190,19 @@
       ],
       "code": "../skills/real/ex00185-reviewed-approach/0.1.0/skill.py",
       "demo": "../skills/real/ex00185-reviewed-approach/0.1.0/example.py",
-      "evidence": "../skills/real/ex00185-reviewed-approach/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00185-reviewed-approach/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "approach"
+      ],
+      "selection": {
+        "skill": "real/ex00185-reviewed-approach",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion"
+      ],
+      "observations": []
     },
     {
       "id": "ex00185-wrist-observation",
@@ -1815,7 +3281,19 @@
       ],
       "code": "../skills/real/ex00185-wrist-observation/0.1.0/skill.py",
       "demo": "../skills/real/ex00185-wrist-observation/0.1.0/example.py",
-      "evidence": "../skills/real/ex00185-wrist-observation/0.1.0/evidence/validation.json"
+      "evidence": "../skills/real/ex00185-wrist-observation/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "estimate-pose"
+      ],
+      "selection": {
+        "skill": "real/ex00185-wrist-observation",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "align"
+      ],
+      "observations": []
     },
     {
       "id": "ex001-board-relative-height",
@@ -1900,7 +3378,98 @@
       ],
       "code": "../skills/shared/ex001-board-relative-height/0.1.0/skill.py",
       "demo": "../skills/shared/ex001-board-relative-height/0.1.0/example.py",
-      "evidence": "../skills/shared/ex001-board-relative-height/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/ex001-board-relative-height/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "estimate-pose"
+      ],
+      "selection": {
+        "skill": "shared/ex001-board-relative-height",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "align"
+      ],
+      "observations": []
+    },
+    {
+      "id": "ex001-orange-bottle-push",
+      "environment": "shared",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 1,
+      "source_origin": "EX001 tabletop CAP experiment",
+      "description": "EX001 Push an upright orange bottle 80 mm along −Y",
+      "description_zh": "EX001 橙瓶直立沿 −Y 推移 80 mm",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/ex001-orange-bottle-push/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "EX001 tabletop CAP experiment",
+        "archive_sha256": "7e3a17754d6783035fd81bbcf6082eb37766e00513c945076e673e74cc2453f4"
+      },
+      "inputs": [],
+      "preconditions": [
+        "Use the matched right-arm scene and calibration."
+      ],
+      "postconditions": [
+        "Fresh task plan returned without side effects."
+      ],
+      "limitations": [
+        "Plan only. No device commands."
+      ],
+      "verification": "existing-record",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/shared/ex001-orange-bottle-push/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/ex001-orange-bottle-push/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L3",
+          "entrypoint": "skill.py:call",
+          "dependencies": [],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Use the matched right-arm scene and calibration."
+          ],
+          "postconditions": [
+            "Fresh task plan returned without side effects."
+          ],
+          "limitations": [
+            "Plan only. No device commands."
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/shared/ex001-orange-bottle-push/0.1.0/skill.py",
+      "demo": "../skills/shared/ex001-orange-bottle-push/0.1.0/example.py",
+      "evidence": "../skills/shared/ex001-orange-bottle-push/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "plan-push"
+      ],
+      "selection": {
+        "skill": "shared/ex001-orange-bottle-push",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "push"
+      ],
+      "observations": []
     },
     {
       "id": "ex001-paired-feedback-phase",
@@ -1978,7 +3547,286 @@
       ],
       "code": "../skills/shared/ex001-paired-feedback-phase/0.1.0/skill.py",
       "demo": "../skills/shared/ex001-paired-feedback-phase/0.1.0/example.py",
-      "evidence": "../skills/shared/ex001-paired-feedback-phase/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/ex001-paired-feedback-phase/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "feedback"
+      ],
+      "selection": {
+        "skill": "shared/ex001-paired-feedback-phase",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion"
+      ],
+      "observations": []
+    },
+    {
+      "id": "ex001-pink-cup-transfer",
+      "environment": "shared",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 1,
+      "source_origin": "EX001 tabletop CAP experiment",
+      "description": "EX001 Move a pink cup 65 mm along +Y",
+      "description_zh": "EX001 粉杯抓起后沿 +Y 移动 65 mm",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/ex001-pink-cup-transfer/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [
+        "pathlib",
+        "runpy"
+      ],
+      "skill_dependencies": [
+        "shared/ex001-transfer@0.1.0"
+      ],
+      "source": {
+        "origin": "EX001 tabletop CAP experiment",
+        "archive_sha256": "7e3a17754d6783035fd81bbcf6082eb37766e00513c945076e673e74cc2453f4"
+      },
+      "inputs": [],
+      "preconditions": [
+        "Use the matched right-arm scene and calibration."
+      ],
+      "postconditions": [
+        "Fresh task plan returned without side effects."
+      ],
+      "limitations": [
+        "Plan only. No device commands."
+      ],
+      "verification": "existing-record",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/shared/ex001-pink-cup-transfer/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/ex001-pink-cup-transfer/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L3",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "pathlib",
+            "runpy"
+          ],
+          "skill_dependencies": [
+            "shared/ex001-transfer@0.1.0"
+          ],
+          "preconditions": [
+            "Use the matched right-arm scene and calibration."
+          ],
+          "postconditions": [
+            "Fresh task plan returned without side effects."
+          ],
+          "limitations": [
+            "Plan only. No device commands."
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/shared/ex001-pink-cup-transfer/0.1.0/skill.py",
+      "demo": "../skills/shared/ex001-pink-cup-transfer/0.1.0/example.py",
+      "evidence": "../skills/shared/ex001-pink-cup-transfer/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "plan-transfer"
+      ],
+      "selection": {
+        "skill": "shared/ex001-pink-cup-transfer",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "transfer"
+      ],
+      "observations": [
+        "pink-cup-desktop"
+      ]
+    },
+    {
+      "id": "ex001-plush-carrot-transfer",
+      "environment": "shared",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 1,
+      "source_origin": "EX001 tabletop CAP experiment",
+      "description": "EX001 Move a plush carrot 65 mm along +Y",
+      "description_zh": "EX001 毛绒萝卜抓起后沿 +Y 移动 65 mm",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/ex001-plush-carrot-transfer/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [
+        "pathlib",
+        "runpy"
+      ],
+      "skill_dependencies": [
+        "shared/ex001-transfer@0.1.0"
+      ],
+      "source": {
+        "origin": "EX001 tabletop CAP experiment",
+        "archive_sha256": "7e3a17754d6783035fd81bbcf6082eb37766e00513c945076e673e74cc2453f4"
+      },
+      "inputs": [],
+      "preconditions": [
+        "Use the matched right-arm scene and calibration."
+      ],
+      "postconditions": [
+        "Fresh task plan returned without side effects."
+      ],
+      "limitations": [
+        "Plan only. No device commands."
+      ],
+      "verification": "existing-record",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/shared/ex001-plush-carrot-transfer/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/ex001-plush-carrot-transfer/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L3",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "pathlib",
+            "runpy"
+          ],
+          "skill_dependencies": [
+            "shared/ex001-transfer@0.1.0"
+          ],
+          "preconditions": [
+            "Use the matched right-arm scene and calibration."
+          ],
+          "postconditions": [
+            "Fresh task plan returned without side effects."
+          ],
+          "limitations": [
+            "Plan only. No device commands."
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/shared/ex001-plush-carrot-transfer/0.1.0/skill.py",
+      "demo": "../skills/shared/ex001-plush-carrot-transfer/0.1.0/example.py",
+      "evidence": "../skills/shared/ex001-plush-carrot-transfer/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "plan-transfer"
+      ],
+      "selection": {
+        "skill": "shared/ex001-plush-carrot-transfer",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "transfer"
+      ],
+      "observations": [
+        "plush-carrot-desktop"
+      ]
+    },
+    {
+      "id": "ex001-transfer",
+      "environment": "shared",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 1,
+      "source_origin": "EX001 tabletop CAP experiment",
+      "description": "EX001 right-arm transfer sequence",
+      "description_zh": "EX001 右臂抓放流程",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/ex001-transfer/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "EX001 tabletop CAP experiment",
+        "archive_sha256": "7e3a17754d6783035fd81bbcf6082eb37766e00513c945076e673e74cc2453f4"
+      },
+      "inputs": [
+        "obj",
+        "offset",
+        "finger"
+      ],
+      "preconditions": [
+        "Use the matched right-arm scene and calibration."
+      ],
+      "postconditions": [
+        "Fresh task plan returned without side effects."
+      ],
+      "limitations": [
+        "Plan only. No device commands."
+      ],
+      "verification": "existing-record",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/shared/ex001-transfer/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/ex001-transfer/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L2",
+          "entrypoint": "skill.py:call",
+          "dependencies": [],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Use the matched right-arm scene and calibration."
+          ],
+          "postconditions": [
+            "Fresh task plan returned without side effects."
+          ],
+          "limitations": [
+            "Plan only. No device commands."
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/shared/ex001-transfer/0.1.0/skill.py",
+      "demo": "../skills/shared/ex001-transfer/0.1.0/example.py",
+      "evidence": "../skills/shared/ex001-transfer/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "plan-transfer"
+      ],
+      "selection": {
+        "skill": "shared/ex001-transfer",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "transfer"
+      ],
+      "observations": [
+        "tabletop-plans"
+      ]
     },
     {
       "id": "joint-angle-legal-representative",
@@ -2032,7 +3880,19 @@
       "hosts": [],
       "code": "../skills/shared/joint-angle-legal-representative/0.1.0/skill.py",
       "demo": "../skills/shared/joint-angle-legal-representative/0.1.0/example.py",
-      "evidence": "../skills/shared/joint-angle-legal-representative/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/joint-angle-legal-representative/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "choose-ik"
+      ],
+      "selection": {
+        "skill": "shared/joint-angle-legal-representative",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion"
+      ],
+      "observations": []
     },
     {
       "id": "liquid-boundary-readback",
@@ -2085,7 +3945,19 @@
       "hosts": [],
       "code": "../skills/shared/liquid-boundary-readback/0.1.0/skill.py",
       "demo": "../skills/shared/liquid-boundary-readback/0.1.0/example.py",
-      "evidence": "../skills/shared/liquid-boundary-readback/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/liquid-boundary-readback/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "liquid-check"
+      ],
+      "selection": {
+        "skill": "shared/liquid-boundary-readback",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "liquid-state-audit",
@@ -2131,7 +4003,19 @@
       "hosts": [],
       "code": "../skills/shared/liquid-state-audit/0.1.0/skill.py",
       "demo": "../skills/shared/liquid-state-audit/0.1.0/example.py",
-      "evidence": "../skills/shared/liquid-state-audit/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/liquid-state-audit/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "liquid-check"
+      ],
+      "selection": {
+        "skill": "shared/liquid-state-audit",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "parallel-grasp-edge-measure",
@@ -2185,7 +4069,21 @@
       "hosts": [],
       "code": "../skills/shared/parallel-grasp-edge-measure/0.1.0/skill.py",
       "demo": "../skills/shared/parallel-grasp-edge-measure/0.1.0/example.py",
-      "evidence": "../skills/shared/parallel-grasp-edge-measure/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/parallel-grasp-edge-measure/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "pregrasp",
+        "measure-edges"
+      ],
+      "selection": {
+        "skill": "shared/parallel-grasp-edge-measure",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "grasp",
+        "observe"
+      ],
+      "observations": []
     },
     {
       "id": "pixel-error",
@@ -2235,7 +4133,19 @@
       "hosts": [],
       "code": "../skills/shared/pixel-error/1.0.0/skill.py",
       "demo": "../skills/shared/pixel-error/1.0.0/example.py",
-      "evidence": "../skills/shared/pixel-error/1.0.0/evidence/validation.json"
+      "evidence": "../skills/shared/pixel-error/1.0.0/evidence/validation.json",
+      "capabilities": [
+        "image-error"
+      ],
+      "selection": {
+        "skill": "shared/pixel-error",
+        "version": "1.0.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "align"
+      ],
+      "observations": []
     },
     {
       "id": "pour-target-geometry",
@@ -2282,7 +4192,19 @@
       "hosts": [],
       "code": "../skills/shared/pour-target-geometry/0.1.0/skill.py",
       "demo": "../skills/shared/pour-target-geometry/0.1.0/example.py",
-      "evidence": "../skills/shared/pour-target-geometry/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/pour-target-geometry/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "pour-target"
+      ],
+      "selection": {
+        "skill": "shared/pour-target-geometry",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "pour"
+      ],
+      "observations": []
     },
     {
       "id": "ray-pose-estimation",
@@ -2330,7 +4252,19 @@
       "hosts": [],
       "code": "../skills/shared/ray-pose-estimation/0.1.0/skill.py",
       "demo": "../skills/shared/ray-pose-estimation/0.1.0/example.py",
-      "evidence": "../skills/shared/ray-pose-estimation/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/ray-pose-estimation/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "estimate-pose"
+      ],
+      "selection": {
+        "skill": "shared/ray-pose-estimation",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "align"
+      ],
+      "observations": []
     },
     {
       "id": "slow-pour-pacing",
@@ -2374,7 +4308,19 @@
       "hosts": [],
       "code": "../skills/shared/slow-pour-pacing/0.1.0/skill.py",
       "demo": "../skills/shared/slow-pour-pacing/0.1.0/example.py",
-      "evidence": "../skills/shared/slow-pour-pacing/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/slow-pour-pacing/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "pace-pour"
+      ],
+      "selection": {
+        "skill": "shared/slow-pour-pacing",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "pour"
+      ],
+      "observations": []
     },
     {
       "id": "tower-contact-veto",
@@ -2423,7 +4369,19 @@
       "hosts": [],
       "code": "../skills/shared/tower-contact-veto/0.1.0/skill.py",
       "demo": "../skills/shared/tower-contact-veto/0.1.0/example.py",
-      "evidence": "../skills/shared/tower-contact-veto/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/tower-contact-veto/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "support-check"
+      ],
+      "selection": {
+        "skill": "shared/tower-contact-veto",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "tower-evidence-packet-check",
@@ -2476,7 +4434,19 @@
       "hosts": [],
       "code": "../skills/shared/tower-evidence-packet-check/0.1.0/skill.py",
       "demo": "../skills/shared/tower-evidence-packet-check/0.1.0/example.py",
-      "evidence": "../skills/shared/tower-evidence-packet-check/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/tower-evidence-packet-check/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "check-freshness"
+      ],
+      "selection": {
+        "skill": "shared/tower-evidence-packet-check",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "tower-grip-aperture-check",
@@ -2529,7 +4499,23 @@
       "hosts": [],
       "code": "../skills/shared/tower-grip-aperture-check/0.1.0/skill.py",
       "demo": "../skills/shared/tower-grip-aperture-check/0.1.0/example.py",
-      "evidence": "../skills/shared/tower-grip-aperture-check/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/tower-grip-aperture-check/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "grip-check"
+      ],
+      "selection": {
+        "skill": "shared/tower-grip-aperture-check",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "related_domains": [
+        "verify"
+      ],
+      "domains": [
+        "grasp",
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "trajectory-rrt-parameterize",
@@ -2584,7 +4570,19 @@
       "hosts": [],
       "code": "../skills/shared/trajectory-rrt-parameterize/0.1.0/skill.py",
       "demo": "../skills/shared/trajectory-rrt-parameterize/0.1.0/example.py",
-      "evidence": "../skills/shared/trajectory-rrt-parameterize/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/trajectory-rrt-parameterize/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "plan-path"
+      ],
+      "selection": {
+        "skill": "shared/trajectory-rrt-parameterize",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion"
+      ],
+      "observations": []
     },
     {
       "id": "wrist-servo-decision",
@@ -2638,7 +4636,19 @@
       "hosts": [],
       "code": "../skills/shared/wrist-servo-decision/0.1.0/skill.py",
       "demo": "../skills/shared/wrist-servo-decision/0.1.0/example.py",
-      "evidence": "../skills/shared/wrist-servo-decision/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/wrist-servo-decision/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "center"
+      ],
+      "selection": {
+        "skill": "shared/wrist-servo-decision",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "align"
+      ],
+      "observations": []
     },
     {
       "id": "wrist-servo-reading-fusion",
@@ -2692,7 +4702,19 @@
       "hosts": [],
       "code": "../skills/shared/wrist-servo-reading-fusion/0.1.0/skill.py",
       "demo": "../skills/shared/wrist-servo-reading-fusion/0.1.0/example.py",
-      "evidence": "../skills/shared/wrist-servo-reading-fusion/0.1.0/evidence/validation.json"
+      "evidence": "../skills/shared/wrist-servo-reading-fusion/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "fuse-wrist"
+      ],
+      "selection": {
+        "skill": "shared/wrist-servo-reading-fusion",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "observe"
+      ],
+      "observations": []
     },
     {
       "id": "bowls-pregrasp-geometry",
@@ -2746,7 +4768,19 @@
       "hosts": [],
       "code": "../skills/sim/bowls-pregrasp-geometry/0.1.0/skill.py",
       "demo": "../skills/sim/bowls-pregrasp-geometry/0.1.0/example.py",
-      "evidence": "../skills/sim/bowls-pregrasp-geometry/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/bowls-pregrasp-geometry/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "pregrasp"
+      ],
+      "selection": {
+        "skill": "sim/bowls-pregrasp-geometry",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "grasp"
+      ],
+      "observations": []
     },
     {
       "id": "bowls-table-clearance",
@@ -2799,7 +4833,19 @@
       "hosts": [],
       "code": "../skills/sim/bowls-table-clearance/0.1.0/skill.py",
       "demo": "../skills/sim/bowls-table-clearance/0.1.0/example.py",
-      "evidence": "../skills/sim/bowls-table-clearance/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/bowls-table-clearance/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "support-check"
+      ],
+      "selection": {
+        "skill": "sim/bowls-table-clearance",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "bowls-transfer-order",
@@ -2851,7 +4897,19 @@
       "hosts": [],
       "code": "../skills/sim/bowls-transfer-order/0.1.0/skill.py",
       "demo": "../skills/sim/bowls-transfer-order/0.1.0/example.py",
-      "evidence": "../skills/sim/bowls-transfer-order/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/bowls-transfer-order/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "order-transfer"
+      ],
+      "selection": {
+        "skill": "sim/bowls-transfer-order",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "transfer"
+      ],
+      "observations": []
     },
     {
       "id": "bowls-wall-aligned-frame",
@@ -2904,7 +4962,125 @@
       "hosts": [],
       "code": "../skills/sim/bowls-wall-aligned-frame/0.1.0/skill.py",
       "demo": "../skills/sim/bowls-wall-aligned-frame/0.1.0/example.py",
-      "evidence": "../skills/sim/bowls-wall-aligned-frame/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/bowls-wall-aligned-frame/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "estimate-pose"
+      ],
+      "selection": {
+        "skill": "sim/bowls-wall-aligned-frame",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "align"
+      ],
+      "observations": []
+    },
+    {
+      "id": "ex001-tabletop",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "PolyForm-Noncommercial-1.0.0",
+      "ownership": "original",
+      "execution_status": "adapter-required",
+      "arm_count": 1,
+      "source_origin": "EX001 tabletop CAP experiment",
+      "description": "EX001 tabletop simulation dispatch",
+      "description_zh": "EX001 桌面策略仿真调度",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/ex001-tabletop/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [
+        "pathlib",
+        "runpy",
+        "Table1000 scene adapter with stage feedback"
+      ],
+      "skill_dependencies": [
+        "shared/ex001-orange-bottle-push@0.1.0",
+        "shared/ex001-pink-cup-transfer@0.1.0",
+        "shared/ex001-plush-carrot-transfer@0.1.0",
+        "sim/sim-push-object@0.1.0",
+        "sim/sim-open-gripper@0.1.0",
+        "sim/sim-close-gripper@0.1.0",
+        "sim/sim-tcp-world-displacement@0.1.0"
+      ],
+      "source": {
+        "origin": "EX001 tabletop CAP experiment",
+        "archive_sha256": "7e3a17754d6783035fd81bbcf6082eb37766e00513c945076e673e74cc2453f4"
+      },
+      "inputs": [
+        "task",
+        "ctx"
+      ],
+      "preconditions": [
+        "Use the matched right-arm scene and calibration."
+      ],
+      "postconditions": [
+        "Every stage and final goal confirmed or exception."
+      ],
+      "limitations": [
+        "Adapter required. Hardware unverified."
+      ],
+      "verification": "existing-record",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/sim/ex001-tabletop/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/ex001-tabletop/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L2",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "pathlib",
+            "runpy",
+            "Table1000 scene adapter with stage feedback"
+          ],
+          "skill_dependencies": [
+            "shared/ex001-orange-bottle-push@0.1.0",
+            "shared/ex001-pink-cup-transfer@0.1.0",
+            "shared/ex001-plush-carrot-transfer@0.1.0",
+            "sim/sim-push-object@0.1.0",
+            "sim/sim-open-gripper@0.1.0",
+            "sim/sim-close-gripper@0.1.0",
+            "sim/sim-tcp-world-displacement@0.1.0"
+          ],
+          "preconditions": [
+            "Use the matched right-arm scene and calibration."
+          ],
+          "postconditions": [
+            "Every stage and final goal confirmed or exception."
+          ],
+          "limitations": [
+            "Adapter required. Hardware unverified."
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/sim/ex001-tabletop/0.1.0/skill.py",
+      "demo": "../skills/sim/ex001-tabletop/0.1.0/example.py",
+      "evidence": "../skills/sim/ex001-tabletop/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "tabletop-stage"
+      ],
+      "selection": {
+        "skill": "sim/ex001-tabletop",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "ex001-tower-real2sim-replay",
@@ -2985,7 +5161,19 @@
       ],
       "code": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py",
       "demo": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/example.py",
-      "evidence": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "replay"
+      ],
+      "selection": {
+        "skill": "sim/ex001-tower-real2sim-replay",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "ex00165-kinematics-planning",
@@ -3055,7 +5243,19 @@
       ],
       "code": "../skills/sim/ex00165-kinematics-planning/0.1.0/skill.py",
       "demo": "../skills/sim/ex00165-kinematics-planning/0.1.0/example.py",
-      "evidence": "../skills/sim/ex00165-kinematics-planning/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/ex00165-kinematics-planning/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "plan-path"
+      ],
+      "selection": {
+        "skill": "sim/ex00165-kinematics-planning",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion"
+      ],
+      "observations": []
     },
     {
       "id": "ex00185-desktop-pour-round5",
@@ -3125,7 +5325,23 @@
       ],
       "code": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/skill.py",
       "demo": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/example.py",
-      "evidence": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/evidence/validation.json"
+      "evidence": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/evidence/validation.json",
+      "capabilities": [
+        "pour-material"
+      ],
+      "selection": {
+        "skill": "sim/ex00185-desktop-pour-round5",
+        "version": "0.5.0",
+        "reason": "Only registered version"
+      },
+      "related_domains": [
+        "task"
+      ],
+      "domains": [
+        "pour",
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "ex00185-particle-pour-audit",
@@ -3193,7 +5409,23 @@
       ],
       "code": "../skills/sim/ex00185-particle-pour-audit/0.1.0/skill.py",
       "demo": "../skills/sim/ex00185-particle-pour-audit/0.1.0/example.py",
-      "evidence": "../skills/sim/ex00185-particle-pour-audit/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/ex00185-particle-pour-audit/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "count-particles"
+      ],
+      "selection": {
+        "skill": "sim/ex00185-particle-pour-audit",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "related_domains": [
+        "verify"
+      ],
+      "domains": [
+        "pour",
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "isaac-contact-observer",
@@ -3248,7 +5480,19 @@
       "hosts": [],
       "code": "../skills/sim/isaac-contact-observer/0.1.0/skill.py",
       "demo": "../skills/sim/isaac-contact-observer/0.1.0/example.py",
-      "evidence": "../skills/sim/isaac-contact-observer/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/isaac-contact-observer/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "observe-contact"
+      ],
+      "selection": {
+        "skill": "sim/isaac-contact-observer",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "observe"
+      ],
+      "observations": []
     },
     {
       "id": "isaac-depth-image",
@@ -3300,7 +5544,19 @@
       "hosts": [],
       "code": "../skills/sim/isaac-depth-image/0.1.0/skill.py",
       "demo": "../skills/sim/isaac-depth-image/0.1.0/example.py",
-      "evidence": "../skills/sim/isaac-depth-image/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/isaac-depth-image/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "depth-preview"
+      ],
+      "selection": {
+        "skill": "sim/isaac-depth-image",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "observe"
+      ],
+      "observations": []
     },
     {
       "id": "isaac-episode-state-replay",
@@ -3357,7 +5613,19 @@
       "hosts": [],
       "code": "../skills/sim/isaac-episode-state-replay/0.1.0/skill.py",
       "demo": "../skills/sim/isaac-episode-state-replay/0.1.0/example.py",
-      "evidence": "../skills/sim/isaac-episode-state-replay/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/isaac-episode-state-replay/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "replay"
+      ],
+      "selection": {
+        "skill": "sim/isaac-episode-state-replay",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "liquid-observed-pour-sequence",
@@ -3421,7 +5689,23 @@
       "hosts": [],
       "code": "../skills/sim/liquid-observed-pour-sequence/0.1.0/skill.py",
       "demo": "../skills/sim/liquid-observed-pour-sequence/0.1.0/example.py",
-      "evidence": "../skills/sim/liquid-observed-pour-sequence/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/liquid-observed-pour-sequence/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "pour-material"
+      ],
+      "selection": {
+        "skill": "sim/liquid-observed-pour-sequence",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "related_domains": [
+        "task"
+      ],
+      "domains": [
+        "pour",
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "mahjong-bonus-handover",
@@ -3480,7 +5764,19 @@
       "hosts": [],
       "code": "../skills/sim/mahjong-bonus-handover/0.1.0/skill.py",
       "demo": "../skills/sim/mahjong-bonus-handover/0.1.0/example.py",
-      "evidence": "../skills/sim/mahjong-bonus-handover/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/mahjong-bonus-handover/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "handover"
+      ],
+      "selection": {
+        "skill": "sim/mahjong-bonus-handover",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "transfer"
+      ],
+      "observations": []
     },
     {
       "id": "mahjong-bonus-pickup",
@@ -3540,7 +5836,19 @@
       "hosts": [],
       "code": "../skills/sim/mahjong-bonus-pickup/0.1.0/skill.py",
       "demo": "../skills/sim/mahjong-bonus-pickup/0.1.0/example.py",
-      "evidence": "../skills/sim/mahjong-bonus-pickup/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/mahjong-bonus-pickup/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "pick"
+      ],
+      "selection": {
+        "skill": "sim/mahjong-bonus-pickup",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "grasp"
+      ],
+      "observations": []
     },
     {
       "id": "mahjong-bonus-suffix",
@@ -3603,7 +5911,19 @@
       "hosts": [],
       "code": "../skills/sim/mahjong-bonus-suffix/0.1.0/skill.py",
       "demo": "../skills/sim/mahjong-bonus-suffix/0.1.0/example.py",
-      "evidence": "../skills/sim/mahjong-bonus-suffix/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/mahjong-bonus-suffix/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "mahjong"
+      ],
+      "selection": {
+        "skill": "sim/mahjong-bonus-suffix",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "mahjong-place-tile",
@@ -3662,7 +5982,19 @@
       "hosts": [],
       "code": "../skills/sim/mahjong-place-tile/0.1.0/skill.py",
       "demo": "../skills/sim/mahjong-place-tile/0.1.0/example.py",
-      "evidence": "../skills/sim/mahjong-place-tile/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/mahjong-place-tile/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "place-object"
+      ],
+      "selection": {
+        "skill": "sim/mahjong-place-tile",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "place"
+      ],
+      "observations": []
     },
     {
       "id": "mahjong-reveal-targets",
@@ -3719,7 +6051,19 @@
       "hosts": [],
       "code": "../skills/sim/mahjong-reveal-targets/0.1.0/skill.py",
       "demo": "../skills/sim/mahjong-reveal-targets/0.1.0/example.py",
-      "evidence": "../skills/sim/mahjong-reveal-targets/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/mahjong-reveal-targets/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "turn-tile"
+      ],
+      "selection": {
+        "skill": "sim/mahjong-reveal-targets",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "push"
+      ],
+      "observations": []
     },
     {
       "id": "mahjong-target-placement-geometry",
@@ -3773,7 +6117,19 @@
       "hosts": [],
       "code": "../skills/sim/mahjong-target-placement-geometry/0.1.0/skill.py",
       "demo": "../skills/sim/mahjong-target-placement-geometry/0.1.0/example.py",
-      "evidence": "../skills/sim/mahjong-target-placement-geometry/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/mahjong-target-placement-geometry/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "placement-target"
+      ],
+      "selection": {
+        "skill": "sim/mahjong-target-placement-geometry",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "place"
+      ],
+      "observations": []
     },
     {
       "id": "mahjong-topple-tile",
@@ -3829,7 +6185,19 @@
       "hosts": [],
       "code": "../skills/sim/mahjong-topple-tile/0.1.0/skill.py",
       "demo": "../skills/sim/mahjong-topple-tile/0.1.0/example.py",
-      "evidence": "../skills/sim/mahjong-topple-tile/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/mahjong-topple-tile/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "turn-tile"
+      ],
+      "selection": {
+        "skill": "sim/mahjong-topple-tile",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "push"
+      ],
+      "observations": []
     },
     {
       "id": "particle-pour-region-classification",
@@ -3883,7 +6251,19 @@
       "hosts": [],
       "code": "../skills/sim/particle-pour-region-classification/0.1.0/skill.py",
       "demo": "../skills/sim/particle-pour-region-classification/0.1.0/example.py",
-      "evidence": "../skills/sim/particle-pour-region-classification/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/particle-pour-region-classification/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "count-particles"
+      ],
+      "selection": {
+        "skill": "sim/particle-pour-region-classification",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "pour"
+      ],
+      "observations": []
     },
     {
       "id": "robodojo-bottles",
@@ -3931,7 +6311,23 @@
       "hosts": [],
       "code": "../skills/sim/robodojo-bottles/0.1.0/skill.py",
       "demo": "../skills/sim/robodojo-bottles/0.1.0/example.py",
-      "evidence": "../skills/sim/robodojo-bottles/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/robodojo-bottles/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "carry"
+      ],
+      "selection": {
+        "skill": "sim/robodojo-bottles",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "related_domains": [
+        "task"
+      ],
+      "domains": [
+        "task",
+        "transfer"
+      ],
+      "observations": []
     },
     {
       "id": "robodojo-bowls",
@@ -3979,7 +6375,19 @@
       "hosts": [],
       "code": "../skills/sim/robodojo-bowls/0.1.0/skill.py",
       "demo": "../skills/sim/robodojo-bowls/0.1.0/example.py",
-      "evidence": "../skills/sim/robodojo-bowls/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/robodojo-bowls/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "stack-bowls"
+      ],
+      "selection": {
+        "skill": "sim/robodojo-bowls",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "robodojo-egg",
@@ -4036,7 +6444,23 @@
       "hosts": [],
       "code": "../skills/sim/robodojo-egg/0.1.0/skill.py",
       "demo": "../skills/sim/robodojo-egg/0.1.0/example.py",
-      "evidence": "../skills/sim/robodojo-egg/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/robodojo-egg/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "placement-target"
+      ],
+      "selection": {
+        "skill": "sim/robodojo-egg",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "related_domains": [
+        "task"
+      ],
+      "domains": [
+        "place",
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "robodojo-fold",
@@ -4085,7 +6509,19 @@
       "hosts": [],
       "code": "../skills/sim/robodojo-fold/0.1.0/skill.py",
       "demo": "../skills/sim/robodojo-fold/0.1.0/example.py",
-      "evidence": "../skills/sim/robodojo-fold/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/robodojo-fold/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "fold"
+      ],
+      "selection": {
+        "skill": "sim/robodojo-fold",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "robodojo-liquid",
@@ -4134,7 +6570,23 @@
       "hosts": [],
       "code": "../skills/sim/robodojo-liquid/0.1.0/skill.py",
       "demo": "../skills/sim/robodojo-liquid/0.1.0/example.py",
-      "evidence": "../skills/sim/robodojo-liquid/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/robodojo-liquid/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "pour-material"
+      ],
+      "selection": {
+        "skill": "sim/robodojo-liquid",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "related_domains": [
+        "task"
+      ],
+      "domains": [
+        "pour",
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "robodojo-mahjong",
@@ -4180,7 +6632,19 @@
       "hosts": [],
       "code": "../skills/sim/robodojo-mahjong/0.1.0/skill.py",
       "demo": "../skills/sim/robodojo-mahjong/0.1.0/example.py",
-      "evidence": "../skills/sim/robodojo-mahjong/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/robodojo-mahjong/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "mahjong"
+      ],
+      "selection": {
+        "skill": "sim/robodojo-mahjong",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "robodojo-toast",
@@ -4226,7 +6690,19 @@
       "hosts": [],
       "code": "../skills/sim/robodojo-toast/0.1.0/skill.py",
       "demo": "../skills/sim/robodojo-toast/0.1.0/example.py",
-      "evidence": "../skills/sim/robodojo-toast/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/robodojo-toast/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "toast"
+      ],
+      "selection": {
+        "skill": "sim/robodojo-toast",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "robodojo-tower",
@@ -4275,7 +6751,19 @@
       "hosts": [],
       "code": "../skills/sim/robodojo-tower/0.1.0/skill.py",
       "demo": "../skills/sim/robodojo-tower/0.1.0/example.py",
-      "evidence": "../skills/sim/robodojo-tower/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/robodojo-tower/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "build-tower"
+      ],
+      "selection": {
+        "skill": "sim/robodojo-tower",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "sim-arm-ready",
@@ -4331,7 +6819,19 @@
       "hosts": [],
       "code": "../skills/sim/sim-arm-ready/0.1.0/skill.py",
       "demo": "../skills/sim/sim-arm-ready/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-arm-ready/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-arm-ready/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "ready"
+      ],
+      "selection": {
+        "skill": "sim/sim-arm-ready",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion"
+      ],
+      "observations": []
     },
     {
       "id": "sim-bimanual-handover",
@@ -4389,7 +6889,19 @@
       "hosts": [],
       "code": "../skills/sim/sim-bimanual-handover/0.1.0/skill.py",
       "demo": "../skills/sim/sim-bimanual-handover/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-bimanual-handover/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-bimanual-handover/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "handover"
+      ],
+      "selection": {
+        "skill": "sim/sim-bimanual-handover",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "transfer"
+      ],
+      "observations": []
     },
     {
       "id": "sim-braced-drawer",
@@ -4447,7 +6959,19 @@
       "hosts": [],
       "code": "../skills/sim/sim-braced-drawer/0.1.0/skill.py",
       "demo": "../skills/sim/sim-braced-drawer/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-braced-drawer/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-braced-drawer/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "drawer"
+      ],
+      "selection": {
+        "skill": "sim/sim-braced-drawer",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "push"
+      ],
+      "observations": []
     },
     {
       "id": "sim-close-gripper",
@@ -4503,7 +7027,19 @@
       "hosts": [],
       "code": "../skills/sim/sim-close-gripper/0.1.0/skill.py",
       "demo": "../skills/sim/sim-close-gripper/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-close-gripper/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-close-gripper/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "close-gripper"
+      ],
+      "selection": {
+        "skill": "sim/sim-close-gripper",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "grasp"
+      ],
+      "observations": []
     },
     {
       "id": "sim-grasp-geometric",
@@ -4562,7 +7098,19 @@
       "hosts": [],
       "code": "../skills/sim/sim-grasp-geometric/0.1.0/skill.py",
       "demo": "../skills/sim/sim-grasp-geometric/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-grasp-geometric/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-grasp-geometric/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "grasp-object"
+      ],
+      "selection": {
+        "skill": "sim/sim-grasp-geometric",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "grasp"
+      ],
+      "observations": []
     },
     {
       "id": "sim-make-room",
@@ -4620,7 +7168,19 @@
       "hosts": [],
       "code": "../skills/sim/sim-make-room/0.1.0/skill.py",
       "demo": "../skills/sim/sim-make-room/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-make-room/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-make-room/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "make-room"
+      ],
+      "selection": {
+        "skill": "sim/sim-make-room",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion"
+      ],
+      "observations": []
     },
     {
       "id": "sim-open-gripper",
@@ -4676,7 +7236,19 @@
       "hosts": [],
       "code": "../skills/sim/sim-open-gripper/0.1.0/skill.py",
       "demo": "../skills/sim/sim-open-gripper/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-open-gripper/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-open-gripper/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "open-gripper"
+      ],
+      "selection": {
+        "skill": "sim/sim-open-gripper",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "grasp"
+      ],
+      "observations": []
     },
     {
       "id": "sim-pick-with-lift",
@@ -4735,7 +7307,19 @@
       "hosts": [],
       "code": "../skills/sim/sim-pick-with-lift/0.1.0/skill.py",
       "demo": "../skills/sim/sim-pick-with-lift/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-pick-with-lift/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-pick-with-lift/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "pick"
+      ],
+      "selection": {
+        "skill": "sim/sim-pick-with-lift",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "grasp"
+      ],
+      "observations": []
     },
     {
       "id": "sim-place-held-in-region",
@@ -4793,7 +7377,19 @@
       "hosts": [],
       "code": "../skills/sim/sim-place-held-in-region/0.1.0/skill.py",
       "demo": "../skills/sim/sim-place-held-in-region/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-place-held-in-region/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-place-held-in-region/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "place-object"
+      ],
+      "selection": {
+        "skill": "sim/sim-place-held-in-region",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "place"
+      ],
+      "observations": []
     },
     {
       "id": "sim-push-object",
@@ -4852,7 +7448,19 @@
       "hosts": [],
       "code": "../skills/sim/sim-push-object/0.1.0/skill.py",
       "demo": "../skills/sim/sim-push-object/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-push-object/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-push-object/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "push-object"
+      ],
+      "selection": {
+        "skill": "sim/sim-push-object",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "push"
+      ],
+      "observations": []
     },
     {
       "id": "sim-release-retreat",
@@ -4909,7 +7517,21 @@
       "hosts": [],
       "code": "../skills/sim/sim-release-retreat/0.1.0/skill.py",
       "demo": "../skills/sim/sim-release-retreat/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-release-retreat/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-release-retreat/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "retreat",
+        "release"
+      ],
+      "selection": {
+        "skill": "sim/sim-release-retreat",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion",
+        "place"
+      ],
+      "observations": []
     },
     {
       "id": "sim-slide-to-table-edge",
@@ -4967,7 +7589,19 @@
       "hosts": [],
       "code": "../skills/sim/sim-slide-to-table-edge/0.1.0/skill.py",
       "demo": "../skills/sim/sim-slide-to-table-edge/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-slide-to-table-edge/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-slide-to-table-edge/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "slide"
+      ],
+      "selection": {
+        "skill": "sim/sim-slide-to-table-edge",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "push"
+      ],
+      "observations": []
     },
     {
       "id": "sim-tcp-world-displacement",
@@ -5024,7 +7658,19 @@
       "hosts": [],
       "code": "../skills/sim/sim-tcp-world-displacement/0.1.0/skill.py",
       "demo": "../skills/sim/sim-tcp-world-displacement/0.1.0/example.py",
-      "evidence": "../skills/sim/sim-tcp-world-displacement/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/sim-tcp-world-displacement/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "displace"
+      ],
+      "selection": {
+        "skill": "sim/sim-tcp-world-displacement",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion"
+      ],
+      "observations": []
     },
     {
       "id": "toast-screened-start-check",
@@ -5077,7 +7723,19 @@
       "hosts": [],
       "code": "../skills/sim/toast-screened-start-check/0.1.0/skill.py",
       "demo": "../skills/sim/toast-screened-start-check/0.1.0/example.py",
-      "evidence": "../skills/sim/toast-screened-start-check/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/toast-screened-start-check/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "resume-check"
+      ],
+      "selection": {
+        "skill": "sim/toast-screened-start-check",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "toast-screened-trajectory-replay",
@@ -5134,7 +7792,19 @@
       "hosts": [],
       "code": "../skills/sim/toast-screened-trajectory-replay/0.1.0/skill.py",
       "demo": "../skills/sim/toast-screened-trajectory-replay/0.1.0/example.py",
-      "evidence": "../skills/sim/toast-screened-trajectory-replay/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/toast-screened-trajectory-replay/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "replay"
+      ],
+      "selection": {
+        "skill": "sim/toast-screened-trajectory-replay",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "tower-carry-held-object",
@@ -5194,7 +7864,19 @@
       "hosts": [],
       "code": "../skills/sim/tower-carry-held-object/0.1.0/skill.py",
       "demo": "../skills/sim/tower-carry-held-object/0.1.0/example.py",
-      "evidence": "../skills/sim/tower-carry-held-object/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/tower-carry-held-object/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "carry"
+      ],
+      "selection": {
+        "skill": "sim/tower-carry-held-object",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "transfer"
+      ],
+      "observations": []
     },
     {
       "id": "tower-continuous-ik-choice",
@@ -5248,7 +7930,19 @@
       "hosts": [],
       "code": "../skills/sim/tower-continuous-ik-choice/0.1.0/skill.py",
       "demo": "../skills/sim/tower-continuous-ik-choice/0.1.0/example.py",
-      "evidence": "../skills/sim/tower-continuous-ik-choice/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/tower-continuous-ik-choice/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "choose-ik"
+      ],
+      "selection": {
+        "skill": "sim/tower-continuous-ik-choice",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion"
+      ],
+      "observations": []
     },
     {
       "id": "tower-entry-classification",
@@ -5303,7 +7997,19 @@
       "hosts": [],
       "code": "../skills/sim/tower-entry-classification/0.1.0/skill.py",
       "demo": "../skills/sim/tower-entry-classification/0.1.0/example.py",
-      "evidence": "../skills/sim/tower-entry-classification/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/tower-entry-classification/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "resume-check"
+      ],
+      "selection": {
+        "skill": "sim/tower-entry-classification",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "tower-feedback-target",
@@ -5358,7 +8064,19 @@
       "hosts": [],
       "code": "../skills/sim/tower-feedback-target/0.1.0/skill.py",
       "demo": "../skills/sim/tower-feedback-target/0.1.0/example.py",
-      "evidence": "../skills/sim/tower-feedback-target/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/tower-feedback-target/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "feedback"
+      ],
+      "selection": {
+        "skill": "sim/tower-feedback-target",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion"
+      ],
+      "observations": []
     },
     {
       "id": "tower-pick-place-block",
@@ -5417,7 +8135,23 @@
       "hosts": [],
       "code": "../skills/sim/tower-pick-place-block/0.1.0/skill.py",
       "demo": "../skills/sim/tower-pick-place-block/0.1.0/example.py",
-      "evidence": "../skills/sim/tower-pick-place-block/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/tower-pick-place-block/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "place-object"
+      ],
+      "selection": {
+        "skill": "sim/tower-pick-place-block",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "related_domains": [
+        "grasp"
+      ],
+      "domains": [
+        "grasp",
+        "place"
+      ],
+      "observations": []
     },
     {
       "id": "tower-place-board-bimanual",
@@ -5476,7 +8210,19 @@
       "hosts": [],
       "code": "../skills/sim/tower-place-board-bimanual/0.1.0/skill.py",
       "demo": "../skills/sim/tower-place-board-bimanual/0.1.0/example.py",
-      "evidence": "../skills/sim/tower-place-board-bimanual/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/tower-place-board-bimanual/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "place-object"
+      ],
+      "selection": {
+        "skill": "sim/tower-place-board-bimanual",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "place"
+      ],
+      "observations": []
     },
     {
       "id": "tower-release-stability",
@@ -5530,7 +8276,23 @@
       "hosts": [],
       "code": "../skills/sim/tower-release-stability/0.1.0/skill.py",
       "demo": "../skills/sim/tower-release-stability/0.1.0/example.py",
-      "evidence": "../skills/sim/tower-release-stability/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/tower-release-stability/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "stability"
+      ],
+      "selection": {
+        "skill": "sim/tower-release-stability",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "related_domains": [
+        "place"
+      ],
+      "domains": [
+        "place",
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "tower-runtime-support-release",
@@ -5590,7 +8352,19 @@
       "hosts": [],
       "code": "../skills/sim/tower-runtime-support-release/0.1.0/skill.py",
       "demo": "../skills/sim/tower-runtime-support-release/0.1.0/example.py",
-      "evidence": "../skills/sim/tower-runtime-support-release/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/tower-runtime-support-release/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "release"
+      ],
+      "selection": {
+        "skill": "sim/tower-runtime-support-release",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "place"
+      ],
+      "observations": []
     },
     {
       "id": "tower-structure-strategy",
@@ -5652,7 +8426,19 @@
       "hosts": [],
       "code": "../skills/sim/tower-structure-strategy/0.1.0/skill.py",
       "demo": "../skills/sim/tower-structure-strategy/0.1.0/example.py",
-      "evidence": "../skills/sim/tower-structure-strategy/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/tower-structure-strategy/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "build-tower"
+      ],
+      "selection": {
+        "skill": "sim/tower-structure-strategy",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "task"
+      ],
+      "observations": []
     },
     {
       "id": "tower-support-contact",
@@ -5707,7 +8493,19 @@
       "hosts": [],
       "code": "../skills/sim/tower-support-contact/0.1.0/skill.py",
       "demo": "../skills/sim/tower-support-contact/0.1.0/example.py",
-      "evidence": "../skills/sim/tower-support-contact/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/tower-support-contact/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "support-check"
+      ],
+      "selection": {
+        "skill": "sim/tower-support-contact",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "verify"
+      ],
+      "observations": []
     },
     {
       "id": "tower-withdraw-after-release",
@@ -5766,7 +8564,19 @@
       "hosts": [],
       "code": "../skills/sim/tower-withdraw-after-release/0.1.0/skill.py",
       "demo": "../skills/sim/tower-withdraw-after-release/0.1.0/example.py",
-      "evidence": "../skills/sim/tower-withdraw-after-release/0.1.0/evidence/validation.json"
+      "evidence": "../skills/sim/tower-withdraw-after-release/0.1.0/evidence/validation.json",
+      "capabilities": [
+        "retreat"
+      ],
+      "selection": {
+        "skill": "sim/tower-withdraw-after-release",
+        "version": "0.1.0",
+        "reason": "Only registered version"
+      },
+      "domains": [
+        "motion"
+      ],
+      "observations": []
     }
   ],
   "scenes": [
@@ -5858,6 +8668,27 @@
   ],
   "experience": [
     {
+      "id": "ex001-tabletop-transfer",
+      "status": "partial",
+      "title": "EX001 tabletop policy transfer",
+      "title_zh": "EX001 桌面策略从仿真到真机",
+      "license": "CC-BY-NC-4.0",
+      "skills": [
+        "shared/ex001-orange-bottle-push@0.1.0",
+        "shared/ex001-pink-cup-transfer@0.1.0",
+        "shared/ex001-plush-carrot-transfer@0.1.0",
+        "shared/ex001-transfer@0.1.0",
+        "sim/ex001-tabletop@0.1.0",
+        "real/ex001-tabletop@0.1.0"
+      ],
+      "scenes": [
+        "ex00185-desktop-workbench"
+      ],
+      "evidence": "../../skills/real/ex001-tabletop/0.1.0/evidence/validation.json",
+      "entry": "../experience/real2sim/ex001-tabletop-transfer.md",
+      "entry_en": "../experience/real2sim/ex001-tabletop-transfer.en.md"
+    },
+    {
       "id": "ex001-tower-archive-replay",
       "status": "partial",
       "title": "EX001 65 archived tower replay",
@@ -5878,23 +8709,42 @@
     "sim": {
       "L0": 4,
       "L1": 22,
-      "L2": 20,
+      "L2": 21,
       "L3": 8,
       "L4": 0
     },
     "real": {
       "L0": 10,
       "L1": 7,
-      "L2": 4,
+      "L2": 5,
       "L3": 1,
       "L4": 0
     },
     "shared": {
       "L0": 9,
       "L1": 7,
-      "L2": 0,
-      "L3": 0,
+      "L2": 1,
+      "L3": 3,
       "L4": 0
     }
+  },
+  "full_source_archive": {
+    "raw_files": 728,
+    "unique_assets": 684,
+    "duplicate_file_count": 44,
+    "source_snapshot": 724,
+    "redacted_for_publication": 178,
+    "local_only": 4,
+    "source_formats": {
+      ".py": 724,
+      ".md": 4
+    },
+    "direct_source_links": 149,
+    "publication": {
+      "source-snapshot": 546,
+      "parameterize-site-config": 178,
+      "local-original": 4
+    },
+    "index": "source-assets.json"
   }
 }

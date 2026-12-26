@@ -23,6 +23,7 @@
     "postconditions": {"type": "array"},
     "source": {"type": "object"},
     "evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "capabilities": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"type":"string"}},
     "arm_count": {"enum": [null, 1, 2]},
     "recommended": {"type": "boolean"}
   },

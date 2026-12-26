@@ -1,0 +1,66 @@
+id: grasp
+zh: 抓取与夹持
+en: Grasping and holding
+owner: capsule-maintainers
+source_category: grasp
+actions:
+- id: open-gripper
+  zh: 张爪
+  en: Open gripper
+  aliases: []
+  success_zh: 按给定开度执行张开
+  success_en: Apply the requested opening
+  skills:
+  - sim/sim-open-gripper
+- id: close-gripper
+  zh: 闭爪
+  en: Close gripper
+  aliases:
+  - 合爪
+  success_zh: 完成闭合指令
+  success_en: Complete the close command
+  skills:
+  - sim/sim-close-gripper
+- id: grip-check
+  zh: 检查夹持
+  en: Inspect grip
+  aliases: []
+  success_zh: 检查开度漂移或夹持反馈
+  success_en: Check aperture drift or grasp feedback
+  skills:
+  - real/ex00165-gripper-feedback
+  - shared/tower-grip-aperture-check
+- id: pregrasp
+  zh: 预抓定位
+  en: Prepare grasp
+  aliases: []
+  success_zh: 给出可用边缘或候选姿态
+  success_en: Return edges or a candidate pose
+  skills:
+  - shared/parallel-grasp-edge-measure
+  - sim/bowls-pregrasp-geometry
+- id: grasp-object
+  zh: 抓取
+  en: Grasp object
+  aliases:
+  - 抓住
+  - 夹取
+  - grasp
+  success_zh: 目标建立有效夹持
+  success_en: Establish a hold on the object
+  skills:
+  - sim/sim-grasp-geometric
+- id: pick
+  zh: 抓起并试抬
+  en: Pick with lift
+  aliases:
+  - 拾取
+  - 抓起来
+  - pick up
+  success_zh: 物体实际离开支撑面且夹持保持
+  success_en: Verify object lift and retention
+  skills:
+  - sim/sim-pick-with-lift
+  - sim/mahjong-bonus-pickup
+related:
+- sim/tower-pick-place-block

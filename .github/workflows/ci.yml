@@ -13,11 +13,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           lfs: true
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt -r requirements-compute.txt
       - run: python -B scripts/check_generated.py
+      - name: Protect releases and list related Skills
+        if: github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && github.event.before != '0000000000000000000000000000000000000000')
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python -B scripts/check_contribution.py "$BASE_SHA"
       - run: python -B scripts/verify_capsule.py
       - run: python -B scripts/check_navigation.py
       - run: python -B -m unittest discover -s tests -v

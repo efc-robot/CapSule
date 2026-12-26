@@ -41,3 +41,7 @@ dependencies 为空时仍需检查说明和源码。静态分析无法完整捕�
 从 [AGENTS.md](../AGENTS.md) 进入 Library，读取 catalog.json 选择推荐版本，或读取 usage-index.json 查全部版本及依赖线索。查看精确版本的说明和证据。需要继续开发时，从 source-assets.json 与用途分类找源码及已有 Skill 关联，准备适配环境并提交新版本和真实验证记录。
 
 目录生成顺序为 python scripts/build_library.py、python scripts/build_source_categories.py、python scripts/build_usage_index.py。之后运行 python -B scripts/check_generated.py、python -B scripts/verify_capsule.py 与 python -B scripts/check_navigation.py。版本升级和协作要求见 [贡献规范](../CONTRIBUTING.md)。
+
+## 注册表与命令行
+
+按别名搜索、检查精确版本和依赖，并登记本体、场景变体和验证结果。[v0.2 注册指南](../docs/REGISTRY.md)

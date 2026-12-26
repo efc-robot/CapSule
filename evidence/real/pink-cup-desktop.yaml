@@ -1,0 +1,12 @@
+id: pink-cup-desktop
+scope: field-observation
+result: stopped
+skill: shared/ex001-pink-cup-transfer@0.1.0
+variant: pink-cup-desktop@1.0.0
+embodiment: ex001-dual-g@1.0.0
+criteria: Object released and supported at +65 mm in task Y
+zh: 画面超时保护在运动前停止，搬运待验证。
+en: Stale video stopped the trial before motion. Transfer untested.
+intervention: Supervised field observation, different execution context from the published plan
+artifact: experience/real2sim/ex001-tabletop-transfer.md
+source_sha256: 37c9e2e2e3664bfb158839d17fd01c0b2bc625c733b69ed1b0298e28711822ef

@@ -1,0 +1,45 @@
+id: transfer
+zh: 搬运与交接
+en: Transport and handover
+owner: capsule-maintainers
+source_category: motion
+actions:
+- id: order-transfer
+  zh: 搬运排序
+  en: Order transfers
+  aliases: []
+  success_zh: 返回目标移运顺序
+  success_en: Return an ordered target list
+  skills:
+  - sim/bowls-transfer-order
+- id: carry
+  zh: 持物搬运
+  en: Carry held object
+  aliases:
+  - 搬移
+  - transport
+  success_zh: 保持夹持到达目标区
+  success_en: Reach destination while holding
+  skills:
+  - sim/tower-carry-held-object
+  - sim/robodojo-bottles
+- id: handover
+  zh: 双臂交接
+  en: Bimanual handover
+  aliases:
+  - 递交
+  - hand off
+  success_zh: 接收臂稳定持物
+  success_en: Receiving arm holds the object
+  skills:
+  - sim/sim-bimanual-handover
+  - sim/mahjong-bonus-handover
+- id: plan-transfer
+  zh: 生成抓放计划
+  en: Plan a transfer
+  aliases:
+  - 搬运计划
+  - pick and place plan
+  success_zh: 返回含目标和顺序的抓放计划
+  success_en: Return ordered stages and target displacement
+  skills: []

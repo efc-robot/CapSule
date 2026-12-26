@@ -1,4 +1,5 @@
 id: example-skill
+capabilities: [grasp-object]
 version: 1.0.0
 level: L1
 environment: sim
@@ -12,10 +13,10 @@ postconditions: []
 dependencies: []
 coverage:
   verified: []
-  untested: []
-strengths: []
-limitations: []
-evidence: []
+  untested: [Target environment]
+strengths: [Describe the supported method]
+limitations: [Describe the setup and limits]
+evidence: [evidence/validation.json]
 source:
   origin: ""
   source_commit: null

@@ -1,0 +1,50 @@
+id: observe
+zh: 感知与观测
+en: Perception and observation
+owner: capsule-maintainers
+source_category: perception
+actions:
+- id: snapshot
+  zh: 同步观测
+  en: Capture observation
+  aliases:
+  - 取图
+  - RGB-D
+  success_zh: 取得带时间信息的观测
+  success_en: Return a timestamped observation
+  skills:
+  - real/ex00165-readback-observe
+  - real/ex00165-sdk-rgbd
+  - real/ex00185-desktop-scan-toolkit
+- id: depth-preview
+  zh: 深度预览
+  en: Render depth
+  aliases: []
+  success_zh: 输出深度预览图
+  success_en: Produce a depth image
+  skills:
+  - sim/isaac-depth-image
+- id: measure-edges
+  zh: 边缘测量
+  en: Measure edges
+  aliases: []
+  success_zh: 返回夹持边缘对
+  success_en: Locate both grip edges
+  skills:
+  - shared/parallel-grasp-edge-measure
+- id: fuse-wrist
+  zh: 腕部融合
+  en: Fuse wrist readings
+  aliases: []
+  success_zh: 报告测量及分歧
+  success_en: Report measurement and disagreement
+  skills:
+  - shared/wrist-servo-reading-fusion
+- id: observe-contact
+  zh: 观测接触
+  en: Observe contact
+  aliases: []
+  success_zh: 汇总接触冲量
+  success_en: Summarize contact impulses
+  skills:
+  - sim/isaac-contact-observer

@@ -1,0 +1,85 @@
+id: motion
+zh: 运动与规划
+en: Motion and planning
+owner: capsule-maintainers
+source_category: motion
+actions:
+- id: choose-ik
+  zh: 关节解选择
+  en: Select joint solution
+  aliases: []
+  success_zh: 选取合法连续关节值
+  success_en: Select a legal continuous solution
+  skills:
+  - shared/joint-angle-legal-representative
+  - sim/tower-continuous-ik-choice
+- id: plan-path
+  zh: 轨迹规划
+  en: Plan trajectory
+  aliases: []
+  success_zh: 返回符合约束的轨迹候选
+  success_en: Return a constrained candidate trajectory
+  skills:
+  - shared/trajectory-rrt-parameterize
+  - sim/ex00165-kinematics-planning
+- id: ready
+  zh: 回准备位
+  en: Return to ready pose
+  aliases: []
+  success_zh: 空闲臂达到准备姿态
+  success_en: Idle arm reaches ready pose
+  skills:
+  - sim/sim-arm-ready
+- id: approach
+  zh: 接近目标
+  en: Approach target
+  aliases: []
+  success_zh: 检查连续接近路径及回执
+  success_en: Review approach path and receipt
+  skills:
+  - real/ex00185-reviewed-approach
+- id: displace
+  zh: 末端位移
+  en: Move tool
+  aliases:
+  - 移动
+  - move
+  success_zh: 核对请求位移的完成比例
+  success_en: Report displacement fraction
+  skills:
+  - sim/sim-tcp-world-displacement
+- id: make-room
+  zh: 调整空间
+  en: Make room
+  aliases: []
+  success_zh: 目标可达空间满足约束
+  success_en: Meet clearance requirements
+  skills:
+  - sim/sim-make-room
+- id: retreat
+  zh: 撤离
+  en: Withdraw
+  aliases: []
+  success_zh: 离开受保护区域
+  success_en: Clear the protected region
+  skills:
+  - sim/tower-withdraw-after-release
+  - sim/sim-release-retreat
+- id: feedback
+  zh: 反馈控制
+  en: Update feedback
+  aliases: []
+  success_zh: 输出下一受限目标或阶段
+  success_en: Return the next bounded target or phase
+  skills:
+  - shared/ex001-paired-feedback-phase
+  - sim/tower-feedback-target
+  - real/ex00165-vendor-control-motion
+- id: review-motion
+  zh: 动作审核
+  en: Review motion
+  aliases: []
+  success_zh: 按独立证据接受或拒绝
+  success_en: Accept or veto using independent evidence
+  skills:
+  - real/ex00165-motion-guard

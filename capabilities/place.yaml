@@ -1,0 +1,39 @@
+id: place
+zh: 放置与插入
+en: Placement and insertion
+owner: capsule-maintainers
+source_category: grasp
+actions:
+- id: placement-target
+  zh: 放置定位
+  en: Compute placement
+  aliases: []
+  success_zh: 返回放置目标几何
+  success_en: Return placement geometry
+  skills:
+  - sim/mahjong-target-placement-geometry
+  - sim/robodojo-egg
+- id: place-object
+  zh: 放置物体
+  en: Place object
+  aliases: []
+  success_zh: 在目标区域稳定释放
+  success_en: Release stably in the target region
+  skills:
+  - sim/mahjong-place-tile
+  - sim/sim-place-held-in-region
+  - sim/tower-pick-place-block
+  - sim/tower-place-board-bimanual
+- id: release
+  zh: 释放持物
+  en: Release object
+  aliases: []
+  success_zh: 确认支撑条件后解除夹持
+  success_en: Release after checking support
+  skills:
+  - sim/tower-runtime-support-release
+  - sim/sim-release-retreat
+related:
+- real/ex00185-offline-visual-servo-assessment
+- real/ex00185-pen-label-error
+- sim/tower-release-stability

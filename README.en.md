@@ -12,6 +12,18 @@
 
 CapSule expresses robot policies as executable scripts. Researchers provide the task goal, setup, success criteria, and a demonstration when helpful. An AI agent finds existing Skills and composes actions such as observation, grasping, and alignment into a task script. Skills, scenes, and lessons backed by simulation or hardware evidence return to the Library for reuse.
 
+## v0.2 · Find a reusable action
+
+Start with the outcome. Closing the fingers, holding an object, and lifting it clear of the table have separate criteria. Compare the execution environment, robot configuration, scene and evidence before pinning a version. [Action registry](library/capabilities.en.md) · [Robot configurations and evidence](docs/REGISTRY.en.md)
+
+| Goal | Read-only command from the repository root |
+| --- | --- |
+| Find candidates by alias | `python capsule.py search "pick up" --env sim` |
+| Trace a plan to its shared steps and owner interfaces | `python capsule.py tree real/ex001-tabletop` |
+| Check setup requirements | `python capsule.py doctor real/ex001-tabletop` |
+
+**EX001 tabletop example.** The pink cup and plush carrot share a transfer plan. Related field records cover an in-place lift and return of the carrot and a camera timeout before moving the cup. Both lateral transfers await hardware verification. [Plans and field observations](experience/real2sim/ex001-tabletop-transfer.en.md)
+
 ## Two development paths in practice
 
 | Case | Development path | Observed result |

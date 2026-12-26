@@ -11,6 +11,11 @@ import sys
 import yaml
 from jsonschema import Draft202012Validator
 
+if __package__:
+    from .build_library import public_label
+else:
+    from build_library import public_label
+
 ROOT = Path(__file__).resolve().parents[1]
 ENVIRONMENTS = {'sim', 'real', 'shared'}
 SCHEMA = json.loads((ROOT / 'templates/skill.schema.json').read_text(encoding='utf-8'))
@@ -108,7 +113,24 @@ def verify_scene_hashes(root):
 
 def validate_dependencies(manifests):
     errors = []
+    visiting = set()
+    visited = set()
+
+    def visit(key):
+        if key in visiting:
+            errors.append(f'Circular Skill dependency at {key}')
+            return
+        if key in visited:
+            return
+        visiting.add(key)
+        for dep in manifests[key].get('skill_dependencies', []):
+            if isinstance(dep, str) and dep in manifests:
+                visit(dep)
+        visiting.remove(key)
+        visited.add(key)
+
     for key, doc in manifests.items():
+        visit(key)
         for dep in doc.get('skill_dependencies', []):
             if not isinstance(dep, str) or dep not in manifests:
                 errors.append(f'{key}: missing Skill dependency {dep}')
@@ -188,11 +210,11 @@ def verify_structure(root=ROOT):
                     raise ValueError(f'Catalog {k} points to a different package')
             except (KeyError, ValueError) as exc:
                 errors.append(f'{key}: {exc}')
-    scenes = [yaml.safe_load(p.read_text()) for p in (root / 'scenes').glob('*/*/*/scene.yaml')]
+    scenes = [yaml.safe_load(p.read_text(encoding='utf-8')) for p in (root / 'scenes').glob('*/*/*/scene.yaml')]
     if {(d['id'], d['version']) for d in scenes} != {(d['id'], d['version']) for d in catalog['scenes']}:
         errors.append('Scene catalog differs from manifests')
     for path in (root / 'scenes').glob('*/*/*/scene.yaml'):
-        d=yaml.safe_load(path.read_text())
+        d=yaml.safe_load(path.read_text(encoding='utf-8'))
         for rel in d.get('replay',{}).get('tracks',[]) + d.get('replay',{}).get('track_data',[]):
             try:
                 resolve_file(path.parent,rel,path.parent)
@@ -217,7 +239,7 @@ def verify_structure(root=ROOT):
         errors.append('Experience catalog differs from manifests')
     site=read_json(root/'docs/site/capability-index.json')
     for field in ('skills','scenes','experience'):
-        if [row['id'] for row in site[field]] != [row['id'] for row in catalog[field]]:
+        if [row['id'] for row in site[field]] != [public_label(row['id']) for row in catalog[field]]:
             errors.append(f'Site {field} catalog mismatch')
     try:
         checksums = verify_scene_hashes(root)

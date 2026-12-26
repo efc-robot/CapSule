@@ -1,0 +1,12 @@
+id: plush-carrot-desktop
+version: 1.0.0
+zh: 连体毛绒萝卜桌面场景
+en: Plush carrot on workbench
+base: real/ex00185-desktop-workbench@1.0.0
+embodiment: ex001-dual-g@1.0.0
+objects:
+- plush-carrot
+initial_state: supported on workbench
+goal: in-place lift and return
+calibration: site-required
+frame: task coordinates, confirm alignment at deployment

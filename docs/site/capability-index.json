@@ -1,8 +1,14 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "skills": [
     {
       "id": "ex001-post-home-controller-check",
+      "capabilities": [
+        "home-check"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "real",
       "level": "L1",
       "version": "0.1.0",
@@ -25,7 +31,42 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/post_home_recovery.py"
     },
     {
-      "id": "ex00165-align-worker",
+      "id": "ex001-tabletop",
+      "capabilities": [
+        "tabletop-stage"
+      ],
+      "domains": [
+        "task"
+      ],
+      "environment": "real",
+      "level": "L2",
+      "version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 1,
+      "execution_status": "adapter-required",
+      "nameZh": "EX001 桌面策略单阶段审核执行",
+      "nameEn": "EX001 reviewed tabletop stage",
+      "descZh": "EX001 桌面策略单阶段审核执行",
+      "descEn": "EX001 reviewed tabletop stage",
+      "spec": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex001-tabletop/0.1.0/SKILL.md",
+      "specEn": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex001-tabletop/0.1.0/SKILL.en.md",
+      "manifest": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex001-tabletop/0.1.0/skill.yaml",
+      "code": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex001-tabletop/0.1.0/skill.py",
+      "evidence": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex001-tabletop/0.1.0/evidence/validation.json",
+      "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
+    },
+    {
+      "id": "ex001-align-worker",
+      "capabilities": [
+        "center"
+      ],
+      "domains": [
+        "align"
+      ],
       "environment": "real",
       "level": "L1",
       "version": "0.1.0",
@@ -48,7 +89,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
     },
     {
-      "id": "ex00165-gripper-feedback",
+      "id": "ex001-gripper-feedback",
+      "capabilities": [
+        "grip-check"
+      ],
+      "domains": [
+        "grasp"
+      ],
       "environment": "real",
       "level": "L0",
       "version": "0.1.0",
@@ -71,7 +118,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/paired_feedback_lean.py"
     },
     {
-      "id": "ex00165-motion-guard",
+      "id": "ex001-motion-guard",
+      "capabilities": [
+        "review-motion"
+      ],
+      "domains": [
+        "motion"
+      ],
       "environment": "real",
       "level": "L0",
       "version": "0.1.0",
@@ -94,7 +147,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/sdk65_sol_client.py"
     },
     {
-      "id": "ex00165-observation-clock-check",
+      "id": "ex001-observation-clock-check",
+      "capabilities": [
+        "check-freshness"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "real",
       "level": "L1",
       "version": "0.1.0",
@@ -117,7 +176,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/sdk_observation.py"
     },
     {
-      "id": "ex00165-readback-observe",
+      "id": "ex001-readback-observe",
+      "capabilities": [
+        "snapshot"
+      ],
+      "domains": [
+        "observe"
+      ],
       "environment": "real",
       "level": "L0",
       "version": "0.1.0",
@@ -140,7 +205,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/sdk65_sol_client.py"
     },
     {
-      "id": "ex00165-sdk-read",
+      "id": "ex001-sdk-read",
+      "capabilities": [
+        "read-state"
+      ],
+      "domains": [
+        "runtime"
+      ],
       "environment": "real",
       "level": "L0",
       "version": "0.1.0",
@@ -163,7 +234,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/sdk65_sol_client.py"
     },
     {
-      "id": "ex00165-sdk-release",
+      "id": "ex001-sdk-release",
+      "capabilities": [
+        "release-session"
+      ],
+      "domains": [
+        "runtime"
+      ],
       "environment": "real",
       "level": "L0",
       "version": "0.1.0",
@@ -186,7 +263,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/sdk65_sol_client.py"
     },
     {
-      "id": "ex00165-sdk-result",
+      "id": "ex001-sdk-result",
+      "capabilities": [
+        "receipt"
+      ],
+      "domains": [
+        "runtime"
+      ],
       "environment": "real",
       "level": "L0",
       "version": "0.1.0",
@@ -209,7 +292,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/sdk65_sol_client.py"
     },
     {
-      "id": "ex00165-sdk-rgbd",
+      "id": "ex001-sdk-rgbd",
+      "capabilities": [
+        "snapshot"
+      ],
+      "domains": [
+        "observe"
+      ],
       "environment": "real",
       "level": "L0",
       "version": "0.1.0",
@@ -232,7 +321,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/sdk65_sol_client.py"
     },
     {
-      "id": "ex00165-sdk-run-reviewed",
+      "id": "ex001-sdk-run-reviewed",
+      "capabilities": [
+        "reviewed-command"
+      ],
+      "domains": [
+        "runtime"
+      ],
       "environment": "real",
       "level": "L0",
       "version": "0.1.0",
@@ -255,7 +350,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/sdk65_sol_client.py"
     },
     {
-      "id": "ex00165-sdk-session",
+      "id": "ex001-sdk-session",
+      "capabilities": [
+        "bind-session"
+      ],
+      "domains": [
+        "runtime"
+      ],
       "environment": "real",
       "level": "L0",
       "version": "0.1.0",
@@ -278,7 +379,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/sdk65_sol_client.py"
     },
     {
-      "id": "ex00165-sdk-status",
+      "id": "ex001-sdk-status",
+      "capabilities": [
+        "read-state"
+      ],
+      "domains": [
+        "runtime"
+      ],
       "environment": "real",
       "level": "L0",
       "version": "0.1.0",
@@ -301,7 +408,15 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/sdk65_sol_client.py"
     },
     {
-      "id": "ex00165-vendor-control-motion",
+      "id": "ex001-vendor-control-motion",
+      "capabilities": [
+        "feedback",
+        "reviewed-command"
+      ],
+      "domains": [
+        "motion",
+        "runtime"
+      ],
       "environment": "real",
       "level": "L2",
       "version": "0.2.0",
@@ -312,10 +427,10 @@
       ],
       "arm_count": 2,
       "execution_status": "adapter-required",
-      "nameZh": "EX001 65 经审核的会话管理与运动调用源码，覆盖关节、末端位姿、升降、头部、夹爪、归位、停止与完成条件。",
-      "nameEn": "EX001 65 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions.",
-      "descZh": "EX001 65 经审核的会话管理与运动调用源码，覆盖关节、末端位姿、升降、头部、夹爪、归位、停止与完成条件。",
-      "descEn": "EX001 65 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions.",
+      "nameZh": "EX001 经审核的会话管理与运动调用源码，覆盖关节、末端位姿、升降、头部、夹爪、归位、停止与完成条件。",
+      "nameEn": "EX001 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions.",
+      "descZh": "EX001 经审核的会话管理与运动调用源码，覆盖关节、末端位姿、升降、头部、夹爪、归位、停止与完成条件。",
+      "descEn": "EX001 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions.",
       "spec": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex00165-vendor-control-motion/0.2.0/SKILL.md",
       "specEn": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex00165-vendor-control-motion/0.2.0/SKILL.en.md",
       "manifest": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex00165-vendor-control-motion/0.2.0/skill.yaml",
@@ -324,7 +439,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
     },
     {
-      "id": "ex00165-vendor-sdk-service",
+      "id": "ex001-vendor-sdk-service",
+      "capabilities": [
+        "bind-session"
+      ],
+      "domains": [
+        "runtime"
+      ],
       "environment": "real",
       "level": "L2",
       "version": "0.2.0",
@@ -335,10 +456,10 @@
       ],
       "arm_count": 2,
       "execution_status": "adapter-required",
-      "nameZh": "EX001 65 单所有者 SDK 服务，涵盖分阶段观测、状态回读、夹爪与轨迹反馈和录制。",
-      "nameEn": "EX001 65 single-owner vendor SDK service for staged observation, state readback, gripper and trajectory feedback, and recording.",
-      "descZh": "EX001 65 单所有者 SDK 服务，涵盖分阶段观测、状态回读、夹爪与轨迹反馈和录制。",
-      "descEn": "EX001 65 single-owner vendor SDK service for staged observation, state readback, gripper and trajectory feedback, and recording.",
+      "nameZh": "EX001 单所有者 SDK 服务，涵盖分阶段观测、状态回读、夹爪与轨迹反馈和录制。",
+      "nameEn": "EX001 single-owner vendor SDK service for staged observation, state readback, gripper and trajectory feedback, and recording.",
+      "descZh": "EX001 单所有者 SDK 服务，涵盖分阶段观测、状态回读、夹爪与轨迹反馈和录制。",
+      "descEn": "EX001 single-owner vendor SDK service for staged observation, state readback, gripper and trajectory feedback, and recording.",
       "spec": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex00165-vendor-sdk-service/0.2.0/SKILL.md",
       "specEn": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex00165-vendor-sdk-service/0.2.0/SKILL.en.md",
       "manifest": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex00165-vendor-sdk-service/0.2.0/skill.yaml",
@@ -347,7 +468,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/sdk65_lean.py"
     },
     {
-      "id": "ex00185-desktop-scan-toolkit",
+      "id": "ex001-desktop-scan-toolkit",
+      "capabilities": [
+        "snapshot"
+      ],
+      "domains": [
+        "observe"
+      ],
       "environment": "real",
       "level": "L2",
       "version": "0.2.0",
@@ -358,10 +485,10 @@
       ],
       "arm_count": 2,
       "execution_status": "adapter-required",
-      "nameZh": "EX001 85 桌面扫描与操作源码，覆盖几何、腕部拟合、接近、净空、夹持和观测。",
-      "nameEn": "EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out.",
-      "descZh": "EX001 85 桌面扫描与操作源码，覆盖几何、腕部拟合、接近、净空、夹持和观测。",
-      "descEn": "EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out.",
+      "nameZh": "EX001 桌面扫描与操作源码，覆盖几何、腕部拟合、接近、净空、夹持和观测。",
+      "nameEn": "EX001 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out.",
+      "descZh": "EX001 桌面扫描与操作源码，覆盖几何、腕部拟合、接近、净空、夹持和观测。",
+      "descEn": "EX001 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out.",
       "spec": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex00185-desktop-scan-toolkit/0.2.0/SKILL.md",
       "specEn": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex00185-desktop-scan-toolkit/0.2.0/SKILL.en.md",
       "manifest": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex00185-desktop-scan-toolkit/0.2.0/skill.yaml",
@@ -370,7 +497,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
     },
     {
-      "id": "ex00185-home-check",
+      "id": "ex001-home-check",
+      "capabilities": [
+        "home-check"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "real",
       "level": "L1",
       "version": "0.1.0",
@@ -393,7 +526,14 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/85-real-scan/native_home85.py"
     },
     {
-      "id": "ex00185-offline-visual-servo-assessment",
+      "id": "ex001-offline-visual-servo-assessment",
+      "capabilities": [
+        "image-error"
+      ],
+      "domains": [
+        "align",
+        "place"
+      ],
       "environment": "real",
       "level": "L1",
       "version": "0.1.0",
@@ -416,7 +556,14 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
     },
     {
-      "id": "ex00185-particle-pour-baseline",
+      "id": "ex001-particle-pour-baseline",
+      "capabilities": [
+        "pour-material"
+      ],
+      "domains": [
+        "pour",
+        "task"
+      ],
       "environment": "real",
       "level": "L3",
       "version": "0.1.0",
@@ -427,10 +574,10 @@
       ],
       "arm_count": 2,
       "execution_status": "adapter-required",
-      "nameZh": "EX001 85 真机颗粒倾倒源码，涵盖倾角及逆解检查、下降规划与时间线渲染。",
-      "nameEn": "Real-world EX001 85 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out.",
-      "descZh": "EX001 85 真机颗粒倾倒源码，涵盖倾角及逆解检查、下降规划与时间线渲染。",
-      "descEn": "Real-world EX001 85 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out.",
+      "nameZh": "EX001 真机颗粒倾倒源码，涵盖倾角及逆解检查、下降规划与时间线渲染。",
+      "nameEn": "Real-world EX001 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out.",
+      "descZh": "EX001 真机颗粒倾倒源码，涵盖倾角及逆解检查、下降规划与时间线渲染。",
+      "descEn": "Real-world EX001 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out.",
       "spec": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex00185-particle-pour-baseline/0.1.0/SKILL.md",
       "specEn": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex00185-particle-pour-baseline/0.1.0/SKILL.en.md",
       "manifest": "https://github.com/efc-robot/CapSule/blob/main/skills/real/ex00185-particle-pour-baseline/0.1.0/skill.yaml",
@@ -439,7 +586,14 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
     },
     {
-      "id": "ex00185-pen-label-error",
+      "id": "ex001-pen-label-error",
+      "capabilities": [
+        "image-error"
+      ],
+      "domains": [
+        "align",
+        "place"
+      ],
       "environment": "real",
       "level": "L1",
       "version": "0.1.0",
@@ -462,7 +616,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/85-real-pen/offline_visual_servo85.py"
     },
     {
-      "id": "ex00185-reviewed-approach",
+      "id": "ex001-reviewed-approach",
+      "capabilities": [
+        "approach"
+      ],
+      "domains": [
+        "motion"
+      ],
       "environment": "real",
       "level": "L2",
       "version": "0.1.0",
@@ -485,7 +645,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/85-real-scan/whole85.py"
     },
     {
-      "id": "ex00185-wrist-observation",
+      "id": "ex001-wrist-observation",
+      "capabilities": [
+        "estimate-pose"
+      ],
+      "domains": [
+        "align"
+      ],
       "environment": "real",
       "level": "L1",
       "version": "0.1.0",
@@ -509,6 +675,12 @@
     },
     {
       "id": "ex001-board-relative-height",
+      "capabilities": [
+        "estimate-pose"
+      ],
+      "domains": [
+        "align"
+      ],
       "environment": "shared",
       "level": "L1",
       "version": "0.1.0",
@@ -531,7 +703,42 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/boardheight.py"
     },
     {
+      "id": "ex001-orange-bottle-push",
+      "capabilities": [
+        "plan-push"
+      ],
+      "domains": [
+        "push"
+      ],
+      "environment": "shared",
+      "level": "L3",
+      "version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 1,
+      "execution_status": "adapter-required",
+      "nameZh": "EX001 橙瓶直立沿 −Y 推移 80 mm",
+      "nameEn": "EX001 Push an upright orange bottle 80 mm along −Y",
+      "descZh": "EX001 橙瓶直立沿 −Y 推移 80 mm",
+      "descEn": "EX001 Push an upright orange bottle 80 mm along −Y",
+      "spec": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-orange-bottle-push/0.1.0/SKILL.md",
+      "specEn": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-orange-bottle-push/0.1.0/SKILL.en.md",
+      "manifest": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-orange-bottle-push/0.1.0/skill.yaml",
+      "code": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-orange-bottle-push/0.1.0/skill.py",
+      "evidence": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-orange-bottle-push/0.1.0/evidence/validation.json",
+      "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
+    },
+    {
       "id": "ex001-paired-feedback-phase",
+      "capabilities": [
+        "feedback"
+      ],
+      "domains": [
+        "motion"
+      ],
       "environment": "shared",
       "level": "L0",
       "version": "0.1.0",
@@ -554,7 +761,100 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/65-real/paired_feedback_lean.py"
     },
     {
+      "id": "ex001-pink-cup-transfer",
+      "capabilities": [
+        "plan-transfer"
+      ],
+      "domains": [
+        "transfer"
+      ],
+      "environment": "shared",
+      "level": "L3",
+      "version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 1,
+      "execution_status": "adapter-required",
+      "nameZh": "EX001 粉杯抓起后沿 +Y 移动 65 mm",
+      "nameEn": "EX001 Move a pink cup 65 mm along +Y",
+      "descZh": "EX001 粉杯抓起后沿 +Y 移动 65 mm",
+      "descEn": "EX001 Move a pink cup 65 mm along +Y",
+      "spec": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-pink-cup-transfer/0.1.0/SKILL.md",
+      "specEn": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-pink-cup-transfer/0.1.0/SKILL.en.md",
+      "manifest": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-pink-cup-transfer/0.1.0/skill.yaml",
+      "code": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-pink-cup-transfer/0.1.0/skill.py",
+      "evidence": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-pink-cup-transfer/0.1.0/evidence/validation.json",
+      "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
+    },
+    {
+      "id": "ex001-plush-carrot-transfer",
+      "capabilities": [
+        "plan-transfer"
+      ],
+      "domains": [
+        "transfer"
+      ],
+      "environment": "shared",
+      "level": "L3",
+      "version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 1,
+      "execution_status": "adapter-required",
+      "nameZh": "EX001 毛绒萝卜抓起后沿 +Y 移动 65 mm",
+      "nameEn": "EX001 Move a plush carrot 65 mm along +Y",
+      "descZh": "EX001 毛绒萝卜抓起后沿 +Y 移动 65 mm",
+      "descEn": "EX001 Move a plush carrot 65 mm along +Y",
+      "spec": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-plush-carrot-transfer/0.1.0/SKILL.md",
+      "specEn": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-plush-carrot-transfer/0.1.0/SKILL.en.md",
+      "manifest": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-plush-carrot-transfer/0.1.0/skill.yaml",
+      "code": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-plush-carrot-transfer/0.1.0/skill.py",
+      "evidence": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-plush-carrot-transfer/0.1.0/evidence/validation.json",
+      "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
+    },
+    {
+      "id": "ex001-transfer",
+      "capabilities": [
+        "plan-transfer"
+      ],
+      "domains": [
+        "transfer"
+      ],
+      "environment": "shared",
+      "level": "L2",
+      "version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 1,
+      "execution_status": "adapter-required",
+      "nameZh": "EX001 右臂抓放流程",
+      "nameEn": "EX001 right-arm transfer sequence",
+      "descZh": "EX001 右臂抓放流程",
+      "descEn": "EX001 right-arm transfer sequence",
+      "spec": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-transfer/0.1.0/SKILL.md",
+      "specEn": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-transfer/0.1.0/SKILL.en.md",
+      "manifest": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-transfer/0.1.0/skill.yaml",
+      "code": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-transfer/0.1.0/skill.py",
+      "evidence": "https://github.com/efc-robot/CapSule/blob/main/skills/shared/ex001-transfer/0.1.0/evidence/validation.json",
+      "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
+    },
+    {
       "id": "joint-angle-legal-representative",
+      "capabilities": [
+        "choose-ik"
+      ],
+      "domains": [
+        "motion"
+      ],
       "environment": "shared",
       "level": "L0",
       "version": "0.1.0",
@@ -576,6 +876,12 @@
     },
     {
       "id": "liquid-boundary-readback",
+      "capabilities": [
+        "liquid-check"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "shared",
       "level": "L0",
       "version": "0.1.0",
@@ -597,6 +903,12 @@
     },
     {
       "id": "liquid-state-audit",
+      "capabilities": [
+        "liquid-check"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "shared",
       "level": "L1",
       "version": "0.1.0",
@@ -618,6 +930,14 @@
     },
     {
       "id": "parallel-grasp-edge-measure",
+      "capabilities": [
+        "pregrasp",
+        "measure-edges"
+      ],
+      "domains": [
+        "grasp",
+        "observe"
+      ],
       "environment": "shared",
       "level": "L0",
       "version": "0.1.0",
@@ -639,6 +959,12 @@
     },
     {
       "id": "pixel-error",
+      "capabilities": [
+        "image-error"
+      ],
+      "domains": [
+        "align"
+      ],
       "environment": "shared",
       "level": "L0",
       "version": "1.0.0",
@@ -660,6 +986,12 @@
     },
     {
       "id": "pour-target-geometry",
+      "capabilities": [
+        "pour-target"
+      ],
+      "domains": [
+        "pour"
+      ],
       "environment": "shared",
       "level": "L1",
       "version": "0.1.0",
@@ -681,6 +1013,12 @@
     },
     {
       "id": "ray-pose-estimation",
+      "capabilities": [
+        "estimate-pose"
+      ],
+      "domains": [
+        "align"
+      ],
       "environment": "shared",
       "level": "L0",
       "version": "0.1.0",
@@ -702,6 +1040,12 @@
     },
     {
       "id": "slow-pour-pacing",
+      "capabilities": [
+        "pace-pour"
+      ],
+      "domains": [
+        "pour"
+      ],
       "environment": "shared",
       "level": "L0",
       "version": "0.1.0",
@@ -723,6 +1067,12 @@
     },
     {
       "id": "tower-contact-veto",
+      "capabilities": [
+        "support-check"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "shared",
       "level": "L1",
       "version": "0.1.0",
@@ -744,6 +1094,12 @@
     },
     {
       "id": "tower-evidence-packet-check",
+      "capabilities": [
+        "check-freshness"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "shared",
       "level": "L1",
       "version": "0.1.0",
@@ -765,6 +1121,13 @@
     },
     {
       "id": "tower-grip-aperture-check",
+      "capabilities": [
+        "grip-check"
+      ],
+      "domains": [
+        "grasp",
+        "verify"
+      ],
       "environment": "shared",
       "level": "L1",
       "version": "0.1.0",
@@ -786,6 +1149,12 @@
     },
     {
       "id": "trajectory-rrt-parameterize",
+      "capabilities": [
+        "plan-path"
+      ],
+      "domains": [
+        "motion"
+      ],
       "environment": "shared",
       "level": "L0",
       "version": "0.1.0",
@@ -807,6 +1176,12 @@
     },
     {
       "id": "wrist-servo-decision",
+      "capabilities": [
+        "center"
+      ],
+      "domains": [
+        "align"
+      ],
       "environment": "shared",
       "level": "L1",
       "version": "0.1.0",
@@ -828,6 +1203,12 @@
     },
     {
       "id": "wrist-servo-reading-fusion",
+      "capabilities": [
+        "fuse-wrist"
+      ],
+      "domains": [
+        "observe"
+      ],
       "environment": "shared",
       "level": "L0",
       "version": "0.1.0",
@@ -849,6 +1230,12 @@
     },
     {
       "id": "bowls-pregrasp-geometry",
+      "capabilities": [
+        "pregrasp"
+      ],
+      "domains": [
+        "grasp"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -870,6 +1257,12 @@
     },
     {
       "id": "bowls-table-clearance",
+      "capabilities": [
+        "support-check"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -891,6 +1284,12 @@
     },
     {
       "id": "bowls-transfer-order",
+      "capabilities": [
+        "order-transfer"
+      ],
+      "domains": [
+        "transfer"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -912,6 +1311,12 @@
     },
     {
       "id": "bowls-wall-aligned-frame",
+      "capabilities": [
+        "estimate-pose"
+      ],
+      "domains": [
+        "align"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -932,7 +1337,42 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/rim_frames.py"
     },
     {
+      "id": "ex001-tabletop",
+      "capabilities": [
+        "tabletop-stage"
+      ],
+      "domains": [
+        "task"
+      ],
+      "environment": "sim",
+      "level": "L2",
+      "version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 1,
+      "execution_status": "adapter-required",
+      "nameZh": "EX001 桌面策略仿真调度",
+      "nameEn": "EX001 tabletop simulation dispatch",
+      "descZh": "EX001 桌面策略仿真调度",
+      "descEn": "EX001 tabletop simulation dispatch",
+      "spec": "https://github.com/efc-robot/CapSule/blob/main/skills/sim/ex001-tabletop/0.1.0/SKILL.md",
+      "specEn": "https://github.com/efc-robot/CapSule/blob/main/skills/sim/ex001-tabletop/0.1.0/SKILL.en.md",
+      "manifest": "https://github.com/efc-robot/CapSule/blob/main/skills/sim/ex001-tabletop/0.1.0/skill.yaml",
+      "code": "https://github.com/efc-robot/CapSule/blob/main/skills/sim/ex001-tabletop/0.1.0/skill.py",
+      "evidence": "https://github.com/efc-robot/CapSule/blob/main/skills/sim/ex001-tabletop/0.1.0/evidence/validation.json",
+      "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
+    },
+    {
       "id": "ex001-tower-real2sim-replay",
+      "capabilities": [
+        "replay"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -943,10 +1383,10 @@
       ],
       "arm_count": 2,
       "execution_status": "offline-verified",
-      "nameZh": "从独立版本 Scene 回放 EX001 65 MuJoCo 归档轨迹。",
-      "nameEn": "Replay the archived EX001 65 MuJoCo trajectories from the separately versioned Scene.",
-      "descZh": "从独立版本 Scene 回放 EX001 65 MuJoCo 归档轨迹。",
-      "descEn": "Replay the archived EX001 65 MuJoCo trajectories from the separately versioned Scene.",
+      "nameZh": "从独立版本 Scene 回放 EX001 MuJoCo 归档轨迹。",
+      "nameEn": "Replay the archived EX001 MuJoCo trajectories from the separately versioned Scene.",
+      "descZh": "从独立版本 Scene 回放 EX001 MuJoCo 归档轨迹。",
+      "descEn": "Replay the archived EX001 MuJoCo trajectories from the separately versioned Scene.",
       "spec": "https://github.com/efc-robot/CapSule/blob/main/skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md",
       "specEn": "https://github.com/efc-robot/CapSule/blob/main/skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.en.md",
       "manifest": "https://github.com/efc-robot/CapSule/blob/main/skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.yaml",
@@ -955,7 +1395,13 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
     },
     {
-      "id": "ex00165-kinematics-planning",
+      "id": "ex001-kinematics-planning",
+      "capabilities": [
+        "plan-path"
+      ],
+      "domains": [
+        "motion"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -978,7 +1424,14 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
     },
     {
-      "id": "ex00185-desktop-pour-round5",
+      "id": "ex001-desktop-pour-round5",
+      "capabilities": [
+        "pour-material"
+      ],
+      "domains": [
+        "pour",
+        "task"
+      ],
       "environment": "sim",
       "level": "L3",
       "version": "0.5.0",
@@ -1001,7 +1454,14 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/library/source-assets.md"
     },
     {
-      "id": "ex00185-particle-pour-audit",
+      "id": "ex001-particle-pour-audit",
+      "capabilities": [
+        "count-particles"
+      ],
+      "domains": [
+        "pour",
+        "verify"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1025,6 +1485,12 @@
     },
     {
       "id": "isaac-contact-observer",
+      "capabilities": [
+        "observe-contact"
+      ],
+      "domains": [
+        "observe"
+      ],
       "environment": "sim",
       "level": "L0",
       "version": "0.1.0",
@@ -1046,6 +1512,12 @@
     },
     {
       "id": "isaac-depth-image",
+      "capabilities": [
+        "depth-preview"
+      ],
+      "domains": [
+        "observe"
+      ],
       "environment": "sim",
       "level": "L0",
       "version": "0.1.0",
@@ -1067,6 +1539,12 @@
     },
     {
       "id": "isaac-episode-state-replay",
+      "capabilities": [
+        "replay"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1088,6 +1566,13 @@
     },
     {
       "id": "liquid-observed-pour-sequence",
+      "capabilities": [
+        "pour-material"
+      ],
+      "domains": [
+        "pour",
+        "task"
+      ],
       "environment": "sim",
       "level": "L3",
       "version": "0.1.0",
@@ -1109,6 +1594,12 @@
     },
     {
       "id": "mahjong-bonus-handover",
+      "capabilities": [
+        "handover"
+      ],
+      "domains": [
+        "transfer"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1130,6 +1621,12 @@
     },
     {
       "id": "mahjong-bonus-pickup",
+      "capabilities": [
+        "pick"
+      ],
+      "domains": [
+        "grasp"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1151,6 +1648,12 @@
     },
     {
       "id": "mahjong-bonus-suffix",
+      "capabilities": [
+        "mahjong"
+      ],
+      "domains": [
+        "task"
+      ],
       "environment": "sim",
       "level": "L3",
       "version": "0.1.0",
@@ -1172,6 +1675,12 @@
     },
     {
       "id": "mahjong-place-tile",
+      "capabilities": [
+        "place-object"
+      ],
+      "domains": [
+        "place"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1193,6 +1702,12 @@
     },
     {
       "id": "mahjong-reveal-targets",
+      "capabilities": [
+        "turn-tile"
+      ],
+      "domains": [
+        "push"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1214,6 +1729,12 @@
     },
     {
       "id": "mahjong-target-placement-geometry",
+      "capabilities": [
+        "placement-target"
+      ],
+      "domains": [
+        "place"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1235,6 +1756,12 @@
     },
     {
       "id": "mahjong-topple-tile",
+      "capabilities": [
+        "turn-tile"
+      ],
+      "domains": [
+        "push"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1256,6 +1783,12 @@
     },
     {
       "id": "particle-pour-region-classification",
+      "capabilities": [
+        "count-particles"
+      ],
+      "domains": [
+        "pour"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1277,6 +1810,13 @@
     },
     {
       "id": "robodojo-bottles",
+      "capabilities": [
+        "carry"
+      ],
+      "domains": [
+        "task",
+        "transfer"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1298,6 +1838,12 @@
     },
     {
       "id": "robodojo-bowls",
+      "capabilities": [
+        "stack-bowls"
+      ],
+      "domains": [
+        "task"
+      ],
       "environment": "sim",
       "level": "L3",
       "version": "0.1.0",
@@ -1319,6 +1865,13 @@
     },
     {
       "id": "robodojo-egg",
+      "capabilities": [
+        "placement-target"
+      ],
+      "domains": [
+        "place",
+        "task"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1340,6 +1893,12 @@
     },
     {
       "id": "robodojo-fold",
+      "capabilities": [
+        "fold"
+      ],
+      "domains": [
+        "task"
+      ],
       "environment": "sim",
       "level": "L3",
       "version": "0.1.0",
@@ -1361,6 +1920,13 @@
     },
     {
       "id": "robodojo-liquid",
+      "capabilities": [
+        "pour-material"
+      ],
+      "domains": [
+        "pour",
+        "task"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1382,6 +1948,12 @@
     },
     {
       "id": "robodojo-mahjong",
+      "capabilities": [
+        "mahjong"
+      ],
+      "domains": [
+        "task"
+      ],
       "environment": "sim",
       "level": "L3",
       "version": "0.1.0",
@@ -1403,6 +1975,12 @@
     },
     {
       "id": "robodojo-toast",
+      "capabilities": [
+        "toast"
+      ],
+      "domains": [
+        "task"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1424,6 +2002,12 @@
     },
     {
       "id": "robodojo-tower",
+      "capabilities": [
+        "build-tower"
+      ],
+      "domains": [
+        "task"
+      ],
       "environment": "sim",
       "level": "L3",
       "version": "0.1.0",
@@ -1445,6 +2029,12 @@
     },
     {
       "id": "sim-arm-ready",
+      "capabilities": [
+        "ready"
+      ],
+      "domains": [
+        "motion"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1466,6 +2056,12 @@
     },
     {
       "id": "sim-bimanual-handover",
+      "capabilities": [
+        "handover"
+      ],
+      "domains": [
+        "transfer"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1487,6 +2083,12 @@
     },
     {
       "id": "sim-braced-drawer",
+      "capabilities": [
+        "drawer"
+      ],
+      "domains": [
+        "push"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1508,6 +2110,12 @@
     },
     {
       "id": "sim-close-gripper",
+      "capabilities": [
+        "close-gripper"
+      ],
+      "domains": [
+        "grasp"
+      ],
       "environment": "sim",
       "level": "L0",
       "version": "0.1.0",
@@ -1529,6 +2137,12 @@
     },
     {
       "id": "sim-grasp-geometric",
+      "capabilities": [
+        "grasp-object"
+      ],
+      "domains": [
+        "grasp"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1550,6 +2164,12 @@
     },
     {
       "id": "sim-make-room",
+      "capabilities": [
+        "make-room"
+      ],
+      "domains": [
+        "motion"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1571,6 +2191,12 @@
     },
     {
       "id": "sim-open-gripper",
+      "capabilities": [
+        "open-gripper"
+      ],
+      "domains": [
+        "grasp"
+      ],
       "environment": "sim",
       "level": "L0",
       "version": "0.1.0",
@@ -1592,6 +2218,12 @@
     },
     {
       "id": "sim-pick-with-lift",
+      "capabilities": [
+        "pick"
+      ],
+      "domains": [
+        "grasp"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1613,6 +2245,12 @@
     },
     {
       "id": "sim-place-held-in-region",
+      "capabilities": [
+        "place-object"
+      ],
+      "domains": [
+        "place"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1634,6 +2272,12 @@
     },
     {
       "id": "sim-push-object",
+      "capabilities": [
+        "push-object"
+      ],
+      "domains": [
+        "push"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1655,6 +2299,14 @@
     },
     {
       "id": "sim-release-retreat",
+      "capabilities": [
+        "retreat",
+        "release"
+      ],
+      "domains": [
+        "motion",
+        "place"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1676,6 +2328,12 @@
     },
     {
       "id": "sim-slide-to-table-edge",
+      "capabilities": [
+        "slide"
+      ],
+      "domains": [
+        "push"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1697,6 +2355,12 @@
     },
     {
       "id": "sim-tcp-world-displacement",
+      "capabilities": [
+        "displace"
+      ],
+      "domains": [
+        "motion"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1718,6 +2382,12 @@
     },
     {
       "id": "toast-screened-start-check",
+      "capabilities": [
+        "resume-check"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1739,6 +2409,12 @@
     },
     {
       "id": "toast-screened-trajectory-replay",
+      "capabilities": [
+        "replay"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1760,6 +2436,12 @@
     },
     {
       "id": "tower-carry-held-object",
+      "capabilities": [
+        "carry"
+      ],
+      "domains": [
+        "transfer"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1781,6 +2463,12 @@
     },
     {
       "id": "tower-continuous-ik-choice",
+      "capabilities": [
+        "choose-ik"
+      ],
+      "domains": [
+        "motion"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1802,6 +2490,12 @@
     },
     {
       "id": "tower-entry-classification",
+      "capabilities": [
+        "resume-check"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1823,6 +2517,12 @@
     },
     {
       "id": "tower-feedback-target",
+      "capabilities": [
+        "feedback"
+      ],
+      "domains": [
+        "motion"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1844,6 +2544,13 @@
     },
     {
       "id": "tower-pick-place-block",
+      "capabilities": [
+        "place-object"
+      ],
+      "domains": [
+        "grasp",
+        "place"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1865,6 +2572,12 @@
     },
     {
       "id": "tower-place-board-bimanual",
+      "capabilities": [
+        "place-object"
+      ],
+      "domains": [
+        "place"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1886,6 +2599,13 @@
     },
     {
       "id": "tower-release-stability",
+      "capabilities": [
+        "stability"
+      ],
+      "domains": [
+        "place",
+        "verify"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1907,6 +2627,12 @@
     },
     {
       "id": "tower-runtime-support-release",
+      "capabilities": [
+        "release"
+      ],
+      "domains": [
+        "place"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1928,6 +2654,12 @@
     },
     {
       "id": "tower-structure-strategy",
+      "capabilities": [
+        "build-tower"
+      ],
+      "domains": [
+        "task"
+      ],
       "environment": "sim",
       "level": "L3",
       "version": "0.1.0",
@@ -1949,6 +2681,12 @@
     },
     {
       "id": "tower-support-contact",
+      "capabilities": [
+        "support-check"
+      ],
+      "domains": [
+        "verify"
+      ],
       "environment": "sim",
       "level": "L1",
       "version": "0.1.0",
@@ -1970,6 +2708,12 @@
     },
     {
       "id": "tower-withdraw-after-release",
+      "capabilities": [
+        "retreat"
+      ],
+      "domains": [
+        "motion"
+      ],
       "environment": "sim",
       "level": "L2",
       "version": "0.1.0",
@@ -1990,22 +2734,775 @@
       "archive": "https://github.com/efc-robot/CapSule/blob/main/archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py"
     }
   ],
+  "domains": [
+    {
+      "id": "align",
+      "zh": "定位、标定与对中",
+      "en": "Localization, calibration and alignment",
+      "source_category": "calibration",
+      "actions": [
+        {
+          "id": "estimate-pose",
+          "zh": "估计局部位姿",
+          "en": "Estimate local pose",
+          "aliases": [],
+          "success_zh": "输出指定坐标系中的位置或姿态",
+          "success_en": "Return geometry in a specified frame",
+          "domain": "align"
+        },
+        {
+          "id": "image-error",
+          "zh": "像素误差",
+          "en": "Image offset",
+          "aliases": [
+            "对齐误差",
+            "pixel error"
+          ],
+          "success_zh": "返回目标与参考点偏差",
+          "success_en": "Report target displacement in pixels",
+          "domain": "align"
+        },
+        {
+          "id": "center",
+          "zh": "视觉对中",
+          "en": "Visual alignment",
+          "aliases": [
+            "对正",
+            "对齐",
+            "align target"
+          ],
+          "success_zh": "根据观测返回对中调整或残差",
+          "success_en": "Return correction or residual from observations",
+          "domain": "align"
+        }
+      ],
+      "path": "capabilities/align.yaml"
+    },
+    {
+      "id": "grasp",
+      "zh": "抓取与夹持",
+      "en": "Grasping and holding",
+      "source_category": "grasp",
+      "actions": [
+        {
+          "id": "open-gripper",
+          "zh": "张爪",
+          "en": "Open gripper",
+          "aliases": [],
+          "success_zh": "按给定开度执行张开",
+          "success_en": "Apply the requested opening",
+          "domain": "grasp"
+        },
+        {
+          "id": "close-gripper",
+          "zh": "闭爪",
+          "en": "Close gripper",
+          "aliases": [
+            "合爪"
+          ],
+          "success_zh": "完成闭合指令",
+          "success_en": "Complete the close command",
+          "domain": "grasp"
+        },
+        {
+          "id": "grip-check",
+          "zh": "检查夹持",
+          "en": "Inspect grip",
+          "aliases": [],
+          "success_zh": "检查开度漂移或夹持反馈",
+          "success_en": "Check aperture drift or grasp feedback",
+          "domain": "grasp"
+        },
+        {
+          "id": "pregrasp",
+          "zh": "预抓定位",
+          "en": "Prepare grasp",
+          "aliases": [],
+          "success_zh": "给出可用边缘或候选姿态",
+          "success_en": "Return edges or a candidate pose",
+          "domain": "grasp"
+        },
+        {
+          "id": "grasp-object",
+          "zh": "抓取",
+          "en": "Grasp object",
+          "aliases": [
+            "抓住",
+            "夹取",
+            "grasp"
+          ],
+          "success_zh": "目标建立有效夹持",
+          "success_en": "Establish a hold on the object",
+          "domain": "grasp"
+        },
+        {
+          "id": "pick",
+          "zh": "抓起并试抬",
+          "en": "Pick with lift",
+          "aliases": [
+            "拾取",
+            "抓起来",
+            "pick up"
+          ],
+          "success_zh": "物体实际离开支撑面且夹持保持",
+          "success_en": "Verify object lift and retention",
+          "domain": "grasp"
+        }
+      ],
+      "path": "capabilities/grasp.yaml"
+    },
+    {
+      "id": "motion",
+      "zh": "运动与规划",
+      "en": "Motion and planning",
+      "source_category": "motion",
+      "actions": [
+        {
+          "id": "choose-ik",
+          "zh": "关节解选择",
+          "en": "Select joint solution",
+          "aliases": [],
+          "success_zh": "选取合法连续关节值",
+          "success_en": "Select a legal continuous solution",
+          "domain": "motion"
+        },
+        {
+          "id": "plan-path",
+          "zh": "轨迹规划",
+          "en": "Plan trajectory",
+          "aliases": [],
+          "success_zh": "返回符合约束的轨迹候选",
+          "success_en": "Return a constrained candidate trajectory",
+          "domain": "motion"
+        },
+        {
+          "id": "ready",
+          "zh": "回准备位",
+          "en": "Return to ready pose",
+          "aliases": [],
+          "success_zh": "空闲臂达到准备姿态",
+          "success_en": "Idle arm reaches ready pose",
+          "domain": "motion"
+        },
+        {
+          "id": "approach",
+          "zh": "接近目标",
+          "en": "Approach target",
+          "aliases": [],
+          "success_zh": "检查连续接近路径及回执",
+          "success_en": "Review approach path and receipt",
+          "domain": "motion"
+        },
+        {
+          "id": "displace",
+          "zh": "末端位移",
+          "en": "Move tool",
+          "aliases": [
+            "移动",
+            "move"
+          ],
+          "success_zh": "核对请求位移的完成比例",
+          "success_en": "Report displacement fraction",
+          "domain": "motion"
+        },
+        {
+          "id": "make-room",
+          "zh": "调整空间",
+          "en": "Make room",
+          "aliases": [],
+          "success_zh": "目标可达空间满足约束",
+          "success_en": "Meet clearance requirements",
+          "domain": "motion"
+        },
+        {
+          "id": "retreat",
+          "zh": "撤离",
+          "en": "Withdraw",
+          "aliases": [],
+          "success_zh": "离开受保护区域",
+          "success_en": "Clear the protected region",
+          "domain": "motion"
+        },
+        {
+          "id": "feedback",
+          "zh": "反馈控制",
+          "en": "Update feedback",
+          "aliases": [],
+          "success_zh": "输出下一受限目标或阶段",
+          "success_en": "Return the next bounded target or phase",
+          "domain": "motion"
+        },
+        {
+          "id": "review-motion",
+          "zh": "动作审核",
+          "en": "Review motion",
+          "aliases": [],
+          "success_zh": "按独立证据接受或拒绝",
+          "success_en": "Accept or veto using independent evidence",
+          "domain": "motion"
+        }
+      ],
+      "path": "capabilities/motion.yaml"
+    },
+    {
+      "id": "observe",
+      "zh": "感知与观测",
+      "en": "Perception and observation",
+      "source_category": "perception",
+      "actions": [
+        {
+          "id": "snapshot",
+          "zh": "同步观测",
+          "en": "Capture observation",
+          "aliases": [
+            "取图",
+            "RGB-D"
+          ],
+          "success_zh": "取得带时间信息的观测",
+          "success_en": "Return a timestamped observation",
+          "domain": "observe"
+        },
+        {
+          "id": "depth-preview",
+          "zh": "深度预览",
+          "en": "Render depth",
+          "aliases": [],
+          "success_zh": "输出深度预览图",
+          "success_en": "Produce a depth image",
+          "domain": "observe"
+        },
+        {
+          "id": "measure-edges",
+          "zh": "边缘测量",
+          "en": "Measure edges",
+          "aliases": [],
+          "success_zh": "返回夹持边缘对",
+          "success_en": "Locate both grip edges",
+          "domain": "observe"
+        },
+        {
+          "id": "fuse-wrist",
+          "zh": "腕部融合",
+          "en": "Fuse wrist readings",
+          "aliases": [],
+          "success_zh": "报告测量及分歧",
+          "success_en": "Report measurement and disagreement",
+          "domain": "observe"
+        },
+        {
+          "id": "observe-contact",
+          "zh": "观测接触",
+          "en": "Observe contact",
+          "aliases": [],
+          "success_zh": "汇总接触冲量",
+          "success_en": "Summarize contact impulses",
+          "domain": "observe"
+        }
+      ],
+      "path": "capabilities/observe.yaml"
+    },
+    {
+      "id": "place",
+      "zh": "放置与插入",
+      "en": "Placement and insertion",
+      "source_category": "grasp",
+      "actions": [
+        {
+          "id": "placement-target",
+          "zh": "放置定位",
+          "en": "Compute placement",
+          "aliases": [],
+          "success_zh": "返回放置目标几何",
+          "success_en": "Return placement geometry",
+          "domain": "place"
+        },
+        {
+          "id": "place-object",
+          "zh": "放置物体",
+          "en": "Place object",
+          "aliases": [],
+          "success_zh": "在目标区域稳定释放",
+          "success_en": "Release stably in the target region",
+          "domain": "place"
+        },
+        {
+          "id": "release",
+          "zh": "释放持物",
+          "en": "Release object",
+          "aliases": [],
+          "success_zh": "确认支撑条件后解除夹持",
+          "success_en": "Release after checking support",
+          "domain": "place"
+        }
+      ],
+      "path": "capabilities/place.yaml"
+    },
+    {
+      "id": "pour",
+      "zh": "倾倒与控流",
+      "en": "Pouring and flow control",
+      "source_category": "task",
+      "actions": [
+        {
+          "id": "pour-target",
+          "zh": "倾倒定位",
+          "en": "Plan pouring pose",
+          "aliases": [],
+          "success_zh": "返回瓶身与末端目标",
+          "success_en": "Return vessel and tool targets",
+          "domain": "pour"
+        },
+        {
+          "id": "pace-pour",
+          "zh": "控流节拍",
+          "en": "Pace pouring",
+          "aliases": [],
+          "success_zh": "生成受控分段序列",
+          "success_en": "Generate a paced sequence",
+          "domain": "pour"
+        },
+        {
+          "id": "pour-material",
+          "zh": "倾倒",
+          "en": "Pour material",
+          "aliases": [
+            "倒水",
+            "倒入",
+            "pour"
+          ],
+          "success_zh": "按场景判据核验目标容器留存",
+          "success_en": "Check retention under scene criteria",
+          "domain": "pour"
+        },
+        {
+          "id": "count-particles",
+          "zh": "颗粒分类与留存",
+          "en": "Classify particles",
+          "aliases": [],
+          "success_zh": "按区域核对粒子数",
+          "success_en": "Check counts by region",
+          "domain": "pour"
+        }
+      ],
+      "path": "capabilities/pour.yaml"
+    },
+    {
+      "id": "push",
+      "zh": "推动与滑动",
+      "en": "Pushing and sliding",
+      "source_category": "motion",
+      "actions": [
+        {
+          "id": "push-object",
+          "zh": "推动",
+          "en": "Push object",
+          "aliases": [],
+          "success_zh": "目标按方向移动",
+          "success_en": "Move the object in the requested direction",
+          "domain": "push"
+        },
+        {
+          "id": "plan-push",
+          "zh": "生成推动计划",
+          "en": "Plan a push",
+          "aliases": [],
+          "success_zh": "返回推移方向和距离",
+          "success_en": "Return push direction and distance",
+          "domain": "push"
+        },
+        {
+          "id": "slide",
+          "zh": "滑至边缘",
+          "en": "Slide to edge",
+          "aliases": [],
+          "success_zh": "目标移至可抓取边缘",
+          "success_en": "Reach a graspable edge",
+          "domain": "push"
+        },
+        {
+          "id": "drawer",
+          "zh": "抽屉操作",
+          "en": "Operate drawer",
+          "aliases": [],
+          "success_zh": "达到指定关节开度",
+          "success_en": "Reach target joint opening",
+          "domain": "push"
+        },
+        {
+          "id": "turn-tile",
+          "zh": "翻牌",
+          "en": "Turn tiles",
+          "aliases": [],
+          "success_zh": "目标牌达到要求朝向",
+          "success_en": "Reach target tile orientation",
+          "domain": "push"
+        }
+      ],
+      "path": "capabilities/push.yaml"
+    },
+    {
+      "id": "runtime",
+      "zh": "连接与设备管理",
+      "en": "Connections and devices",
+      "source_category": "runtime",
+      "actions": [
+        {
+          "id": "bind-session",
+          "zh": "接入会话",
+          "en": "Bind session",
+          "aliases": [
+            "连接",
+            "connect"
+          ],
+          "success_zh": "绑定唯一现有会话",
+          "success_en": "Bind the existing owner session",
+          "domain": "runtime"
+        },
+        {
+          "id": "release-session",
+          "zh": "释放会话",
+          "en": "Release session",
+          "aliases": [],
+          "success_zh": "确认会话已释放",
+          "success_en": "Confirm session release",
+          "domain": "runtime"
+        },
+        {
+          "id": "read-state",
+          "zh": "查询设备状态",
+          "en": "Read device state",
+          "aliases": [],
+          "success_zh": "取得当前状态或保护回读",
+          "success_en": "Return device or protection state",
+          "domain": "runtime"
+        },
+        {
+          "id": "reviewed-command",
+          "zh": "审核后提交",
+          "en": "Submit reviewed command",
+          "aliases": [],
+          "success_zh": "返回单次提交回执",
+          "success_en": "Return a single submission receipt",
+          "domain": "runtime"
+        },
+        {
+          "id": "receipt",
+          "zh": "查询回执",
+          "en": "Check receipt",
+          "aliases": [],
+          "success_zh": "按编号取得命令状态",
+          "success_en": "Resolve the command by ID",
+          "domain": "runtime"
+        }
+      ],
+      "path": "capabilities/runtime.yaml"
+    },
+    {
+      "id": "task",
+      "zh": "完整任务与任务阶段",
+      "en": "Tasks and task stages",
+      "source_category": "task",
+      "actions": [
+        {
+          "id": "build-tower",
+          "zh": "搭塔",
+          "en": "Build tower",
+          "aliases": [],
+          "success_zh": "按任务判据核对结构和支撑",
+          "success_en": "Check structure and supports",
+          "domain": "task"
+        },
+        {
+          "id": "stack-bowls",
+          "zh": "叠碗",
+          "en": "Stack bowls",
+          "aliases": [],
+          "success_zh": "核对叠放次序与终态",
+          "success_en": "Check stack order and end state",
+          "domain": "task"
+        },
+        {
+          "id": "fold",
+          "zh": "叠衣",
+          "en": "Fold clothing",
+          "aliases": [],
+          "success_zh": "核对衣物折叠终态",
+          "success_en": "Check folded state",
+          "domain": "task"
+        },
+        {
+          "id": "toast",
+          "zh": "烤吐司",
+          "en": "Toast preparation",
+          "aliases": [],
+          "success_zh": "核对原任务轨迹与终态",
+          "success_en": "Check task trajectory and final state",
+          "domain": "task"
+        },
+        {
+          "id": "mahjong",
+          "zh": "麻将补牌",
+          "en": "Replenish tiles",
+          "aliases": [],
+          "success_zh": "核对补牌落位",
+          "success_en": "Check final tile placement",
+          "domain": "task"
+        },
+        {
+          "id": "tabletop-stage",
+          "zh": "桌面任务调度",
+          "en": "Dispatch tabletop stages",
+          "aliases": [
+            "桌面抓放",
+            "tabletop"
+          ],
+          "success_zh": "仿真逐阶段确认，真机预览或查询单步回执",
+          "success_en": "Confirm simulation stages or preview and reconcile a hardware stage",
+          "domain": "task"
+        }
+      ],
+      "path": "capabilities/task.yaml"
+    },
+    {
+      "id": "transfer",
+      "zh": "搬运与交接",
+      "en": "Transport and handover",
+      "source_category": "motion",
+      "actions": [
+        {
+          "id": "order-transfer",
+          "zh": "搬运排序",
+          "en": "Order transfers",
+          "aliases": [],
+          "success_zh": "返回目标移运顺序",
+          "success_en": "Return an ordered target list",
+          "domain": "transfer"
+        },
+        {
+          "id": "carry",
+          "zh": "持物搬运",
+          "en": "Carry held object",
+          "aliases": [
+            "搬移",
+            "transport"
+          ],
+          "success_zh": "保持夹持到达目标区",
+          "success_en": "Reach destination while holding",
+          "domain": "transfer"
+        },
+        {
+          "id": "handover",
+          "zh": "双臂交接",
+          "en": "Bimanual handover",
+          "aliases": [
+            "递交",
+            "hand off"
+          ],
+          "success_zh": "接收臂稳定持物",
+          "success_en": "Receiving arm holds the object",
+          "domain": "transfer"
+        },
+        {
+          "id": "plan-transfer",
+          "zh": "生成抓放计划",
+          "en": "Plan a transfer",
+          "aliases": [
+            "搬运计划",
+            "pick and place plan"
+          ],
+          "success_zh": "返回含目标和顺序的抓放计划",
+          "success_en": "Return ordered stages and target displacement",
+          "domain": "transfer"
+        }
+      ],
+      "path": "capabilities/transfer.yaml"
+    },
+    {
+      "id": "verify",
+      "zh": "验证、回放与恢复",
+      "en": "Verification, replay and recovery",
+      "source_category": "replay",
+      "actions": [
+        {
+          "id": "home-check",
+          "zh": "归位检查",
+          "en": "Check home state",
+          "aliases": [],
+          "success_zh": "返回归位状态检查结果",
+          "success_en": "Return homing checks",
+          "domain": "verify"
+        },
+        {
+          "id": "check-freshness",
+          "zh": "时序核验",
+          "en": "Check freshness",
+          "aliases": [],
+          "success_zh": "拒绝无效或过期采样",
+          "success_en": "Reject invalid or stale samples",
+          "domain": "verify"
+        },
+        {
+          "id": "support-check",
+          "zh": "接触与净空核验",
+          "en": "Check support and clearance",
+          "aliases": [],
+          "success_zh": "判断支撑或间隙约束",
+          "success_en": "Assess support or clearance constraints",
+          "domain": "verify"
+        },
+        {
+          "id": "stability",
+          "zh": "释放稳定性",
+          "en": "Check stability",
+          "aliases": [],
+          "success_zh": "判断释放后的姿态漂移",
+          "success_en": "Assess pose drift after release",
+          "domain": "verify"
+        },
+        {
+          "id": "liquid-check",
+          "zh": "流体状态核验",
+          "en": "Check liquid state",
+          "aliases": [],
+          "success_zh": "核对采样边界或状态差异",
+          "success_en": "Check sample boundaries or state differences",
+          "domain": "verify"
+        },
+        {
+          "id": "resume-check",
+          "zh": "接续入口判断",
+          "en": "Select restart",
+          "aliases": [],
+          "success_zh": "核对状态并判断可接续点",
+          "success_en": "Check state for a compatible restart",
+          "domain": "verify"
+        },
+        {
+          "id": "replay",
+          "zh": "回放",
+          "en": "Replay",
+          "aliases": [],
+          "success_zh": "按指定状态或轨迹核验回放",
+          "success_en": "Check playback against recorded states or paths",
+          "domain": "verify"
+        }
+      ],
+      "path": "capabilities/verify.yaml"
+    }
+  ],
+  "embodiments": {
+    "ex001-dual-g@1.0.0": {
+      "id": "ex001-dual-g",
+      "version": "1.0.0",
+      "zh": "EX001 双臂与 G 型夹爪",
+      "en": "EX001 dual arm with G grippers",
+      "robot": "ex001@1.0.0",
+      "gripper": "g@1.0.0",
+      "sensors": [
+        "head-rgbd@1.0.0",
+        "wrist-rgb@1.0.0"
+      ],
+      "requires": [
+        "Device-specific calibration",
+        "SDK owner adapter for hardware",
+        "Scene adapter for simulation"
+      ],
+      "path": "embodiments/configurations/ex001-dual-g.yaml",
+      "platform": "ex001",
+      "arms": 2
+    }
+  },
+  "variants": {
+    "pink-cup-desktop@1.0.0": {
+      "id": "pink-cup-desktop",
+      "version": "1.0.0",
+      "zh": "倒置粉杯桌面场景",
+      "en": "Inverted pink cup on workbench",
+      "base": "real/ex001-desktop-workbench@1.0.0",
+      "embodiment": "ex001-dual-g@1.0.0",
+      "objects": [
+        "pink-cup"
+      ],
+      "initial_state": "supported on workbench",
+      "goal": "transfer +65 mm in task Y",
+      "calibration": "site-required",
+      "frame": "task coordinates, confirm alignment at deployment",
+      "path": "scenes/variants/pink-cup-desktop.yaml",
+      "environment": "real"
+    },
+    "plush-carrot-desktop@1.0.0": {
+      "id": "plush-carrot-desktop",
+      "version": "1.0.0",
+      "zh": "连体毛绒萝卜桌面场景",
+      "en": "Plush carrot on workbench",
+      "base": "real/ex001-desktop-workbench@1.0.0",
+      "embodiment": "ex001-dual-g@1.0.0",
+      "objects": [
+        "plush-carrot"
+      ],
+      "initial_state": "supported on workbench",
+      "goal": "in-place lift and return",
+      "calibration": "site-required",
+      "frame": "task coordinates, confirm alignment at deployment",
+      "path": "scenes/variants/plush-carrot-desktop.yaml",
+      "environment": "real"
+    }
+  },
+  "observations": {
+    "tabletop-plans": {
+      "id": "tabletop-plans",
+      "scope": "offline",
+      "skill": "shared/ex001-transfer@0.1.0",
+      "result": "passed",
+      "criteria": "Ordered plan and displacement match the offline fixture",
+      "zh": "共享搬运计划的步骤与目标位移通过离线比较。",
+      "en": "Ordered transfer steps and displacement matched the offline fixture.",
+      "path": "evidence/offline/tabletop-plans.yaml",
+      "environment": "offline"
+    },
+    "pink-cup-desktop": {
+      "id": "pink-cup-desktop",
+      "scope": "field-observation",
+      "result": "stopped",
+      "skill": "shared/ex001-pink-cup-transfer@0.1.0",
+      "variant": "pink-cup-desktop@1.0.0",
+      "embodiment": "ex001-dual-g@1.0.0",
+      "criteria": "Object released and supported at +65 mm in task Y",
+      "zh": "画面超时保护在运动前停止，搬运待验证。",
+      "en": "Stale video stopped the trial before motion. Transfer untested.",
+      "path": "evidence/real/pink-cup-desktop.yaml",
+      "environment": "real"
+    },
+    "plush-carrot-desktop": {
+      "id": "plush-carrot-desktop",
+      "scope": "field-observation",
+      "result": "partial",
+      "skill": "shared/ex001-plush-carrot-transfer@0.1.0",
+      "variant": "plush-carrot-desktop@1.0.0",
+      "embodiment": "ex001-dual-g@1.0.0",
+      "criteria": "Object released and supported at +65 mm in task Y",
+      "zh": "原地抬放后另行松爪归位，横移未执行。",
+      "en": "In-place lift and return, then separate release and homing. Lateral transfer untested.",
+      "path": "evidence/real/plush-carrot-desktop.yaml",
+      "environment": "real"
+    }
+  },
   "scenes": [
     {
-      "id": "ex00165-tower-workbench",
+      "id": "ex001-tower-workbench",
       "version": "1.0.0",
       "status": "setup-reference",
-      "nameZh": "EX001 65 号搭塔工作台",
-      "nameEn": "EX001 65 tower workbench",
+      "nameZh": "EX001 号搭塔工作台",
+      "nameEn": "EX001 tower workbench",
       "href": "https://github.com/efc-robot/CapSule/blob/main/scenes/real/ex00165-tower-workbench/1.0.0/SCENE.md",
       "hrefEn": "https://github.com/efc-robot/CapSule/blob/main/scenes/real/ex00165-tower-workbench/1.0.0/SCENE.en.md"
     },
     {
-      "id": "ex00185-desktop-workbench",
+      "id": "ex001-desktop-workbench",
       "version": "1.0.0",
       "status": "setup-reference",
-      "nameZh": "EX001 85 号桌面工作台",
-      "nameEn": "EX001 85 desktop workbench",
+      "nameZh": "EX001 号桌面工作台",
+      "nameEn": "EX001 desktop workbench",
       "href": "https://github.com/efc-robot/CapSule/blob/main/scenes/real/ex00185-desktop-workbench/1.0.0/SCENE.md",
       "hrefEn": "https://github.com/efc-robot/CapSule/blob/main/scenes/real/ex00185-desktop-workbench/1.0.0/SCENE.en.md"
     },
@@ -2013,19 +3510,28 @@
       "id": "ex001-tower-65-sim",
       "version": "1.0.0",
       "status": "source-snapshot",
-      "nameZh": "EX001 65 号双臂搭塔仿真",
-      "nameEn": "EX001 65 dual-arm tower simulation",
+      "nameZh": "EX001 号双臂搭塔仿真",
+      "nameEn": "EX001 dual-arm tower simulation",
       "href": "https://github.com/efc-robot/CapSule/blob/main/scenes/sim/ex001-tower-65/1.0.0/SCENE.md",
       "hrefEn": "https://github.com/efc-robot/CapSule/blob/main/scenes/sim/ex001-tower-65/1.0.0/SCENE.en.md"
     }
   ],
   "experience": [
     {
+      "id": "ex001-tabletop-transfer",
+      "version": "—",
+      "status": "partial",
+      "nameZh": "EX001 桌面策略从仿真到真机",
+      "nameEn": "EX001 tabletop policy transfer",
+      "href": "https://github.com/efc-robot/CapSule/blob/main/experience/real2sim/ex001-tabletop-transfer.md",
+      "hrefEn": "https://github.com/efc-robot/CapSule/blob/main/experience/real2sim/ex001-tabletop-transfer.en.md"
+    },
+    {
       "id": "ex001-tower-archive-replay",
       "version": "—",
       "status": "partial",
-      "nameZh": "EX001 65 号搭塔归档回放经验",
-      "nameEn": "EX001 65 archived tower replay",
+      "nameZh": "EX001 号搭塔归档回放经验",
+      "nameEn": "EX001 archived tower replay",
       "href": "https://github.com/efc-robot/CapSule/blob/main/experience/real2sim/ex001-tower-archive-replay.md",
       "hrefEn": "https://github.com/efc-robot/CapSule/blob/main/experience/real2sim/ex001-tower-archive-replay.en.md"
     }
@@ -2034,22 +3540,22 @@
     "sim": {
       "L0": 4,
       "L1": 22,
-      "L2": 20,
+      "L2": 21,
       "L3": 8,
       "L4": 0
     },
     "real": {
       "L0": 10,
       "L1": 7,
-      "L2": 4,
+      "L2": 5,
       "L3": 1,
       "L4": 0
     },
     "shared": {
       "L0": 9,
       "L1": 7,
-      "L2": 0,
-      "L3": 0,
+      "L2": 1,
+      "L3": 3,
       "L4": 0
     }
   },

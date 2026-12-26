@@ -1,0 +1,64 @@
+id: task
+zh: 完整任务与任务阶段
+en: Tasks and task stages
+owner: capsule-maintainers
+source_category: task
+actions:
+- id: build-tower
+  zh: 搭塔
+  en: Build tower
+  aliases: []
+  success_zh: 按任务判据核对结构和支撑
+  success_en: Check structure and supports
+  skills:
+  - sim/robodojo-tower
+  - sim/tower-structure-strategy
+- id: stack-bowls
+  zh: 叠碗
+  en: Stack bowls
+  aliases: []
+  success_zh: 核对叠放次序与终态
+  success_en: Check stack order and end state
+  skills:
+  - sim/robodojo-bowls
+- id: fold
+  zh: 叠衣
+  en: Fold clothing
+  aliases: []
+  success_zh: 核对衣物折叠终态
+  success_en: Check folded state
+  skills:
+  - sim/robodojo-fold
+- id: toast
+  zh: 烤吐司
+  en: Toast preparation
+  aliases: []
+  success_zh: 核对原任务轨迹与终态
+  success_en: Check task trajectory and final state
+  skills:
+  - sim/robodojo-toast
+- id: mahjong
+  zh: 麻将补牌
+  en: Replenish tiles
+  aliases: []
+  success_zh: 核对补牌落位
+  success_en: Check final tile placement
+  skills:
+  - sim/robodojo-mahjong
+  - sim/mahjong-bonus-suffix
+- id: tabletop-stage
+  zh: 桌面任务调度
+  en: Dispatch tabletop stages
+  aliases:
+  - 桌面抓放
+  - tabletop
+  success_zh: 仿真逐阶段确认，真机预览或查询单步回执
+  success_en: Confirm simulation stages or preview and reconcile a hardware stage
+  skills: []
+related:
+- real/ex00185-particle-pour-baseline
+- sim/ex00185-desktop-pour-round5
+- sim/liquid-observed-pour-sequence
+- sim/robodojo-bottles
+- sim/robodojo-egg
+- sim/robodojo-liquid

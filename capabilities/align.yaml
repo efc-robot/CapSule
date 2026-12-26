@@ -1,0 +1,41 @@
+id: align
+zh: 定位、标定与对中
+en: Localization, calibration and alignment
+owner: capsule-maintainers
+source_category: calibration
+actions:
+- id: estimate-pose
+  zh: 估计局部位姿
+  en: Estimate local pose
+  aliases: []
+  success_zh: 输出指定坐标系中的位置或姿态
+  success_en: Return geometry in a specified frame
+  skills:
+  - real/ex00185-wrist-observation
+  - shared/ex001-board-relative-height
+  - shared/ray-pose-estimation
+  - sim/bowls-wall-aligned-frame
+- id: image-error
+  zh: 像素误差
+  en: Image offset
+  aliases:
+  - 对齐误差
+  - pixel error
+  success_zh: 返回目标与参考点偏差
+  success_en: Report target displacement in pixels
+  skills:
+  - shared/pixel-error
+  - real/ex00185-pen-label-error
+  - real/ex00185-offline-visual-servo-assessment
+- id: center
+  zh: 视觉对中
+  en: Visual alignment
+  aliases:
+  - 对正
+  - 对齐
+  - align target
+  success_zh: 根据观测返回对中调整或残差
+  success_en: Return correction or residual from observations
+  skills:
+  - real/ex00165-align-worker
+  - shared/wrist-servo-decision

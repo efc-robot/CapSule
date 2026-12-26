@@ -1,0 +1,12 @@
+id: pink-cup-desktop
+version: 1.0.0
+zh: 倒置粉杯桌面场景
+en: Inverted pink cup on workbench
+base: real/ex00185-desktop-workbench@1.0.0
+embodiment: ex001-dual-g@1.0.0
+objects:
+- pink-cup
+initial_state: supported on workbench
+goal: transfer +65 mm in task Y
+calibration: site-required
+frame: task coordinates, confirm alignment at deployment

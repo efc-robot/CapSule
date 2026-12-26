@@ -1,0 +1,13 @@
+id: ex001-dual-g
+version: 1.0.0
+zh: EX001 双臂与 G 型夹爪
+en: EX001 dual arm with G grippers
+robot: ex001@1.0.0
+gripper: g@1.0.0
+sensors:
+- head-rgbd@1.0.0
+- wrist-rgb@1.0.0
+requires:
+- Device-specific calibration
+- SDK owner adapter for hardware
+- Scene adapter for simulation

@@ -1,0 +1,10 @@
+id: tabletop-plans
+scope: offline
+skill: shared/ex001-transfer@0.1.0
+result: passed
+criteria: Ordered plan and displacement match the offline fixture
+zh: 共享搬运计划的步骤与目标位移通过离线比较。
+en: Ordered transfer steps and displacement matched the offline fixture.
+intervention: none
+artifact: tests/test_ex001_tabletop.py
+source_sha256: 47d17b24c974d09757e9421a57fa39814201a76c365acba071c97f762fd1702b

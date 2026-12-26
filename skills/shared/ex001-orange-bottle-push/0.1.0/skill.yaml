@@ -1,0 +1,52 @@
+{
+  "id": "ex001-orange-bottle-push",
+  "version": "0.1.0",
+  "environment": "shared",
+  "level": "L3",
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "entrypoint": "skill.py:call",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description": "EX001 Push an upright orange bottle 80 mm along −Y",
+  "description_en": "EX001 Push an upright orange bottle 80 mm along −Y",
+  "description_zh": "EX001 橙瓶直立沿 −Y 推移 80 mm",
+  "platforms": [
+    "ex001"
+  ],
+  "arm_count": 1,
+  "inputs": [],
+  "preconditions": [
+    "Use the matched right-arm scene and calibration."
+  ],
+  "postconditions": [
+    "Fresh task plan returned without side effects."
+  ],
+  "dependencies": [],
+  "skill_dependencies": [],
+  "source": {
+    "origin": "EX001 tabletop CAP experiment",
+    "archive_sha256": "7e3a17754d6783035fd81bbcf6082eb37766e00513c945076e673e74cc2453f4"
+  },
+  "coverage": {
+    "verified": [
+      "Offline frozen plan comparison"
+    ],
+    "untested": [
+      "Hardware transfer"
+    ]
+  },
+  "strengths": [
+    "Versioned task and execution boundaries."
+  ],
+  "limitations": [
+    "Plan only. No device commands."
+  ],
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "runtime_verified": false,
+  "capabilities": [
+    "plan-push"
+  ]
+}

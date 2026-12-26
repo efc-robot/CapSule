@@ -458,7 +458,7 @@
   .meta-list li strong { color: var(--ink); white-space: nowrap; }
 
   /* ---- Skill Tree Console ---- */
-  .levels-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .levels-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
   .level-box {
     background: var(--surface); border: 1px solid var(--line-strong);
     border-radius: var(--radius-sm); padding: 12px 14px; box-shadow: var(--shadow-sm);
@@ -527,7 +527,24 @@
     color: var(--ink); border-radius: var(--radius-sm); padding: 11px 14px;
     font-size: 13px; margin-bottom: 18px;
   }
+  .lib-stats {display:grid;grid-template-columns:repeat(4,1fr);border-block:1px dashed var(--line-strong);margin:20px 0;padding:16px 0;gap:12px;}
+  .lib-stats span {display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-2);}
+  .lib-stats b {font:700 24px var(--font-mono);color:var(--blue);}
+  .lib-pager {display:flex;align-items:center;justify-content:center;gap:14px;font:13px var(--font-mono);}
+  .lib-pager button, #libReset {cursor:pointer;background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:8px;border:1px solid var(--line-strong);}
+  .lib-pager button:disabled {opacity:.45;cursor:default;}
+  .lib-pager button:hover:enabled, #libReset:hover {border-color:var(--amber);}
+  #criterion:not(:empty) {border-left:3px solid var(--green);margin-bottom:16px;padding:8px 12px;background:var(--green-soft);}
+  .lib-card, .lib-card-top {min-width:0;overflow-wrap:anywhere;}
+  .filter-select {max-width:100%;}
+  @media(max-width:780px) {
+    .lib-stats {grid-template-columns:repeat(2,1fr);}
+    .lib-tabs .lib-tab {padding:7px 9px;}
+    .filter-row .filter-select {flex:1 1 130px;min-width:0;}
+    .filter-row #fQuery {flex-basis:100%;max-width:none;order:-1;}
+  }
   .lib-tabs {
+    max-width:100%; flex-wrap:wrap;
     display: inline-flex; gap: 5px; background: var(--surface-2);
     border: 1px solid var(--line-strong); padding: 4px; border-radius: 10px; margin-bottom: 16px;
   }
@@ -549,6 +566,8 @@
     padding: 17px; display: flex; flex-direction: column; gap: 7px; box-shadow: var(--shadow-sm);
     transition: transform 0.15s, box-shadow 0.15s;
   }
+  .lib-card .lib-tags {margin-top:auto;}
+  .lib-card .lib-ver {flex-shrink:0;}
   .lib-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
   .lib-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .lib-id { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--blue); }
@@ -731,7 +750,7 @@
       <div class="pillar">
         <span class="pillar-badge pb-blue">Skill</span>
         <strong data-i18n="hp_1_t">分层能力</strong>
-        <span data-i18n="hp_1_d">L0–L3 自由组合与复用</span>
+        <span data-i18n="hp_1_d">L0–L4 自由组合与复用</span>
       </div>
       <div class="pillar">
         <span class="pillar-badge pb-green">Scene</span>
@@ -836,7 +855,7 @@
           </div>
         </div>
         <div class="arch-note" data-i18n="arch_note">
-          注：<code>skills/</code> 存放具体能力实现，<code>library/</code> 提供公开目录。检索工具仍在规划中，页面不会把拟议接口当作可用命令。
+          在仓库根目录运行 <code>python capsule.py search 抓住</code> 查询别名，运行 <code>python capsule.py doctor</code> 核对本地依赖。
         </div>
       </div>
     </div>
@@ -910,40 +929,46 @@
 <!-- ==================== 5. GLOBAL LIBRARY ==================== -->
 <section class="section band-alt" id="library">
   <div class="container">
-    <div class="sec-kicker">05 · Global Library</div>
-    <h2 class="sec-title" data-i18n="lib_title">全局能力目录（框架视图）</h2>
-    <p class="sec-lead" data-i18n="lib_lead">统一服务人类浏览与 Agent 检索，提供 Skills、Scenes、Experience 三个视图。</p>
+    <div class="sec-kicker">05 · Global Library / v0.2</div>
+    <h2 class="sec-title" data-i18n="lib_title">按动作检索能力</h2>
+    <p class="sec-lead" data-i18n="lib_lead">选择动作，核对完成条件、运行环境与证据。也可以搜索“抓住”或“粉杯”。</p>
 
-    <div class="notice-banner" data-i18n="lib_notice">
-      公开目录含 92 个版本化 Skill 和全量源码索引。实验版本仍需依据各自清单核对运行时与证据。
-    </div>
+    <div id="libStats" class="lib-stats"></div>
 
-    <div class="lib-tabs" role="tablist">
+    <div class="lib-tabs" role="group">
       <button class="lib-tab active" data-tab="skills" onclick="switchLibTab('skills')">Skills</button>
       <button class="lib-tab" data-tab="scenes" onclick="switchLibTab('scenes')">Scenes</button>
+      <button class="lib-tab" data-tab="embodiments" onclick="switchLibTab('embodiments')">Embodiments</button>
+      <button class="lib-tab" data-tab="variants" onclick="switchLibTab('variants')">Variants</button>
+      <button class="lib-tab" data-tab="observations" onclick="switchLibTab('observations')">Evidence</button>
       <button class="lib-tab" data-tab="experience" onclick="switchLibTab('experience')">Experience</button>
     </div>
 
     <div class="filter-row" id="skillFilters">
-      <input type="search" class="filter-input" id="fQuery" oninput="renderLibrary()" placeholder="搜索关键词 / Skill ID..." />
-      <select class="filter-select" id="fEnv" onchange="renderLibrary()">
+      <select class="filter-select" id="fDomain" onchange="renderLibrary(true)"></select>
+      <select class="filter-select" id="fAction" onchange="renderLibrary(true)"></select>
+      <input type="search" class="filter-input" id="fQuery" oninput="renderLibrary(true)" placeholder="搜索关键词 / Skill ID..." />
+      <select class="filter-select" id="fEnv" onchange="renderLibrary(true)">
         <option value="all">环境：全部</option><option value="sim">仿真 (Sim)</option><option value="real">真机 (Real)</option><option value="cross">跨环境工具</option>
       </select>
-      <select class="filter-select" id="fPlat" onchange="renderLibrary()">
+      <select class="filter-select" id="fPlat" onchange="renderLibrary(true)">
         <option value="all">平台：全部</option><option value="generic">通用或未声明</option><option value="single">单臂</option><option value="dual">双臂</option><option value="ex001">EX001</option>
       </select>
-      <select class="filter-select" id="fLevel" onchange="renderLibrary()">
-        <option value="all">层级：全部</option><option value="L0">L0 Primitive</option><option value="L1">L1 Atomic</option><option value="L2">L2 Composite</option><option value="L3">L3 Task</option>
+      <select class="filter-select" id="fLevel" onchange="renderLibrary(true)">
+        <option value="all">层级：全部</option><option value="L0">L0 Primitive</option><option value="L1">L1 Atomic</option><option value="L2">L2 Composite</option><option value="L3">L3 Task</option><option value="L4">L4 System</option>
       </select>
-      <select class="filter-select" id="fStatus" onchange="renderLibrary()">
-        <option value="all">验证状态：全部</option><option value="verified">已验证</option><option value="stage">阶段实验</option><option value="pending">待验证</option><option value="blueprint">结构示意</option>
+      <select class="filter-select" id="fStatus" onchange="renderLibrary(true)">
+        <option value="all">验证状态：全部</option><option value="verified">已验证</option><option value="stage">阶段实验</option><option value="pending">待验证</option><option value="deprecated">已弃用</option>
       </select>
+      <button id="libReset" type="button">清除筛选</button>
     </div>
-
+    <div id="criterion" aria-live="polite"></div>
     <div class="lib-grid" id="libGrid"></div>
-    <p><a href="https://github.com/efc-robot/CapSule/blob/main/library/skills.md" data-i18n="lib_repo_link">打开 GitHub 上的完整 Skill 与源码 Library ↗</a></p>
-    <p><a href="https://github.com/efc-robot/CapSule/blob/main/library/infrastructure-assets.md" data-i18n="infra_repo_link">浏览未关联 Skill 的基础设施源码分类 ↗</a></p>
+    <div class="lib-pager"><button id="libPrev"></button><span id="libCount" aria-live="polite"></span><button id="libNext"></button></div>
+    <p><a id="libRepo" href="https://github.com/efc-robot/CapSule/blob/main/library/capabilities.md" data-i18n="lib_repo_link">打开 GitHub 上的完整 Skill 与源码 Library ↗</a></p>
+    <p><a id="libInfra" href="https://github.com/efc-robot/CapSule/blob/main/library/infrastructure-assets.md" data-i18n="infra_repo_link">浏览未关联 Skill 的基础设施源码分类 ↗</a></p>
 
+    <p><a id="registryGuide" href="https://github.com/efc-robot/CapSule/blob/main/docs/REGISTRY.md">v0.2 · CLI</a></p>
     <div class="agent-flow">
       <strong data-i18n="af_label">Agent 基础使用流程：</strong>
       <span class="af-step" data-i18n="af_1">检索目录</span><span class="af-arrow">→</span>
@@ -1033,13 +1058,13 @@ const CONSOLE_DOCS = [
     leadEn: 'Organize verified robot scripts, scenes, and experience into searchable, composable, traceable capsules.',
     cardsZh: [['仿真开发 (Real→Sim)', '搭建物理场景、结合示范迭代脚本，提取候选技能。'], ['真机拟合 (Sim→Real)', '对齐感知、标定、接触与控制差异，建立闭环验证。']],
     cardsEn: [['Simulation (Real→Sim)', 'Build physical scenes, refine scripts, extract candidate skills.'], ['Hardware Fit (Sim→Real)', 'Close perception, calibration, contact, and control gaps.']],
-    codeHtml: `<span class="cm"># Conceptual schema (planned)</span>\n<span class="kw">Skill</span>      → L0–L3 executable unit\n<span class="kw">Scene</span>      → reusable sim / real env\n<span class="kw">Experience</span> → markdown lessons &amp; bounds`
+    codeHtml: `<span class="cm"># CapSule v0.2</span>\n<span class="kw">Skill</span>      → L0–L4 executable unit\n<span class="kw">Scene</span>      → reusable sim / real env\n<span class="kw">Experience</span> → markdown lessons &amp; bounds`
   },
   {
-    id: 'levels', code: 'L0–L3', dot: 'var(--green)',
+    id: 'levels', code: 'L0–L4', dot: 'var(--green)',
     groupZh: 'STRUCTURE', labelZh: '分层技能粒度', labelEn: 'Skill Levels',
     crumb: 'capsule / taxonomy / levels',
-    titleZh: '四个参考封装层次', titleEn: 'Four Reference Levels',
+    titleZh: '五个参考封装层次', titleEn: 'Five Reference Levels',
     leadZh: '按感知需求、执行连续性和控制精度选择拆分方式，允许跨层调用与混合粒度组合。',
     leadEn: 'Split tasks based on sensing needs and precision; cross-level composition is supported.',
     cardsZh: [['L0 · Primitive / L1 · Atomic', '取图、夹爪、轨迹；局部对中、试抬与持握检查。'], ['L2 · Composite / L3 · Task', '完整抓取、交接、搬运；笔入笔筒、倾倒、搭塔。']],
@@ -1066,7 +1091,7 @@ const CONSOLE_DOCS = [
     leadEn: 'Agents discover specs and compose scripts; researchers set goals, guide demos, and review PRs.',
     cardsZh: [['基础路径', '检索目录 → 核对条件 → 组合适配 → 验证。'], ['回流机制', '成熟的新能力与经验通过 PR 回流主库。']],
     cardsEn: [['Core Loop', 'Search → check specs → compose → verify.'], ['Contribute', 'Mature skills & lessons flow back via PR.']],
-    codeHtml: `<span class="cm"># Proposed interfaces (not yet active)</span>\n<span class="kw">Status</span>: catalog schema &amp; docs first\n<span class="kw">Scope</span>:  discovery → adapt → PR review`
+    codeHtml: `<span class="cm"># Library CLI</span>\npython capsule.py search grasp\npython capsule.py tree real/ex001-tabletop`
   },
   {
     id: 'contrib', code: 'PR · 05', dot: 'var(--orange)',
@@ -1088,7 +1113,7 @@ const I18N = {
     hero_eyebrow: '面向机器人研究与工程开发的可执行技能共享基石',
     hero_tagline: '从 0 开始，滚雪球构建机器人环境的原子基石。',
     hero_desc: 'CapSule 汇集不同粒度的机器人 Skill、可复用场景与实验经验，连接仿真开发、真机拟合和泛化验证，为研究者与 AI Agent 提供共同开发的基础。',
-    hp_1_t: '分层能力', hp_1_d: 'L0–L3 自由组合与复用',
+    hp_1_t: '分层能力', hp_1_d: 'L0–L4 自由组合与复用',
     hp_2_t: '可复用场景', hp_2_d: '仿真资产与真机布置',
     hp_3_t: '实验经验', hp_3_d: '差异分析与适用边界',
     cta_library: '浏览能力库 →', cta_workflow: '理解研发流程',
@@ -1103,7 +1128,7 @@ const I18N = {
     arch_l2_t: '资产组织', arch_l2_d: '统一保存可复用的可执行能力、场景资产与结构化实验积累。',
     arch_l3_t: '开发约定', arch_l3_d: '资产描述格式、不可变版本号、依赖锁定与 PR 贡献规范。',
     arch_l4_t: '实际执行', arch_l4_d: '仿真环境、机器人 SDK、传感器与设备接口，在对应环境中运行与验证。',
-    arch_note: '注：<code>skills/</code> 存放具体能力实现，<code>library/</code> 提供公开目录。检索工具仍在规划中，页面不会把拟议接口当作可用命令。',
+    arch_note: '在仓库根目录运行 <code>python capsule.py search 抓住</code> 查询别名，运行 <code>python capsule.py doctor</code> 核对本地依赖。',
     sop_title: '研发 SOP：五阶段闭环流程',
     sop_lead: '从任务分析到能力沉淀是常见的完整路径。具体研究工作可根据已有能力和目标，从适合的阶段切入。',
     sop_fig_note: 'v1 SOP 图稿 · 视觉反馈支撑与真机阶段的连接将持续优化',
@@ -1115,9 +1140,8 @@ const I18N = {
     tree_lead: '层级用于描述封装范围。不同任务按感知需求与控制精度选择拆分方式，支持跨层调用、分支出口和子技能独立复用。',
     tree_panel_title: '笔入笔筒 · 调用树（设计示意）',
     tree_panel_hint: '点击展开/折叠，选中节点查看接口示意',
-    lib_title: '全局能力目录（框架视图）',
-    lib_lead: '统一服务人类浏览与 Agent 检索，提供 Skills、Scenes、Experience 三个视图。',
-    lib_notice: '公开目录含 92 个版本化 Skill 和全量源码索引。实验版本仍需依据各自清单核对运行时与证据。',
+    lib_title: '按动作检索能力',
+    lib_lead: '选择动作，核对完成条件、运行环境与证据。也可以搜索“抓住”或“粉杯”。',
     lib_repo_link: '打开 GitHub 上完整的 Skill 和源码 Library ↗',
     infra_repo_link: '浏览未关联 Skill 的基础设施源码分类 ↗',
     af_label: 'Agent 基础使用流程：',
@@ -1143,7 +1167,7 @@ const I18N = {
     hero_eyebrow: 'A shared foundation of executable skills for robotics research and engineering',
     hero_tagline: 'Start from zero and grow the atomic foundations of a robot environment, one experiment at a time.',
     hero_desc: 'CapSule brings together executable robot skills, reusable scenes, and experimental experience across simulation and real-world development. Researchers and AI agents can discover, compose, adapt, and contribute capabilities with traceable versions and verification evidence.',
-    hp_1_t: 'Layered Skills', hp_1_d: 'L0–L3 composable units',
+    hp_1_t: 'Layered Skills', hp_1_d: 'L0–L4 composable units',
     hp_2_t: 'Reusable Scenes', hp_2_d: 'Sim & real setup guides',
     hp_3_t: 'Experience', hp_3_d: 'Gaps, failures & bounds',
     cta_library: 'Explore the Library →', cta_workflow: 'Explore the Workflow',
@@ -1158,7 +1182,7 @@ const I18N = {
     arch_l2_t: 'Asset Layer', arch_l2_d: 'Unified storage for reusable Skills, Scenes, and structured Experience.',
     arch_l3_t: 'Contract Layer', arch_l3_d: 'Metadata schemas, immutable versions, dependency pinning, and PR guidelines.',
     arch_l4_t: 'Execution Layer', arch_l4_d: 'Simulators, robot SDKs, sensors, and hardware interfaces where skills run and verify.',
-    arch_note: 'Note: <code>skills/</code> hosts implementations and <code>library/</code> provides the public catalog. Search tooling remains planned and is not presented as an active command.',
+    arch_note: 'Run <code>python capsule.py search grasp</code> at the repository root to find actions and <code>python capsule.py doctor</code> to check local dependencies.',
     sop_title: 'R&D SOP: Five-Stage Closed Loop',
     sop_lead: 'From task analysis to capability accumulation represents the full path; projects may enter at the stage that matches existing assets and research goals.',
     sop_fig_note: 'v1 SOP figure · Visual feedback links to real-world adaptation will be refined',
@@ -1170,9 +1194,8 @@ const I18N = {
     tree_lead: 'Levels describe encapsulation scope. Tasks choose splits based on sensing needs and control precision, allowing cross-level calls and independent subskill reuse.',
     tree_panel_title: 'Pen-into-Holder · Call Tree (Blueprint)',
     tree_panel_hint: 'Click to expand/collapse; select a node to inspect',
-    lib_title: 'Global Library (Framework View)',
-    lib_lead: 'One unified catalog for human browsing and Agent retrieval across Skills, Scenes, and Experience.',
-    lib_notice: 'The public catalog contains 92 versioned Skills and a full source index. Experimental packages still require their declared runtimes and evidence.',
+    lib_title: 'Find skills by action',
+    lib_lead: 'Choose an action, then check its success criteria, runtime and evidence. Try “pick up” or “pink cup”.',
     lib_repo_link: 'Open the complete Skill and source Library on GitHub ↗',
     infra_repo_link: 'Browse infrastructure sources without direct Skill links ↗',
     af_label: 'Basic Agent Workflow: ',
@@ -1228,20 +1251,20 @@ const LOOPS = {
 
 const ASSETS = {
   zh: [
-    { badge: 'SKILL', cls: 'pb-blue', title: 'Skill（可执行技能）', desc: '不同层次的可执行脚本与代码模块统一称为 Skill，支持底层工具到完整任务的组合调用。', items: [['环境与平台', '仿真 / 真机 / 跨环境'], ['层级与版本', 'L0–L3 · 推荐与历史版本'], ['使用与条件', '入口、参数、观测与标定'], ['组合与验证', '子 Skill 版本 · 实测范围'], ['关联资料', '方法特点 · Scene · Experience']] },
+    { badge: 'SKILL', cls: 'pb-blue', title: 'Skill（可执行技能）', desc: '不同层次的可执行脚本与代码模块统一称为 Skill，支持底层工具到完整任务的组合调用。', items: [['环境与平台', '仿真 / 真机 / 跨环境'], ['层级与版本', 'L0–L4 · 推荐与历史版本'], ['使用与条件', '入口、参数、观测与标定'], ['组合与验证', '子 Skill 版本 · 实测范围'], ['关联资料', '方法特点 · Scene · Experience']] },
     { badge: 'SCENE', cls: 'pb-green', title: 'Scene（可复用场景）', desc: '场景本身是可以继承和复用的研究资产。同型号机器人与夹爪共用平台能力，运行时绑定现场标定。', items: [['仿真场景', '机器人、物体、几何与物理'], ['仿真配置', '相机、初态与任务布局'], ['真机场景', '工作台布置与物体尺寸'], ['初始化', '重置方法与参考照片'], ['标定要求', '设备与相机标定约束']] },
     { badge: 'EXPERIENCE', cls: 'pb-orange', title: 'Experience（实验经验）', desc: '以 Markdown 为主要载体，便于研究者阅读，也便于 AI Agent 按当前问题精准检索查阅。', items: [['方法解释', '为什么采用当前实现'], ['失败分析', '典型偏差与根因归类'], ['迁移差异', 'Sim 到 Real 的关键 gap'], ['适用边界', '有效条件与人工介入说明'], ['版本关联', '绑定 Skill / Scene 版本']] }
   ],
   en: [
-    { badge: 'SKILL', cls: 'pb-blue', title: 'Skill (Executable)', desc: 'Executable scripts and code modules across all granularities, composable from low-level tools to full tasks.', items: [['Env & Platform', 'Sim / Real / Cross-env'], ['Level & Version', 'L0–L3 · Recommended & history'], ['Usage & Precond', 'Entry, args, obs & calibration'], ['Deps & Scope', 'Subskill versions · Evidence'], ['Links', 'Trade-offs · Scene · Experience']] },
+    { badge: 'SKILL', cls: 'pb-blue', title: 'Skill (Executable)', desc: 'Executable scripts and code modules across all granularities, composable from low-level tools to full tasks.', items: [['Env & Platform', 'Sim / Real / Cross-env'], ['Level & Version', 'L0–L4 · Recommended & history'], ['Usage & Precond', 'Entry, args, obs & calibration'], ['Deps & Scope', 'Subskill versions · Evidence'], ['Links', 'Trade-offs · Scene · Experience']] },
     { badge: 'SCENE', cls: 'pb-green', title: 'Scene (Reusable Env)', desc: 'Inheritable environment assets. Same robot/gripper models share platform skills while binding local calibration at runtime.', items: [['Sim Scene', 'Robot, objects, geometry & physics'], ['Sim Config', 'Cameras, init states & layout'], ['Real Scene', 'Workbench layout & object sizes'], ['Setup', 'Reset procedure & reference photos'], ['Calibration', 'Required sensor/frame checks']] },
     { badge: 'EXPERIENCE', cls: 'pb-orange', title: 'Experience (Notes)', desc: 'Markdown-first knowledge cards readable by both researchers and AI agents debugging specific failure modes.', items: [['Rationale', 'Why a method was chosen'], ['Failure Analysis', 'Typical deviations & root causes'], ['Transfer Gap', 'Key Sim-to-Real differences'], ['Boundaries', 'Valid scope & human involvement'], ['Links', 'Bound to Skill / Scene versions']] }
   ]
 };
 
 const LEVELS = {
-  zh: [['L0', 'Primitive Skill', '取图、状态读取、夹爪动作、轨迹执行'], ['L1', 'Atomic Skill', '局部对中、试抬、持握检查'], ['L2', 'Composite Skill', '完整抓取、双臂交接、搬运'], ['L3', 'Task Skill', '笔入笔筒、倾倒、搭塔']],
-  en: [['L0', 'Primitive Skill', 'Image capture, state read, gripper, trajectory'], ['L1', 'Atomic Skill', 'Local align, trial lift, grasp check'], ['L2', 'Composite Skill', 'Full grasp, handover, carry'], ['L3', 'Task Skill', 'Pen-into-holder, pouring, stacking']]
+  zh: [['L0', 'Primitive Skill', '取图、状态读取、夹爪动作、轨迹执行'], ['L1', 'Atomic Skill', '局部对中、试抬、持握检查'], ['L2', 'Composite Skill', '完整抓取、双臂交接、搬运'], ['L3', 'Task Skill', '笔入笔筒、倾倒、搭塔'], ['L4','System Skill','多任务或多机器人编排']],
+  en: [['L0', 'Primitive Skill', 'Image capture, state read, gripper, trajectory'], ['L1', 'Atomic Skill', 'Local align, trial lift, grasp check'], ['L2', 'Composite Skill', 'Full grasp, handover, carry'], ['L3', 'Task Skill', 'Pen-into-holder, pouring, stacking'], ['L4','System Skill','Multi-task or multi-robot orchestration']]
 };
 
 const SKILL_TREE = {
@@ -1285,8 +1308,8 @@ const CONTRIB_STEPS = {
   en: ['Fork', 'Search Assets', 'Reuse or Build', 'Check & Document', 'Open PR', 'Maintainer Review', 'Merge & Index']
 };
 const CONTRIB_ROWS = {
-  zh: [['类型', '提交时需要说明的内容'], ['新 Skill', '实现、接口、调用条件、示例、依赖及当前验证结果'], ['Skill 新版本', '来源版本、变更内容、影响范围与验证记录'], ['新 Scene', '场景构成、初始化方式、资源来源和使用方法'], ['Experience', '背景、观察、分析、适用条件与相关证据']],
-  en: [['Contribution', 'Required Documentation'], ['New Skill', 'Implementation, interface, preconditions, examples, deps & verification'], ['New Skill Version', 'Base version, changes, impact scope & verification record'], ['New Scene', 'Scene composition, reset method, asset source & usage guide'], ['Experience', 'Context, observations, analysis, valid scope & evidence']]
+  zh: [['类型', '提交时需要说明的内容'], ['新动作或 Skill', '先查已有动作。提交差异、验收条件、示例和精确依赖。'], ['本体与场景变体', '引用机器人、夹爪、传感器与基础场景版本。'], ['追加证据', '提供版本、条件、判据与结果。历史观察单独标注。'], ['Skill 新版本', '来源版本、变更内容、影响范围与验证记录'], ['新 Scene', '场景构成、初始化方式、资源来源和使用方法'], ['Experience', '背景、观察、分析、适用条件与相关证据']],
+  en: [['Contribution', 'Required Documentation'], ['Action or Skill', 'Compare existing actions. Include success criteria, examples and pinned dependencies.'], ['Embodiment or variant', 'Pin robot, gripper, sensors and base scene.'], ['Evidence', 'Record version, context, criteria and outcome. Label historical observations.'], ['New Skill Version', 'Base version, changes, impact scope & verification record'], ['New Scene', 'Scene composition, reset method, asset source & usage guide'], ['Experience', 'Context, observations, analysis, valid scope & evidence']]
 };
 const VIDEOS = {
   zh: [
@@ -1321,8 +1344,8 @@ const VIDEOS = {
   ]
 };
 const CASES = {
-  zh: [['仿真任务积累', '构建可复用的物理场景、基础技能与脚本迭代范式。'], ['真机笔入笔筒', '验证抓取、视觉对中、受控插入与释放撤离的分层闭环。'], ['颗粒倾倒（待完整验证）', '探索分段倾倒与状态反馈，明确标注真机待验证边界。'], ['搭塔阶段实验', '开展多阶段操作拆分、局部纠偏与稳定性边界探索。'], ['自主标定', '辅助建立传感器与执行器参考系，支撑真机拟合。'], ['桌面扫描', '探索从真实工作台构建可复用场景资产的 Real2Sim 流程。']],
-  en: [['Simulation Task Archive', 'Reusable physical scenes, base skills, and iterative scripting patterns.'], ['Real Pen-into-Holder', 'Layered loop covering grasp, visual alignment, insertion, and retreat.'], ['Granular Pouring (Pending)', 'Segmented pouring and feedback exploration; real bounds still pending.'], ['Block Stacking Study', 'Exploring multi-stage splits, local correction, and stability bounds.'], ['Auto-Calibration', 'Supporting frame alignment between sensors and manipulators.'], ['Desktop Scanning', 'Real2Sim workflows turning real workbenches into reusable scenes.']]
+  zh: [['桌面抓放 · 共享计划', '毛绒萝卜完成原地抬放，粉杯在运动前因观测超时停止。两者横移均待验证。'], ['真机笔入笔筒', '验证抓取、视觉对中、受控插入与释放撤离的分层闭环。'], ['颗粒倾倒（待完整验证）', '探索分段倾倒与状态反馈，明确标注真机待验证边界。'], ['搭塔阶段实验', '开展多阶段操作拆分、局部纠偏与稳定性边界探索。'], ['自主标定', '辅助建立传感器与执行器参考系，支撑真机拟合。'], ['桌面扫描', '探索从真实工作台构建可复用场景资产的 Real2Sim 流程。']],
+  en: [['Shared tabletop plans', 'The plush carrot was lifted in place. Stale video stopped the cup trial before motion. Both lateral transfers await testing.'], ['Real Pen-into-Holder', 'Layered loop covering grasp, visual alignment, insertion, and retreat.'], ['Granular Pouring (Pending)', 'Segmented pouring and feedback exploration; real bounds still pending.'], ['Block Stacking Study', 'Exploring multi-stage splits, local correction, and stability bounds.'], ['Auto-Calibration', 'Supporting frame alignment between sensors and manipulators.'], ['Desktop Scanning', 'Real2Sim workflows turning real workbenches into reusable scenes.']]
 };
 const LICENSES = {
   zh: [['内容类别', '许可方案', '说明'], ['自有代码', 'PolyForm Noncommercial 1.0.0', '源码公开，供非商业用途使用'], ['自有文档、经验与场景媒体', 'CC BY-NC 4.0', '署名、非商业性使用'], ['原创模型与研究资产', 'PolyForm Noncommercial 1.0.0', '保留研究来源记录']],
@@ -1390,8 +1413,8 @@ function renderI18n() {
 
   document.getElementById('fQuery').placeholder = lang === 'zh' ? '搜索关键词 / Skill ID...' : 'Search keyword / Skill ID...';
   const sets = lang === 'zh'
-    ? [['fEnv', ['环境：全部', '仿真 (Sim)', '真机 (Real)', '跨环境工具']], ['fPlat', ['平台：全部', '通用或未声明', '单臂', '双臂', 'EX001']], ['fLevel', ['层级：全部', 'L0 Primitive', 'L1 Atomic', 'L2 Composite', 'L3 Task']], ['fStatus', ['验证状态：全部', '已验证', '阶段实验', '待验证', '结构示意']]]
-    : [['fEnv', ['Env: All', 'Simulation', 'Real-world', 'Cross-env']], ['fPlat', ['Platform: All', 'Generic or unspecified', 'Single-arm', 'Dual-arm', 'EX001']], ['fLevel', ['Level: All', 'L0 Primitive', 'L1 Atomic', 'L2 Composite', 'L3 Task']], ['fStatus', ['Status: All', 'Verified', 'Stage Study', 'Pending', 'Blueprint']]];
+    ? [['fEnv', ['环境：全部', '仿真 (Sim)', '真机 (Real)', '跨环境工具']], ['fPlat', ['平台：全部', '通用或未声明', '单臂', '双臂', 'EX001']], ['fLevel', ['层级：全部', 'L0 Primitive', 'L1 Atomic', 'L2 Composite', 'L3 Task', 'L4 System']], ['fStatus', ['验证状态：全部', '已验证', '部分验证', '实验中', '已弃用']]]
+    : [['fEnv', ['Env: All', 'Simulation', 'Real-world', 'Cross-env']], ['fPlat', ['Platform: All', 'Generic or unspecified', 'Single-arm', 'Dual-arm', 'EX001']], ['fLevel', ['Level: All', 'L0 Primitive', 'L1 Atomic', 'L2 Composite', 'L3 Task', 'L4 System']], ['fStatus', ['Status: All', 'Verified', 'Partial', 'Experimental', 'Deprecated']]];
   sets.forEach(([id, labels]) => Array.from(document.getElementById(id).options).forEach((o, i) => o.text = labels[i]));
 
   document.getElementById('stageGrid').innerHTML = STAGES[lang].map(s => `<div class="stage-card ${s[4] ? 'end' : ''}"><div class="stage-num">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p><div class="stage-out">${s[3]}</div></div>`).join('');
@@ -1445,73 +1468,136 @@ function renderInspector() {
   `;
 }
 
+let catalog = null;
+let pageIndex = 0;
+const pageSize = 9;
+const libraryBase = 'https://github.com/efc-robot/CapSule/blob/main/';
+const field = id => document.getElementById(id);
+
+function safeText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
 function switchLibTab(tab) {
   libTab = tab;
-  document.querySelectorAll('.lib-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  document.getElementById('skillFilters').style.display = tab === 'skills' ? 'flex' : 'none';
+  pageIndex = 0;
   renderLibrary();
 }
 
-let publicSkills = null;
-let publicAssets = {scenes: [], experience: []};
+function setChoices(id, title, rows) {
+  const menu = field(id);
+  const previous = menu.value;
+  menu.replaceChildren(new Option(title, 'all'), ...rows.map(([value, name]) => new Option(name, value)));
+  if (rows.some(([value]) => value === previous)) menu.value = previous;
+  menu.setAttribute('aria-label', title);
+}
 
+function linkTo(url, text) {
+  if (!url || !url.startsWith(libraryBase)) return '';
+  return `<a href="${safeText(url)}" target="_blank" rel="noopener">${safeText(text)} ↗</a>`;
+}
+
+function assetCard(id, version, heading, detail, tags, links) {
+  return `<article class="lib-card">
+    <div class="lib-card-top"><span class="lib-id">${safeText(id)}</span><span class="lib-ver">${safeText(version)}</span></div>
+    <h4>${safeText(heading)}</h4><p>${safeText(detail)}</p>
+    <div class="lib-tags">${tags.map(t=>`<span class="tag-sm">${safeText(t)}</span>`).join('')}</div>
+    <div class="lib-links">${links.join('')}</div></article>`;
+}
+
+function renderLibrary(reset = false) {
+  if (!catalog) return;
+  if (reset === true) pageIndex = 0;
+  const z = lang === 'zh';
+  const names = z ? ['技能','场景','本体','场景变体','证据','经验'] :
+                    ['Skills','Scenes','Embodiments','Variants','Evidence','Experience'];
+  document.querySelectorAll('.lib-tab').forEach((tab,i) => {
+    tab.textContent = names[i];
+    tab.classList.toggle('active', tab.dataset.tab === libTab);
+    tab.setAttribute('aria-pressed', tab.dataset.tab === libTab);
+  });
+  const actions = catalog.domains.flatMap(d => d.actions);
+  const actionMap = new Map(actions.map(a=>[a.id, a]));
+  const stats = [catalog.domains.length, actions.length, catalog.skills.length, catalog.source.raw_files];
+  const titles = z ? ['动作领域','动作定义','技能实现','源码记录'] : ['Domains','Actions','Skills','Source records'];
+  field('libStats').innerHTML = stats.map((n,i)=>`<span><b>${n}</b> ${titles[i]}</span>`).join('');
+  const skillsView = libTab === 'skills';
+  field('skillFilters').style.display = skillsView ? 'flex' : 'none';
+  field('registryGuide').href = libraryBase + (z?'docs/REGISTRY.md':'docs/REGISTRY.en.md');
+  field('registryGuide').textContent = z?'v0.2 · 命令行与资产注册指南 ↗':'v0.2 · CLI and registration guide ↗';
+  field('libRepo').href = libraryBase + (z?'library/README.md':'library/README.en.md');
+  field('libInfra').href = libraryBase + (z?'library/infrastructure-assets.md':'library/infrastructure-assets.en.md');
+  setChoices('fDomain',z?'全部领域':'All domains',catalog.domains.map(d=>[d.id,d[lang]]));
+  const domain = field('fDomain').value;
+  setChoices('fAction',z?'全部动作':'All actions',actions.filter(a=>domain==='all'||a.domain===domain).map(a=>[a.id,a[lang]]));
+  const selected = actionMap.get(field('fAction').value);
+  field('criterion').textContent = skillsView && selected ? (z?'完成条件 · ':'Success · ') + selected['success_'+lang] : '';
+  const current = name => field(name).value;
+  const env = current('fEnv'), plat = current('fPlat'), level = current('fLevel'), status = current('fStatus');
+  const q = current('fQuery').trim().normalize('NFKC').toLowerCase().split(/\s+/);
+  const statusKeys = {verified:'verified',partial:'stage',experimental:'pending',deprecated:'deprecated'};
+  const statusNames = z ? {verified:'已验证',partial:'部分验证',experimental:'实验中',deprecated:'已弃用'} :
+                          {verified:'Verified',partial:'Partial',experimental:'Experimental',deprecated:'Deprecated'};
+  const modes = z ? {'adapter-required':'需适配','offline-verified':'离线验证','source-only':'源码参考'} :
+                    {'adapter-required':'Adapter required','offline-verified':'Offline checks','source-only':'Source only'};
+  function matches(s) {
+    const labels = s.capabilities.flatMap(id => {
+      const a = actionMap.get(id);
+      return [id, a.zh, a.en, ...a.aliases];
+    });
+    const text = [s.id, s.nameZh, s.nameEn, ...labels, ...s.platforms].join(' ').normalize('NFKC').toLowerCase();
+    const arms = s.arm_count===1 ? 'single' : s.arm_count===2 ? 'dual' : 'generic';
+    return (domain==='all'||s.domains.includes(domain)) && (!selected||s.capabilities.includes(selected.id)) &&
+      (env==='all'||s.environment===env||(env==='cross'&&s.environment==='shared')) &&
+      (plat==='all'||plat===arms||s.platforms.includes(plat)) && (level==='all'||s.level===level) &&
+      (status==='all'||statusKeys[s.status]===status) && q.every(term=>text.includes(term));
+  }
+  const assetList = catalog[libTab];
+  const items = skillsView ? catalog.skills.filter(matches) : Array.isArray(assetList) ? assetList : Object.values(assetList);
+  function card(s) {
+    if (skillsView) {
+      const links = [linkTo(z?s.spec:s.specEn,z?'说明':'Guide'),linkTo(s.code,z?'代码':'Code'),
+        linkTo(s.evidence,z?'证据':'Evidence'),linkTo(s.manifest,z?'清单':'Manifest'),linkTo(s.archive,z?'来源':'Source')];
+      const labels = s.capabilities.map(id=>actionMap.get(id)[lang]);
+      const environment = z ? {real:'真机',sim:'仿真',shared:'共享'}[s.environment] : s.environment;
+      return assetCard(s.id,s.version,z?s.nameZh:s.nameEn,labels.join(' · '),
+        [s.level, environment, ...s.platforms, statusNames[s.status], modes[s.execution_status]],links);
+    }
+    const detail = {embodiments:[s.robot,s.gripper,...(s.sensors||[])],variants:[s.base,s.embodiment],
+      observations:[s.skill,s.variant],scenes:[s.status],experience:[s.status]}[libTab].filter(Boolean).join(' · ');
+    const url = s.path ? libraryBase+s.path : z?s.href:s.hrefEn;
+    return assetCard(s.id,s.version||s.result||'—',s[lang]||(z?s.nameZh:s.nameEn),detail,
+      [s.scope,s.environment,s.platform].filter(Boolean),[linkTo(url,z?'打开记录':'View record')]);
+  }
+  const pages = Math.max(1,Math.ceil(items.length/pageSize));
+  pageIndex = Math.min(Math.max(pageIndex,0),pages-1);
+  field('libGrid').innerHTML = items.slice(pageIndex*pageSize,(pageIndex+1)*pageSize).map(card).join('') ||
+    (z?'没有匹配项，试试清除筛选。':'No matches. Try clearing filters.');
+  field('libCount').textContent = (z?'共 '+items.length+' 项':items.length+' results')+'   ·   '+(pageIndex+1)+' / '+pages;
+  field('libPrev').disabled = pageIndex===0;
+  field('libNext').disabled = pageIndex+1===pages;
+  field('libPrev').textContent = z?'← 上一页':'← Previous';
+  field('libNext').textContent = z?'下一页 →':'Next →';
+  field('libReset').textContent = z?'清除筛选':'Clear filters';
+}
+
+field('libReset').onclick = () => {
+  field('skillFilters').querySelectorAll('select').forEach(menu=>menu.value='all');
+  field('fQuery').value='';
+  renderLibrary(true);
+};
+field('libPrev').onclick = () => { pageIndex--; renderLibrary(); };
+field('libNext').onclick = () => { pageIndex++; renderLibrary(); };
 async function loadCapabilityIndex() {
   try {
-    const response = await fetch('capability-index.json', { cache: 'no-cache' });
+    const response = await fetch('capability-index.json', {cache:'no-cache'});
     if (!response.ok) throw new Error('Catalog returned ' + response.status);
-    const catalog = await response.json();
-    publicAssets = {scenes: catalog.scenes, experience: catalog.experience};
-    publicSkills = catalog.skills.map(skill => ({
-      id: skill.id, nameZh: skill.nameZh, nameEn: skill.nameEn,
-      descZh: skill.descZh, descEn: skill.descEn, env: skill.environment,
-      plat: skill.arm_count === 1 ? 'single' : skill.arm_count === 2 ? 'dual' : 'generic', platforms: skill.platforms, level: skill.level, ver: skill.version,
-      status: skill.status === 'verified' ? 'verified' : skill.status === 'partial' ? 'stage' : 'pending',
-      links: { spec: skill.spec, specEn: skill.specEn, code: skill.code, evidence: skill.evidence, versions: skill.manifest, source: skill.archive }
-    }));
+    catalog = await response.json();
     renderLibrary();
   } catch (error) {
-    document.getElementById('libGrid').innerHTML = '<p>' + (lang === 'zh' ? '完整目录暂时无法加载。请打开 GitHub Library。' : 'The full catalog is temporarily unavailable. Open the GitHub Library.') + '</p>';
+    field('libGrid').textContent = lang==='zh'?'目录暂时无法加载，请打开 GitHub Library。':'Open the GitHub Library while this catalog is unavailable.';
   }
 }
-
-function safeText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function renderLibrary() {
-  const grid = document.getElementById('libGrid');
-  const z = lang === 'zh';
-  if (libTab === 'skills') {
-    if (!publicSkills) return;
-    const q = document.getElementById('fQuery').value.trim().toLowerCase();
-    const env = document.getElementById('fEnv').value, plat = document.getElementById('fPlat').value, lv = document.getElementById('fLevel').value, st = document.getElementById('fStatus').value;
-    const envL = { sim: z ? '仿真' : 'Sim', real: z ? '真机' : 'Real', shared: z ? '共享' : 'Shared', cross: z ? '跨环境' : 'Cross' };
-    const platL = { generic: z ? '通用或未声明' : 'Generic or unspecified', single: z ? '单臂' : 'Single', dual: z ? '双臂' : 'Dual' };
-    const stL = { verified: [z ? '已验证' : 'Verified', 'ok'], stage: [z ? '阶段实验' : 'Stage Study', ''], pending: [z ? '待验证' : 'Pending', 'pend'], blueprint: [z ? '结构示意' : 'Blueprint', ''] };
-    const items = publicSkills.filter(s =>
-      (env === 'all' || s.env === env || (env === 'cross' && s.env === 'shared')) && (plat === 'all' || s.plat === plat || s.platforms.includes(plat)) &&
-      (lv === 'all' || s.level === lv) && (st === 'all' || s.status === st) &&
-      (!q || `${safeText(s.id)} ${s.nameZh} ${s.nameEn} ${s.descZh} ${s.descEn}`.toLowerCase().includes(q))
-    );
-    grid.innerHTML = items.length ? items.map(s => `
-      <article class="lib-card">
-        <div class="lib-card-top"><span class="lib-id">${safeText(s.id)}</span><span class="lib-ver">${safeText(s.ver)}</span></div>
-        <h4>${safeText(z ? s.nameZh : s.nameEn)}</h4>
-        <p>${safeText(z ? s.descZh : s.descEn)}</p>
-        <div class="lib-tags"><span class="tag-sm">${s.level}</span><span class="tag-sm">${envL[s.env]}</span><span class="tag-sm">${platL[s.plat]}</span><span class="tag-sm ${stL[s.status][1]}">${stL[s.status][0]}</span></div>
-        <div class="lib-links"><a href="${z ? s.links.spec : s.links.specEn}" target="_blank" rel="noopener">${z ? '说明 ↗' : 'Spec ↗'}</a><a href="${s.links.code}" target="_blank" rel="noopener">${z ? '源码 ↗' : 'Code ↗'}</a><a href="${s.links.evidence}" target="_blank" rel="noopener">${z ? '证据 ↗' : 'Evidence ↗'}</a><a href="${s.links.versions}" target="_blank" rel="noopener">${z ? '清单 ↗' : 'Manifest ↗'}</a><a href="${s.links.source}" target="_blank" rel="noopener">${z ? '来源 ↗' : 'Source ↗'}</a></div>
-      </article>`).join('') : `<p style="color:var(--ink-3)">${z ? '没有匹配的示例条目。' : 'No matching entries.'}</p>`;
-  } else {
-    grid.innerHTML = publicAssets[libTab].map(x => `
-      <article class="lib-card">
-        <div class="lib-card-top"><span class="lib-id">${safeText(x.id)}</span><span class="lib-ver">${safeText(x.version)}</span></div>
-        <h4>${safeText(z ? x.nameZh : x.nameEn)}</h4>
-        <p>${safeText(x.status)}</p>
-        <div class="lib-links">${x.href ? '<a href="' + (z ? x.href : x.hrefEn) + '" target="_blank" rel="noopener">' + (z ? '查看公开资产清单 ↗' : 'View public asset inventory ↗') + '</a>' : '<span>' + (z ? '整理后补充仓库入口' : 'Links populated post-inventory') + '</span>'}</div>
-      </article>`).join('');
-  }
-}
-
 renderI18n();
 loadCapabilityIndex();
 </script>

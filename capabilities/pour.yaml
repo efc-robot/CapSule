@@ -1,0 +1,45 @@
+id: pour
+zh: 倾倒与控流
+en: Pouring and flow control
+owner: capsule-maintainers
+source_category: task
+actions:
+- id: pour-target
+  zh: 倾倒定位
+  en: Plan pouring pose
+  aliases: []
+  success_zh: 返回瓶身与末端目标
+  success_en: Return vessel and tool targets
+  skills:
+  - shared/pour-target-geometry
+- id: pace-pour
+  zh: 控流节拍
+  en: Pace pouring
+  aliases: []
+  success_zh: 生成受控分段序列
+  success_en: Generate a paced sequence
+  skills:
+  - shared/slow-pour-pacing
+- id: pour-material
+  zh: 倾倒
+  en: Pour material
+  aliases:
+  - 倒水
+  - 倒入
+  - pour
+  success_zh: 按场景判据核验目标容器留存
+  success_en: Check retention under scene criteria
+  skills:
+  - sim/liquid-observed-pour-sequence
+  - sim/ex00185-desktop-pour-round5
+  - sim/robodojo-liquid
+  - real/ex00185-particle-pour-baseline
+- id: count-particles
+  zh: 颗粒分类与留存
+  en: Classify particles
+  aliases: []
+  success_zh: 按区域核对粒子数
+  success_en: Check counts by region
+  skills:
+  - sim/particle-pour-region-classification
+  - sim/ex00185-particle-pour-audit

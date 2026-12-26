@@ -14,18 +14,15 @@ CapSule accepts contributions through forks and pull requests reviewed by design
 | Keep versions immutable | Publish improvements to the same route as new versions. Preserve prior packages. Add new validation records as Experience linked to the tested version and Scene. |
 | Recommend based on evidence | Maintainers compare scenes, criteria and evidence. Keep candidates side by side when evidence is limited. Distinguish offline, simulation and hardware results. |
 
-For new Skills and versions, **complete the required relationship section** in the [PR template](.github/PULL_REQUEST_TEMPLATE.md). Update the [English](library/capabilities.en.md) and [Chinese](library/capabilities.md) guides with the goal, environment, level and versioned guide link. Maintainers review overlap and added value and request missing comparisons.
+New Skills and versions must fill out the [relationship section](.github/PULL_REQUEST_TEMPLATE.md). Reviewers compare inputs, success criteria, methods and evidence. CI lists related implementations for review.
 
 <a id="add-capability"></a>
 
-## Adding an action category
+## Adding an action type
 
-Any contributor may propose a new category alongside its first example or group existing assets in a PR. Maintainers review it through the usual process. No advance reservation is needed.
+Anyone can propose an action with its first Skill or source example. Search aliases, open PRs and related scripts first. Reuse an action if its parameters express the same success criterion. For example, a new vision method for grasping can use `grasp-object`. A target torque can justify a distinct fastening criterion.
 
-1. **Compare goals and acceptance criteria.** Geometric and visual grasps both belong under Grasping. Tightening to a target torque could warrant Turning and fastening (illustrative ID `turn`). Add a row under an existing category for a finer step.
-2. **Update both guides.** Add a table entry and a corresponding section in [English](library/capabilities.en.md) and [Chinese](library/capabilities.md). Copy a nearby section and use the same unique lowercase English anchor in both files, such as `<a id="turn"></a>` linked by `#turn`. Include both names, scope and success criteria. Preserve existing anchors.
-3. **Link an example.** Include a versioned Skill guide, environment and level, or link a specific [archived script](library/source-assets.en.md) and describe the required adaptation. Open an issue for a request without an implementation. A Skill may serve several categories.
-4. **Explain the difference.** Compare the closest category and cite evidence in the PR. Maintainers check synonyms, anchors and links in both languages. The two Markdown guides define these groups and can reference existing Skill versions directly.
+Edit the bilingual YAML under `capabilities/` with the closest action, difference and example in your PR. For an existing action only declare `capabilities` in the new Skill. Use an external pin for a version change. Run `python -B scripts/check_generated.py --write` and include the generated diff. [Rules and templates](docs/REGISTRY.en.md)
 
 ## Skills and infrastructure scripts
 

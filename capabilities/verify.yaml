@@ -1,0 +1,73 @@
+id: verify
+zh: 验证、回放与恢复
+en: Verification, replay and recovery
+owner: capsule-maintainers
+source_category: replay
+actions:
+- id: home-check
+  zh: 归位检查
+  en: Check home state
+  aliases: []
+  success_zh: 返回归位状态检查结果
+  success_en: Return homing checks
+  skills:
+  - real/ex001-post-home-controller-check
+  - real/ex00185-home-check
+- id: check-freshness
+  zh: 时序核验
+  en: Check freshness
+  aliases: []
+  success_zh: 拒绝无效或过期采样
+  success_en: Reject invalid or stale samples
+  skills:
+  - real/ex00165-observation-clock-check
+  - shared/tower-evidence-packet-check
+- id: support-check
+  zh: 接触与净空核验
+  en: Check support and clearance
+  aliases: []
+  success_zh: 判断支撑或间隙约束
+  success_en: Assess support or clearance constraints
+  skills:
+  - shared/tower-contact-veto
+  - sim/bowls-table-clearance
+  - sim/tower-support-contact
+- id: stability
+  zh: 释放稳定性
+  en: Check stability
+  aliases: []
+  success_zh: 判断释放后的姿态漂移
+  success_en: Assess pose drift after release
+  skills:
+  - sim/tower-release-stability
+- id: liquid-check
+  zh: 流体状态核验
+  en: Check liquid state
+  aliases: []
+  success_zh: 核对采样边界或状态差异
+  success_en: Check sample boundaries or state differences
+  skills:
+  - shared/liquid-boundary-readback
+  - shared/liquid-state-audit
+- id: resume-check
+  zh: 接续入口判断
+  en: Select restart
+  aliases: []
+  success_zh: 核对状态并判断可接续点
+  success_en: Check state for a compatible restart
+  skills:
+  - sim/tower-entry-classification
+  - sim/toast-screened-start-check
+- id: replay
+  zh: 回放
+  en: Replay
+  aliases: []
+  success_zh: 按指定状态或轨迹核验回放
+  success_en: Check playback against recorded states or paths
+  skills:
+  - sim/ex001-tower-real2sim-replay
+  - sim/isaac-episode-state-replay
+  - sim/toast-screened-trajectory-replay
+related:
+- shared/tower-grip-aperture-check
+- sim/ex00185-particle-pour-audit

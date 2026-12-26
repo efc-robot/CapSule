@@ -1,0 +1,5 @@
+{
+  "scope": "Mock owner and real wrapper contract tests only",
+  "hardware_verified": false,
+  "tests": "tests/test_ex001_tabletop.py"
+}

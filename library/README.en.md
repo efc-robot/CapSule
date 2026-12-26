@@ -4,7 +4,7 @@
 
 Choose a capability by goal, find an implementation by environment and Skill ID, then pin a version. For example, to lift an object off a simulated table, browse [grasping](capabilities.en.md#grasp) and check which candidates verify lift. Explain reuse and differences in your PR using the [contribution guide](../CONTRIBUTING.en.md).
 
-The Library gives researchers and AI agents access to Skills, Scenes, Experience, and archived source. The Library indexes 728 source records, 684 original SHA-256 digests, and 44 duplicate copies. It includes 724 Python source files and four explanation placeholders. The catalog contains 92 Skills. 149 unique source digests map to 89 Skill IDs, including hash-matched aliases and historical copies. The remaining sources are searchable by path, digest, and imports. Environment and L0-L4 counts are recorded in catalog.json.
+The Library gives researchers and AI agents access to Skills, Scenes, Experience, and archived source. The Library indexes 728 source records, 684 original SHA-256 digests, and 44 duplicate copies. It includes 724 Python source files and four explanation placeholders. The catalog counts implementations by environment and ID. 149 unique source digests map to 89 Skill IDs, including hash-matched aliases and historical copies. The remaining sources are searchable by path, digest, and imports. Environment and L0-L4 counts are recorded in catalog.json.
 
 ## How Skills and infrastructure scripts relate
 
@@ -35,4 +35,6 @@ Eleven shared plus sixteen real/sim computational Skills include bilingual contr
 
 `experimental` marks an experimental version. Source path, entry symbol, and package structure checks cover only those specific items. Consult each version’s evidence for original runtime, hardware, and task-level verification. Entries marked `migration-target` track work still to be migrated.
 
-`capsule search`, `capsule inspect`, and `library.load` are proposed interfaces.
+## Registry and CLI
+
+Search by alias, inspect versions and check pinned dependencies. [v0.2 registry guide](../docs/REGISTRY.en.md)

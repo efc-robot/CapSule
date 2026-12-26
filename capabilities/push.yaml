@@ -1,0 +1,46 @@
+id: push
+zh: 推动与滑动
+en: Pushing and sliding
+owner: capsule-maintainers
+source_category: motion
+actions:
+- id: push-object
+  zh: 推动
+  en: Push object
+  aliases: []
+  success_zh: 目标按方向移动
+  success_en: Move the object in the requested direction
+  skills:
+  - sim/sim-push-object
+- id: plan-push
+  zh: 生成推动计划
+  en: Plan a push
+  aliases: []
+  success_zh: 返回推移方向和距离
+  success_en: Return push direction and distance
+  skills: []
+- id: slide
+  zh: 滑至边缘
+  en: Slide to edge
+  aliases: []
+  success_zh: 目标移至可抓取边缘
+  success_en: Reach a graspable edge
+  skills:
+  - sim/sim-slide-to-table-edge
+- id: drawer
+  zh: 抽屉操作
+  en: Operate drawer
+  aliases: []
+  success_zh: 达到指定关节开度
+  success_en: Reach target joint opening
+  skills:
+  - sim/sim-braced-drawer
+- id: turn-tile
+  zh: 翻牌
+  en: Turn tiles
+  aliases: []
+  success_zh: 目标牌达到要求朝向
+  success_en: Reach target tile orientation
+  skills:
+  - sim/mahjong-reveal-targets
+  - sim/mahjong-topple-tile

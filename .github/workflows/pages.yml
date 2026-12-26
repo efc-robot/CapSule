@@ -1,11 +1,8 @@
 name: Deploy CapSule website
 
+# The live Pages fork pulls organization main daily and on dispatch.
+# Keep this workflow for explicit deployment to the organization site.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "docs/site/**"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:

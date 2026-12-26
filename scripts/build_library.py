@@ -4,7 +4,13 @@ from pathlib import Path
 import ast
 import hashlib
 import json
+import re
 import yaml
+
+if __package__:
+    from .asset_registry import build_registry, recommendations, render_registry
+else:
+    from asset_registry import build_registry, recommendations, render_registry
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / 'library'
@@ -28,9 +34,14 @@ def cell(s):
 
 def link(path, label):
     return f'[{cell(label)}]({path})'
+
+
+def public_label(value):
+    return re.sub(r'(?i)ex001(?:-| )?(?:65|85)(?: 号)?(?=-| |$)', lambda m: m[0][:5], value)
+
+
 def main():
-    catalog = data(LIBRARY / 'catalog.json')
-    previous = {(x['environment'], x['id']): x for x in catalog['skills']}
+    catalog = dict(project=data(LIBRARY / 'catalog.json')['project'])
     versions = defaultdict(list)
     for path in sorted((ROOT / 'skills').glob('*/*/*/skill.yaml')):
         doc = yaml.safe_load(path.read_text(encoding='utf-8'))
@@ -38,37 +49,35 @@ def main():
         if (env, skill, version) != (doc['environment'], doc['id'], str(doc['version'])):
             raise ValueError(f'Manifest path mismatch: {path}')
         versions[env, skill].append((path, doc))
+    pins = recommendations(ROOT, versions)
+    manifests = {}
     source_skill = defaultdict(set)
     counts = {env: dict.fromkeys((f'L{i}' for i in range(5)), 0) for env in ('sim', 'real', 'shared')}
     source_records = data(ROOT / 'docs/inventory/full-source-archive.json')['records']
     by_digest = defaultdict(list)
+    by_path = defaultdict(list)
     for row in source_records:
+        by_path[row['public_path']].append({k: row[k] for k in ('root','path','original_sha256')})
         by_digest[row['public_sha256']].append(row['original_sha256'])
     skills = []
     for (env, sid), group in sorted(versions.items()):
-        old = previous.get((env, sid), {})
+        pin = pins[env, sid]
         group.sort(key=lambda item: tuple(map(int, item[0].parent.name.split('.'))))
-        preferred = [(p,d) for p,d in group if d.get('recommended')]
-        if len(preferred) > 1:
-            raise ValueError(f'Multiple recommended versions: {env}/{sid}')
-        path, doc = preferred[0] if preferred else next(((p,d) for p,d in group if p.parent.name == old.get('recommended_version')), group[-1])
+        path, doc = next((p, d) for p, d in group if p.parent.name == pin['version'])
         for package, m in group:
             version_key = f'{env}/{sid}@{package.parent.name}'
+            manifests[version_key] = m
             origin = m.get('source') or {}
             if isinstance(origin, dict) and origin.get('archive_path'):
                 source_skill[origin['archive_path']].add(version_key)
                 source_skill[origin['archive_path'].removeprefix('archive/source/')].add(version_key)
                 if origin.get('public_sha256'):
-                    for source_record in source_records:
-                        if source_record.get('public_sha256') == origin['public_sha256']:
-                            source_skill[source_record['root'] + '/' + source_record['path']].add(version_key)
+                    for original in by_digest[origin['public_sha256']]:
+                        source_skill[original].add(version_key)
             for py in package.parent.rglob('*.py'):
                 digest = hashlib.sha256(py.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
                 for original in by_digest[digest]:
                     source_skill[original].add(version_key)
-                for source_record in source_records:
-                    if source_record.get('public_sha256') == digest:
-                        source_skill[source_record['root'] + '/' + source_record['path']].add(version_key)
         version = path.parent.name
         counts[env][doc['level']] += 1
         entry = doc.get('entrypoint')
@@ -87,8 +96,9 @@ def main():
                       hosts=[dict(platform=platform, level=doc['level'], entrypoint=entry, dependencies=doc.get('dependencies', []), skill_dependencies=doc.get('skill_dependencies', []), preconditions=doc.get('preconditions', []), postconditions=doc.get('postconditions', []), limitations=doc.get('limitations', []), evidence=doc.get('evidence', [])) for platform in doc.get('platforms', [])])
         for name, candidate in [('code',code),('spec_zh',path.with_name('SKILL.md')),('spec_en',path.with_name('SKILL.en.md')),('demo',path.with_name('example.py')),('evidence',path.parent/'evidence/validation.json')]:
             if candidate.is_file(): record[name]='../'+candidate.relative_to(ROOT).as_posix()
+        record['capabilities'] = list(doc.get('capabilities', []))
+        record['selection'] = pin
         skills.append(record)
-    targets = []
     summary = Counter()
     digest_refs = defaultdict(set)
     for row in source_records:
@@ -105,7 +115,6 @@ def main():
         row['related_skills'] = sorted(digest_refs[row['original_sha256']])
         row['related_skill_ids'] = sorted({skill.split('@')[0].split('/', 1)[1] for skill in row['related_skills']})
         row['usage'] = 'see-skill' if row['related_skills'] else 'archive-only'
-        row['original_source_records'] = [dict(root=x['root'], path=x['path'], original_sha256=x['original_sha256']) for x in source_records if x.get('public_path') == row['public_path']]
         row['verification'] = 'source-indexed'
         row.setdefault('license', 'PolyForm-Noncommercial-1.0.0' if p.suffix == '.py' else 'CC-BY-NC-4.0')
         row.setdefault('declared_license', row['license'])
@@ -127,7 +136,7 @@ def main():
                 row['summary'] = (doc.splitlines()[0] if doc else p.stem)[:180]
                 row['imports'] = sorted({n.module or ('.'*n.level) for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)} | {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names})
                 row['dependency_sources'] = row['imports']
-        row['original_source_records'] = [dict(root=x['root'], path=x['path'], original_sha256=x['original_sha256']) for x in source_records if x.get('public_path') == row['public_path']]
+        row['original_source_records'] = by_path[row['public_path']]
         summary[row['publication']] += 1
     totals = dict(raw_files=len(source_records), unique_assets=len(digest_refs), duplicate_file_count=len(source_records)-len(digest_refs),
                   source_snapshot=sum(row['publication'] != 'local-original' for row in source_records), redacted_for_publication=sum(row['publication'] == 'parameterize-site-config' for row in source_records), local_only=sum(row['publication'] == 'local-original' for row in source_records), source_formats=dict(Counter(Path(row['public_path']).suffix.lower() or '[no extension]' for row in source_records)), direct_source_links=sum(bool(v) for v in digest_refs.values()), publication=dict(summary))
@@ -173,7 +182,12 @@ def main():
                 entry = row['entry_en' if en else 'entry']
                 lines.append(f"| {row['id']} | {row.get('version', '—')} | {row['status']} | {link(entry, row['title' if en else 'title_zh'])} |")
             save(LIBRARY / (kind + ('.en.md' if en else '.md')), '\n'.join(lines))
-    catalog.update(schema_version=4, skills=skills, scenes=scenes, experience=experiences, skill_counts=counts,
+    categories = {row['id'] for row in data(LIBRARY / 'infrastructure-assets.json')['taxonomy']}
+    registry = build_registry(ROOT, skills, manifests, scenes, categories)
+    for english in (False, True):
+        filename = 'capabilities.en.md' if english else 'capabilities.md'
+        save(LIBRARY / filename, render_registry(registry, skills, english))
+    catalog.update(schema_version=5, **registry, skills=skills, scenes=scenes, experience=experiences, skill_counts=counts,
                    full_source_archive=dict(**totals, index='source-assets.json'))
     emit(LIBRARY/'catalog.json',catalog)
 
@@ -182,7 +196,7 @@ def main():
 
     site_skills = []
     for skill in skills:
-        site_skills.append(dict(id=skill['id'], environment=skill['environment'], level=skill['level'],
+        site_skills.append(dict(id=skill['id'], capabilities=skill['capabilities'], domains=skill['domains'], environment=skill['environment'], level=skill['level'],
                                 version=skill['recommended_version'], status=skill['status'],
                                 runtime_verified=skill['runtime_verified'], platforms=skill['platforms'],
                                 arm_count=skill['arm_count'], execution_status=skill['execution_status'],
@@ -196,8 +210,21 @@ def main():
         return [dict(id=r['id'], version=r.get('version', '—'), status=r['status'],
                      nameZh=r['title_zh'], nameEn=r['title'],
                      href=github(r['entry']), hrefEn=github(r['entry_en'])) for r in rows]
-    emit(ROOT/'docs/site/capability-index.json', dict(schema_version=2, skills=site_skills,
-         scenes=site_assets(scenes), experience=site_assets(experiences), counts=counts, source=totals))
+    # Public labels omit individual hardware numbers. Keep repository links resolvable.
+    def public_view(value):
+        if isinstance(value, list):
+            return [public_view(v) for v in value]
+        if isinstance(value, dict):
+            return {k: public_view(v) for k, v in value.items()
+                    if k not in ('source_sha256', 'intervention', 'artifact', 'owner', 'skills', 'sources', 'related')}
+        if not isinstance(value, str) or value.startswith('https://'):
+            return value
+        return public_label(value)
+
+    website = dict(schema_version=3, skills=site_skills, domains=registry['domains'],
+         embodiments=registry['embodiments'], variants=registry['variants'], observations=registry['observations'],
+         scenes=site_assets(scenes), experience=site_assets(experiences), counts=counts, source=totals)
+    emit(ROOT/'docs/site/capability-index.json', {key: public_view(value) for key, value in website.items()})
 
     target_path = ROOT / 'docs/inventory/unavailable-level-targets.json'
     if target_path.is_file():

@@ -1,0 +1,5 @@
+{
+  "scope": "Dispatch stop fixture and offline action sequence comparison, no new physics trial",
+  "hardware_verified": false,
+  "tests": "tests/test_ex001_tabletop.py"
+}

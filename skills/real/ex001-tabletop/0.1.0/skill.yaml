@@ -1,0 +1,73 @@
+{
+  "id": "ex001-tabletop",
+  "version": "0.1.0",
+  "environment": "real",
+  "level": "L2",
+  "status": "experimental",
+  "execution_status": "adapter-required",
+  "entrypoint": "skill.py:call",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "ownership": "original",
+  "description": "EX001 reviewed tabletop stage",
+  "description_en": "EX001 reviewed tabletop stage",
+  "description_zh": "EX001 桌面策略单阶段审核执行",
+  "platforms": [
+    "ex001"
+  ],
+  "arm_count": 1,
+  "inputs": [
+    "task",
+    "owner",
+    "planner",
+    "review",
+    "submit=False"
+  ],
+  "preconditions": [
+    "Supervised single-owner SDK session with active recording, matched calibration, site planner and independent reviewer."
+  ],
+  "postconditions": [
+    "Preview or one receipt state. No automatic continuation or resubmission."
+  ],
+  "dependencies": [
+    "pathlib",
+    "runpy",
+    "math",
+    "configured EX001 owner session and site planner with next_stage, check_observation and reserve"
+  ],
+  "skill_dependencies": [
+    "shared/ex001-orange-bottle-push@0.1.0",
+    "shared/ex001-pink-cup-transfer@0.1.0",
+    "shared/ex001-plush-carrot-transfer@0.1.0",
+    "real/ex00165-sdk-session@0.1.0",
+    "real/ex00165-readback-observe@0.1.0",
+    "real/ex00165-sdk-read@0.1.0",
+    "real/ex00165-motion-guard@0.1.0",
+    "real/ex00165-sdk-run-reviewed@0.1.0",
+    "real/ex00165-sdk-result@0.1.0"
+  ],
+  "source": {
+    "origin": "EX001 tabletop CAP experiment",
+    "archive_sha256": "7e3a17754d6783035fd81bbcf6082eb37766e00513c945076e673e74cc2453f4"
+  },
+  "coverage": {
+    "verified": [
+      "Mock owner and real wrapper contract tests only"
+    ],
+    "untested": [
+      "Hardware transfer"
+    ]
+  },
+  "strengths": [
+    "Versioned task and execution boundaries."
+  ],
+  "limitations": [
+    "Adapter required. Hardware unverified."
+  ],
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "runtime_verified": false,
+  "capabilities": [
+    "tabletop-stage"
+  ]
+}

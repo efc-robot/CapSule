@@ -15,3 +15,7 @@ A higher-level Skill is a script that calls lower-level Skills. Each node record
 An Agent searches the Library, reads the manifest and Skill guide, checks the Scene and current state, checks coverage and evidence, chooses a recommended version, and records exact dependency versions in its parent Skill.
 
 Published versions are immutable. Forks support independent research and robot-specific development. Reusable results return through pull requests.
+
+## Registry and CLI
+
+Search by alias, inspect versions and check pinned dependencies. [v0.2 registry guide](../docs/REGISTRY.en.md)

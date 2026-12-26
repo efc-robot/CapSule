@@ -41,3 +41,7 @@ Structural and offline checks cover public hashes, entry declarations, pixel err
 Read [AGENTS.en.md](../AGENTS.en.md), then the Library. Use catalog.json for recommended versions and usage-index.json for every version and its dependency clues. Inspect the exact guide and evidence. For further development, search source-assets.json and infrastructure categories for source implementations and existing Skill associations. Prepare the environment and contribute a new version with actual validation coverage.
 
 Regenerate indexes in order with python scripts/build_library.py, python scripts/build_source_categories.py, and python scripts/build_usage_index.py. Run python -B scripts/check_generated.py, python -B scripts/verify_capsule.py and python -B scripts/check_navigation.py. See the [contribution guide](../CONTRIBUTING.en.md) for versioning and collaboration.
+
+## Registry and CLI
+
+Search by alias, inspect versions and check pinned dependencies. [v0.2 registry guide](../docs/REGISTRY.en.md)

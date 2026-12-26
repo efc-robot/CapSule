@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "version_packages": 95,
-  "skill_ids": 92,
+  "version_packages": 101,
+  "skill_ids": 98,
   "method": "Manifest reading and AST inspection only. Sources are never imported or executed.",
   "versions": [
     {
@@ -47,6 +47,61 @@
       ],
       "limitations": [
         "Numeric predicate only; safe controller transition requires the additional evidence in restore_after_homing."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex001-tabletop",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "execution_status": "adapter-required",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 1,
+      "package": "skills/real/ex001-tabletop/0.1.0",
+      "manifest": "skills/real/ex001-tabletop/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "archive_source": null,
+      "declared_dependencies": [
+        "pathlib",
+        "runpy",
+        "math",
+        "configured EX001 owner session and site planner with next_stage, check_observation and reserve"
+      ],
+      "skill_dependencies": [
+        "shared/ex001-orange-bottle-push@0.1.0",
+        "shared/ex001-pink-cup-transfer@0.1.0",
+        "shared/ex001-plush-carrot-transfer@0.1.0",
+        "real/ex00165-sdk-session@0.1.0",
+        "real/ex00165-readback-observe@0.1.0",
+        "real/ex00165-sdk-read@0.1.0",
+        "real/ex00165-motion-guard@0.1.0",
+        "real/ex00165-sdk-run-reviewed@0.1.0",
+        "real/ex00165-sdk-result@0.1.0"
+      ],
+      "observed_imports": [
+        "math",
+        "pathlib",
+        "runpy",
+        "subprocess",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "skills/real/ex001-tabletop/0.1.0/example.py",
+        "skills/real/ex001-tabletop/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Supervised single-owner SDK session with active recording, matched calibration, site planner and independent reviewer."
+      ],
+      "limitations": [
+        "Adapter required. Hardware unverified."
       ],
       "evidence": [
         "evidence/validation.json"
@@ -1664,6 +1719,42 @@
       "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
     },
     {
+      "id": "ex001-orange-bottle-push",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "execution_status": "adapter-required",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 1,
+      "package": "skills/shared/ex001-orange-bottle-push/0.1.0",
+      "manifest": "skills/shared/ex001-orange-bottle-push/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "archive_source": null,
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "skill"
+      ],
+      "inspected_source_files": [
+        "skills/shared/ex001-orange-bottle-push/0.1.0/example.py",
+        "skills/shared/ex001-orange-bottle-push/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use the matched right-arm scene and calibration."
+      ],
+      "limitations": [
+        "Plan only. No device commands."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
       "id": "ex001-paired-feedback-phase",
       "environment": "shared",
       "version": "0.1.0",
@@ -1706,6 +1797,129 @@
       ],
       "limitations": [
         "Only phase selection. The original run owns joint/trajectory limits, kinematics, checks and callbacks. Invalid phase ranges are a caller error."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex001-pink-cup-transfer",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "execution_status": "adapter-required",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 1,
+      "package": "skills/shared/ex001-pink-cup-transfer/0.1.0",
+      "manifest": "skills/shared/ex001-pink-cup-transfer/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "archive_source": null,
+      "declared_dependencies": [
+        "pathlib",
+        "runpy"
+      ],
+      "skill_dependencies": [
+        "shared/ex001-transfer@0.1.0"
+      ],
+      "observed_imports": [
+        "pathlib",
+        "runpy",
+        "skill"
+      ],
+      "inspected_source_files": [
+        "skills/shared/ex001-pink-cup-transfer/0.1.0/example.py",
+        "skills/shared/ex001-pink-cup-transfer/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use the matched right-arm scene and calibration."
+      ],
+      "limitations": [
+        "Plan only. No device commands."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex001-plush-carrot-transfer",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "execution_status": "adapter-required",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 1,
+      "package": "skills/shared/ex001-plush-carrot-transfer/0.1.0",
+      "manifest": "skills/shared/ex001-plush-carrot-transfer/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "archive_source": null,
+      "declared_dependencies": [
+        "pathlib",
+        "runpy"
+      ],
+      "skill_dependencies": [
+        "shared/ex001-transfer@0.1.0"
+      ],
+      "observed_imports": [
+        "pathlib",
+        "runpy",
+        "skill"
+      ],
+      "inspected_source_files": [
+        "skills/shared/ex001-plush-carrot-transfer/0.1.0/example.py",
+        "skills/shared/ex001-plush-carrot-transfer/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use the matched right-arm scene and calibration."
+      ],
+      "limitations": [
+        "Plan only. No device commands."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex001-transfer",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "execution_status": "adapter-required",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 1,
+      "package": "skills/shared/ex001-transfer/0.1.0",
+      "manifest": "skills/shared/ex001-transfer/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "archive_source": null,
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "math",
+        "skill"
+      ],
+      "inspected_source_files": [
+        "skills/shared/ex001-transfer/0.1.0/example.py",
+        "skills/shared/ex001-transfer/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use the matched right-arm scene and calibration."
+      ],
+      "limitations": [
+        "Plan only. No device commands."
       ],
       "evidence": [
         "evidence/validation.json"
@@ -2494,6 +2708,57 @@
       ],
       "limitations": [
         "Local down is object −Z; no position, force or gripper gap estimation."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex001-tabletop",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "execution_status": "adapter-required",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "platforms": [
+        "ex001"
+      ],
+      "arm_count": 1,
+      "package": "skills/sim/ex001-tabletop/0.1.0",
+      "manifest": "skills/sim/ex001-tabletop/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "archive_source": null,
+      "declared_dependencies": [
+        "pathlib",
+        "runpy",
+        "Table1000 scene adapter with stage feedback"
+      ],
+      "skill_dependencies": [
+        "shared/ex001-orange-bottle-push@0.1.0",
+        "shared/ex001-pink-cup-transfer@0.1.0",
+        "shared/ex001-plush-carrot-transfer@0.1.0",
+        "sim/sim-push-object@0.1.0",
+        "sim/sim-open-gripper@0.1.0",
+        "sim/sim-close-gripper@0.1.0",
+        "sim/sim-tcp-world-displacement@0.1.0"
+      ],
+      "observed_imports": [
+        "pathlib",
+        "runpy",
+        "subprocess",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "skills/sim/ex001-tabletop/0.1.0/example.py",
+        "skills/sim/ex001-tabletop/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use the matched right-arm scene and calibration."
+      ],
+      "limitations": [
+        "Adapter required. Hardware unverified."
       ],
       "evidence": [
         "evidence/validation.json"

@@ -4,7 +4,7 @@
 
 用任务目标确定 Capability，用环境和 Skill ID 找实现，再锁定版本。比如要在仿真中把物体抓离桌面，先看[抓取与夹持](capabilities.md#grasp)，再检查候选实现是否验收了抬升。贡献前按[重合处理规则](../CONTRIBUTING.md)说明复用和差异。
 
-Library 面向研究者和 AI Agent，提供 Skill、Scene、Experience 和归档源码的检索入口。全量源码 Library 有 728 份来源记录、684 个原始摘要（44 个重复副本、724 份 Python 源码和 4 份说明占位页）。当前目录有 92 个 Skill。149 个源码摘要映射到 89 个 Skill ID，源文件别名与历史副本按哈希保持对应。其余来源仍可按路径、摘要和导入依赖检索。环境及 L0–L4 分布记录在 catalog.json。
+Library 面向研究者和 AI Agent，提供 Skill、Scene、Experience 和归档源码的检索入口。全量源码 Library 有 728 份来源记录、684 个原始摘要（44 个重复副本、724 份 Python 源码和 4 份说明占位页）。按环境和 ID 统计实现，实时数量见目录。149 个源码摘要映射到 89 个 Skill ID，源文件别名与历史副本按哈希保持对应。其余来源仍可按路径、摘要和导入依赖检索。环境及 L0–L4 分布记录在 catalog.json。
 
 ## Skill 与基础设施脚本怎样对应
 
@@ -51,4 +51,6 @@ place-pen-in-holder@1.0.0
 
 `experimental` 表示实验版本。源码路径、入口符号或包结构的检查记录仅覆盖对应项目。原环境运行、真机执行和任务验收以各版本证据为准。`migration-target` 条目用于追踪待迁入能力。
 
-`capsule search`、`capsule inspect`、`library.load` 等接口仍是规划，未实现前不作为可用命令。
+## 注册表与命令行
+
+按别名搜索、检查精确版本和依赖，并登记本体、场景变体和验证结果。[v0.2 注册指南](../docs/REGISTRY.md)

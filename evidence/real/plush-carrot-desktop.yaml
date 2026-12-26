@@ -1,0 +1,12 @@
+id: plush-carrot-desktop
+scope: field-observation
+result: partial
+skill: shared/ex001-plush-carrot-transfer@0.1.0
+variant: plush-carrot-desktop@1.0.0
+embodiment: ex001-dual-g@1.0.0
+criteria: Object released and supported at +65 mm in task Y
+zh: 原地抬放后另行松爪归位，横移未执行。
+en: In-place lift and return, then separate release and homing. Lateral transfer untested.
+intervention: Supervised field observation, different execution context from the published plan
+artifact: experience/real2sim/ex001-tabletop-transfer.md
+source_sha256: 186316a58b0da0561c28588cf5bdc5cf63d6f7b7463bce06526aca36f31b2fa9

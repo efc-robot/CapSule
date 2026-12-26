@@ -17,7 +17,7 @@
 
 <!-- 任何贡献者均可新增分类。Any contributor may propose a category. -->
 
-- 中英文名称、共享锚点与两个目录链接 / Chinese and English names, shared anchor and links to both guides
+- 领域、动作 ID、双语名称、别名、注册文件 / Domain, action ID, bilingual names, aliases and registry file
 - 与最近分类的区别、完成条件、首个 Skill 或脚本链接 / Difference from the closest category, success criteria and first Skill or script link
 
 ## 复现与证据 / Reproduction and evidence
@@ -27,4 +27,5 @@
 - 失败案例、待验证项和缺失依赖 / Failures, untested cases and missing dependencies
 
 - [ ] 已保留历史版本并核对来源、许可与脱敏 / Preserved history and checked provenance, licensing and privacy
-- [ ] 已按需更新双语动作目录和 Library / Updated both capability guides and the Library where relevant
+- [ ] 已运行 `python -B scripts/check_generated.py --write` 并核对生成差异 / Regenerated and reviewed the Library
+- [ ] 已注明本体、场景变体、追加证据及推荐变更依据（如适用） / Linked configuration, variant, evidence and selection rationale where applicable

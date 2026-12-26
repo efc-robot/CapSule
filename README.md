@@ -4,77 +4,78 @@
 
 **Code-as-Policy Sim–Real Units with Loop-verified Evidence**
 
-面向机器人研究与工程开发的可执行技能共享基石。
+**面向机器人研究与工程开发的可执行技能共享基石**
 
-**从 0 开始，滚雪球构建机器人环境的原子基石。**
-
-**[按动作找能力](library/capabilities.md)** · [能力库](library/README.md) · [研发 SOP](docs/SOP.md) · [参与贡献](CONTRIBUTING.md) · [在线站点](https://leftseinem.github.io/CapSule/) · [English](README.en.md)
-
-[![CapSule 研发闭环](docs/figures/sop-zh.png)](docs/SOP.md)
+[项目网站](https://leftseinem.github.io/CapSule/) · **[按动作找 Skill](library/capabilities.md)** · [Library](library/README.md) · [研发 SOP](docs/SOP.md) · [贡献指南](CONTRIBUTING.md) · [English](README.en.md)
 
 </div>
 
-## 从已有能力开始
+CapSule 用脚本表达机器人操作策略。研究者提供任务目标、场景和成功条件，必要时补充一两条示范。AI Agent 检索已有 Skill，把观测、抓取、对中等动作编排成任务脚本。经仿真或真机验证的技能、场景和经验回到 Library，供下一项任务复用。
 
-先选机器人要完成的动作，例如[抓取与夹持](library/capabilities.md#grasp)、[对中](library/capabilities.md#align)或[倾倒](library/capabilities.md#pour)。再按环境和验收条件选 Skill，核对版本与证据。准备贡献时，先比较同组实现和在研 PR。
+## 两条路径，两个实跑案例
 
-| Skill | Scene | Experience | Infrastructure |
-| --- | --- | --- | --- |
-| 查找原语、局部技能、组合和任务脚本 | 查找可复用的仿真场景和真机布置 | 查看验证证据、迁移方法和适用范围 | 检索归档基础设施源码 |
-| [技能目录](library/skills.md) | [场景目录](library/scenes.md) | [经验目录](library/experience.md) | [基础设施源码分类](library/infrastructure-assets.md) |
+| 案例 | 研发路径 | 观察到的结果 |
+| --- | --- | --- |
+| **红笔入笔筒** | **直接复用。** 组合已有的观测、接近、抓放和局部纠偏能力，再按真机上的笔和筒口位置调整。 | 完成真机入筒演示。[真机视频](https://leftseinem.github.io/CapSule/assets/videos/real-pen-holder-accelerated.mp4) |
+| **颗粒倾倒** | **仿真补齐，再拟合真机。** 在仿真中重建瓶、碗与颗粒，迭代持瓶和倾倒策略，再到真机调整抓取深度并复核持瓶状态。 | 真机观察到颗粒入碗，入碗比例未计数，最后由人取瓶。[仿真视频](https://leftseinem.github.io/CapSule/assets/videos/sim-pour-round5.mp4) · [真机视频](https://leftseinem.github.io/CapSule/assets/videos/real-pour-accelerated.mp4) |
 
-### 可执行资产从哪里找
+[更多案例与证据边界](docs/CASES.md) · [EX001 场景与 Real2Sim 资产](docs/assets/ex001-65-simulation.md)
 
-[使用与依赖指南](library/USAGE.md) · [全部 Skill 版本与依赖线索](library/skill-versions.md) · [Agent 指南](AGENTS.md)
+## 研发闭环
 
-Library 为代码资产提供两个互相关联的入口。已按能力登记并提供版本清单的代码放在 skills/，从 [Skill 目录](library/skills.md) 查找。基础设施脚本、实验实现、辅助工具和历史源码保存在 archive/source/，从 [全部源码索引](library/source-assets.md) 或 [基础设施源码分类](library/infrastructure-assets.md) 查找。脚本也是 Skill 的实现载体，一个 Skill 可以包含或引用多个脚本，源码索引会保留已建立的 Skill 关联。
+[![CapSule 研发 SOP：任务分析、仿真开发、真机拟合、泛化验证、能力沉淀](docs/figures/sop-zh.png)](docs/SOP.md)
 
-使用者和 Agent 先查匹配的 Skill，读取指定版本的依赖、适用条件及验证记录。如果没有合适的 Skill，再按控制、运动、抓取、感知、标定、SDK、仿真和回放等用途查找基础设施源码，检查导入依赖、原模块上下文和现场参数后进行适配。当前 535 个不同源码摘要尚无直接 Skill 关联，分类标签为启发式检索线索，运行状态以对应证据为准。
+**任务分析 → 仿真开发 → 真机拟合 → 泛化验证 → 能力沉淀。** 已有技能覆盖任务时，可以直接上真机验证。真机探索暴露能力缺口时，可以回到仿真补齐。试跑中，研究者在关键步骤给 Agent 反馈。跑通后再做一两轮耗时优化，把重复的对中、搬运和状态复核逐步交给局部闭环脚本，固化可复现的方案。
 
-### Skill 怎么设计
+## Library 里有什么
 
-一个 Skill 版本围绕可复用的能力和调用入口封装，可以包含多个源码文件。L0–L4 从底层原语覆盖到系统编排。高层脚本按任务需要跨层组合，并锁定依赖的具体版本。仿真和真机分别登记实现与证据。[架构说明](docs/ARCHITECTURE.md) · [笔入笔筒调用树示意](docs/SKILL_TREE.md)
+| 资产 | 用途 | 入口 |
+| --- | --- | --- |
+| **Skill** | 可执行脚本与模块，从读图、控制夹爪到完整任务 | [技能目录](library/skills.md) · [全部版本与依赖](library/skill-versions.md) |
+| **Scene** | 重建实验所需的模型、布局、标定与回放输入 | [场景目录](library/scenes.md) · [回放说明](docs/REPLAYS.md) |
+| **Experience** | 操作经验、失败现象、迁移方法和证据 | [经验目录](library/experience.md) |
 
-源码归档收录 728 条来源记录，按原始 SHA-256 去重得到 684 项源码资产。历史实现、诊断和辅助文件可从源码索引追溯，其中尚未直接关联 Skill 的源码另按用途分类，供检索与后续开发。[Skill 目录数据](library/catalog.json) · [源码资产索引](library/source-assets.md) · [基础设施源码分类](library/infrastructure-assets.md)
+历史脚本、实验实现和基础设施源码也可在 Library 中检索。开发新 Skill 时可以按感知、标定、运动控制、SDK 等用途查找原始实现。[源码索引](library/source-assets.md) · [基础设施源码分类](library/infrastructure-assets.md)
 
-## 跑一个离线示例
+## 从一个新任务开始
 
-仅需代码与离线验证时，可以跳过 LFS 视频下载：
+1. **给 Agent 任务信息。** 说明机器人、夹爪、传感器、物体和现场布局，给出操作建议与成功条件。[Agent 指南](AGENTS.md)
+2. **按动作找候选。** Capability 按抓取、对中、倾倒等动作目标索引 Skill。L0–L4 描述封装粒度，从设备原语到系统编排。Agent 按任务需要混合调用不同层级。[按动作检索](library/capabilities.md) · [笔入笔筒调用树示例](docs/SKILL_TREE.md)
+3. **选版本，再组合。** 核对仿真、真机或跨环境标记，查看入口、输入、依赖、适用条件与验证证据，锁定实际调用的版本。实验版本可能需要原宿主或平台适配器。[使用与依赖指南](library/USAGE.md) · [环境](environments/README.md) · [平台](platforms/README.md)
 
-```sh
+Agent 可直接读取 [Skill 目录 JSON](library/catalog.json)、[版本与依赖 JSON](library/usage-index.json) 和 [源码索引 JSON](library/source-assets.json)。[系统架构](docs/ARCHITECTURE.md)
+
+### 跑一个离线示例
+
+在 Git Bash 中获取代码并运行 [像素误差示例](skills/shared/pixel-error/1.0.0/SKILL.md)。它计算目标中心与夹爪中心的图像偏差，仅依赖 Python 标准库。
+
+```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone --config core.autocrlf=false https://github.com/efc-robot/CapSule.git
 cd CapSule
+python -B skills/shared/pixel-error/1.0.0/example.py
+```
+
+<details>
+<summary>进阶示例：核验 EX001 归档回放</summary>
+
+在 Python 3.12 环境中，从仓库根目录运行以下命令。需安装 Git LFS。验证模式读取归档 Scene，核对三组轨迹的 50 个保存端点。[回放 Skill 与验证范围](skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md)
+
+```sh
+git lfs pull --include="scenes/sim/ex001-tower-65/1.0.0/replay/scene.xml" --exclude=""
 python -m pip install -r requirements-replay.txt
+python -B skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py --verify
 ```
 
-像素误差示例不依赖 LFS。离线回放前需下载场景 XML：`git lfs pull --include="scenes/sim/ex001-tower-65/1.0.0/replay/scene.xml" --exclude=""`。执行完整结构校验前运行 `git lfs pull`，获取完整证据、生成的源码索引、模型及视频。开发与 CI 依赖见 `requirements-dev.txt`，离线几何计算依赖见 `requirements-compute.txt`。
+[完整环境与校验指南](library/USAGE.md)
 
-    python skills/shared/pixel-error/1.0.0/example.py
+</details>
 
-`pixel-error@1.0.0` 的示例输入已通过离线验证。示例计算目标和夹爪之间的图像像素误差。[源码](skills/shared/pixel-error/1.0.0/skill.py) · [验证记录](skills/shared/pixel-error/1.0.0/evidence/validation.json)
+## 一起建设
 
-### 复现 65 号归档回放
+以倾倒任务为例，Real2Sim 重建现场，传感器工作提供腕部图像和标定，定位模块估计瓶口位置，错误检测检查持瓶是否滑移。任务 Skill 把这些结果串起来，每一段都可以独立贡献给后续研究。
 
-在 Python 3.12 环境安装 `pip install -r requirements-replay.txt`，然后运行：
+欢迎通过 **Fork → 验证 → PR** 贡献 Skill、Scene 或 Experience。同一技术路线的改进发新版本，已发布版本保留。不同技术路线使用独立 Skill ID。维护者根据适用范围和验证证据审核并更新推荐版本。[贡献规范](CONTRIBUTING.md)
 
-```text
-python skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py --verify
-```
+## 许可与致谢
 
-验证模式读取独立 Scene 的归档轨迹，核对三组共 50 个保存端点。它不需要 Isaac Sim、GPU 或真机连接。交互回放命令与验证边界见 [回放 Skill](skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md)。
-
-## 研究案例与协作
-
-[案例与素材索引](docs/CASES.md) · [65 号仿真资产清单](docs/assets/ex001-65-simulation.md) · [公开资产与脚本审查](docs/ASSET_AUDIT.md) · [静态站点源码](docs/site/index.html) · [Agent 指南](AGENTS.md)
-
-运行边界：[平台矩阵](platforms/README.md) · [环境与依赖](environments/README.md) · [源码归档与检索](library/source-assets.md)。离线可验证入口：`python scripts/verify.py --scope offline`。
-
-回放也是资产：[回放如何组织](docs/REPLAYS.md) · [65 号归档回放经验](experience/real2sim/ex001-tower-archive-replay.md)。
-
-65 号仿真模型、场景、轨迹与回放数据已作为 [EX001 技术快照 Scene](scenes/sim/ex001-tower-65/1.0.0/SCENE.md) 公开。65、85 相关的运动学、定位、对齐、几何与倾倒实现已收录实验版本。实验版本的运行环境、依赖和已验证范围以各版本清单为准，原仿真宿主和真机端到端验证仍需单独记录。[Skill 目录](library/skills.md)
-
-同一路线的改动通过新版本发布。独立路线使用新 Skill ID，独立研究可使用 Fork。已有版本继续保留，由维护者审核 PR 并更新推荐版本。
-
-CapSule 独立建设，维护者确认收录代码与资产均为原创。感谢 Table-1000 提供早期研究思路。源码、Skill、模型与研究资产采用 PolyForm Noncommercial 1.0.0，适用文档与媒体采用 CC BY-NC 4.0。[许可](LICENSE) · [来源](NOTICE)
-
-[完整交付汇报与验证边界](docs/DELIVERY.md)
+CapSule 独立建设，感谢 Table-1000 为早期研究提供思路与方法参考。源码、Skill、模型及研究资产采用 PolyForm Noncommercial 1.0.0，适用的文档、经验与媒体采用 CC BY-NC 4.0。[许可证](LICENSE) · [来源与致谢](NOTICE) · [交付与验证范围](docs/DELIVERY.md)

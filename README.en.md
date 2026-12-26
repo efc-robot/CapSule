@@ -4,72 +4,78 @@
 
 **Code-as-Policy Sim–Real Units with Loop-verified Evidence**
 
-A shared foundation for executable robot skills in research and engineering.
+**A shared foundation for executable robot skills in research and engineering**
 
-**Start from zero and grow the atomic foundations of a robot environment, one experiment at a time.**
-
-[Delivery report and verified coverage](docs/DELIVERY.en.md)
-
-**[Find a Skill by goal](library/capabilities.en.md)** · [Library](library/README.en.md) · [R&D workflow](docs/SOP.en.md) · [Contribute](CONTRIBUTING.en.md) · [Live website](https://leftseinem.github.io/CapSule/) · [中文](README.md)
-
-[![CapSule development loop](docs/figures/sop-en.png)](docs/SOP.en.md)
+[Project website](https://leftseinem.github.io/CapSule/) · **[Find a Skill by action](library/capabilities.en.md)** · [Library](library/README.en.md) · [R&D workflow](docs/SOP.en.md) · [Contribute](CONTRIBUTING.en.md) · [中文](README.md)
 
 </div>
 
-Start with the action you need, such as [grasping](library/capabilities.en.md#grasp), [alignment](library/capabilities.en.md#align) or [pouring](library/capabilities.en.md#pour). Match the environment and success criteria, then check the version and evidence. Compare related implementations and open PRs before contributing.
+CapSule expresses robot policies as executable scripts. Researchers provide the task goal, setup, success criteria, and a demonstration when helpful. An AI agent finds existing Skills and composes actions such as observation, grasping, and alignment into a task script. Skills, scenes, and lessons backed by simulation or hardware evidence return to the Library for reuse.
 
-| Skill | Scene | Experience | Infrastructure |
-| --- | --- | --- | --- |
-| [Browse primitives and composed skills](library/skills.en.md) | [Find reusable setups](library/scenes.en.md) | [Read transfer and evidence notes](library/experience.en.md) | [Browse infrastructure sources](library/infrastructure-assets.en.md) |
+## Two development paths in practice
 
-## Where to find executable assets
+| Case | Development path | Observed result |
+| --- | --- | --- |
+| **Pen into a holder** | **Direct reuse.** Compose existing observation, approach, grasp-and-place, and local correction Skills, then adapt to the pen and holder positions on hardware. | The robot placed the pen in the holder. [Hardware video](https://leftseinem.github.io/CapSule/assets/videos/real-pen-holder-accelerated.mp4) |
+| **Particle pouring** | **Develop in simulation, adapt on hardware.** Recreate the bottle, bowl, and particles, iterate on the holding and pouring strategy, then adjust grasp depth and check the hold on the robot. | Particles were observed entering the bowl. The transferred fraction was unmeasured, and a person removed the bottle at the end. [Simulation video](https://leftseinem.github.io/CapSule/assets/videos/sim-pour-round5.mp4) · [Hardware video](https://leftseinem.github.io/CapSule/assets/videos/real-pour-accelerated.mp4) |
 
-[Usage and dependency guide](library/USAGE.en.md) · [All Skill versions and dependency clues](library/skill-versions.en.md) · [Agent guide](AGENTS.en.md)
+[More cases and evidence scope](docs/CASES.en.md) · [EX001 scenes and Real2Sim assets](docs/assets/ex001-65-simulation.en.md)
 
-The Library provides two connected entry points for code assets. Versioned capability packages live under skills/ and are listed in the [Skill index](library/skills.en.md). Infrastructure scripts, experimental implementations, helpers, and historical sources live under archive/source/ and are discoverable through the [full source index](library/source-assets.en.md) and [infrastructure categories](library/infrastructure-assets.en.md). Scripts implement Skills. A Skill may contain or reference multiple scripts, and the source index preserves established Skill associations.
+## The R&D loop
 
-Users and agents should first look for a matching Skill and read its version-specific dependencies, preconditions, and evidence. When further implementation is needed, browse infrastructure sources by control, motion, grasping, perception, calibration, SDK, simulation, or replay. Inspect imports, original module context, and site parameters before adapting a source. Currently 535 unique source digests have no direct Skill association. Category labels are heuristic discovery aids, and runtime acceptance follows the recorded evidence.
+[![CapSule workflow from task analysis through simulation, hardware adaptation, generalization, and asset reuse](docs/figures/sop-en.png)](docs/SOP.en.md)
 
-## How Skills are designed
+**Analyze the task → develop in simulation → adapt on hardware → test generalization → publish reusable assets.** Go directly to hardware validation when existing Skills cover the task. Bring gaps exposed on hardware back to simulation for development. Researchers guide the agent at key steps. After the first successful run, use one or two passes to improve execution time and move recurring alignment, motion, and state checks into local feedback scripts.
 
-Each Skill version packages a reusable capability behind a callable entry point and may include several source files. L0–L4 span primitives through system orchestration. Higher-level scripts compose Skills across levels as the task requires and pin exact dependency versions. Simulation and hardware have separate implementations and evidence. [Architecture](docs/ARCHITECTURE.en.md) · [Illustrative pen placement call tree](docs/SKILL_TREE.en.md)
+## What the Library contains
 
-The archive indexes 728 source records representing 684 unique source assets by original SHA-256. Historical implementations, diagnostics, and helpers remain searchable. Sources without a direct Skill association are grouped by likely use for discovery and follow-up development. [Skill catalog data](library/catalog.json) · [Source asset index](library/source-assets.en.md) · [Infrastructure source categories](library/infrastructure-assets.en.md)
+| Asset | Purpose | Entry points |
+| --- | --- | --- |
+| **Skill** | Executable scripts and modules, from device primitives to complete tasks | [Skill index](library/skills.en.md) · [All versions and dependencies](library/skill-versions.en.md) |
+| **Scene** | Models, layouts, calibration, and replay inputs for reconstructing experiments | [Scene index](library/scenes.en.md) · [Replay guide](docs/REPLAYS.en.md) |
+| **Experience** | Operating lessons, failure observations, transfer methods, and evidence | [Experience index](library/experience.en.md) |
 
-## Run an offline example
+The Library also indexes archived implementations, experimental scripts, and infrastructure for perception, calibration, motion control, SDKs, and other purposes. [Source index](library/source-assets.en.md) · [Infrastructure categories](library/infrastructure-assets.en.md)
 
-To start with the code and offline verification, skip the LFS videos:
+## Start a new task
 
-```sh
+1. **Brief your agent.** Describe the robot, gripper, sensors, objects, and layout. Share suggested steps and success criteria. [Agent guide](AGENTS.en.md)
+2. **Search by action.** Capability groups Skills by goals such as grasping, alignment, and pouring. L0–L4 describe what each Skill bundles, from device primitives to system orchestration. Compose across levels as needed. [Capability index](library/capabilities.en.md) · [Pen placement call tree](docs/SKILL_TREE.en.md)
+3. **Select versions and compose.** Check the environment, entry point, inputs, dependencies, preconditions, and evidence. Pin the versions the script calls. Experimental versions may require the original host or a platform adapter. [Usage guide](library/USAGE.en.md) · [Environments](environments/README.en.md) · [Platforms](platforms/README.en.md)
+
+Agents can read the [Skill catalog JSON](library/catalog.json), [version and dependency JSON](library/usage-index.json), and [source asset JSON](library/source-assets.json). [Architecture](docs/ARCHITECTURE.en.md)
+
+### Run an offline example
+
+Use Git Bash to clone the code and run the [pixel-error example](skills/shared/pixel-error/1.0.0/SKILL.en.md). It measures the image-space offset between a target and a gripper using the Python standard library.
+
+```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone --config core.autocrlf=false https://github.com/efc-robot/CapSule.git
 cd CapSule
+python -B skills/shared/pixel-error/1.0.0/example.py
+```
+
+<details>
+<summary>Verify the EX001 archive replay</summary>
+
+From the repository root, run these commands with Python 3.12 and Git LFS. Verification reads the archived Scene and checks 50 saved endpoints across three tracks. [Replay Skill and verification scope](skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.en.md)
+
+```sh
+git lfs pull --include="scenes/sim/ex001-tower-65/1.0.0/replay/scene.xml" --exclude=""
 python -m pip install -r requirements-replay.txt
+python -B skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py --verify
 ```
 
-The pixel-error example runs without LFS. Before offline replay, download the scene XML with `git lfs pull --include="scenes/sim/ex001-tower-65/1.0.0/replay/scene.xml" --exclude=""`. Run `git lfs pull` to obtain the full evidence and generated source inventories, models and videos before running the complete structural checks. Development dependencies are in `requirements-dev.txt` and offline geometry dependencies are in `requirements-compute.txt`.
+[Full setup and verification guide](library/USAGE.en.md)
 
-    python skills/shared/pixel-error/1.0.0/example.py
+</details>
 
-The example input for `pixel-error@1.0.0` passed offline verification. It computes the pixel offset between a target and a gripper. [Source](skills/shared/pixel-error/1.0.0/skill.py) · [Evidence](skills/shared/pixel-error/1.0.0/evidence/validation.json)
+## Build together
 
-### Reproduce the 65 archive replay
+For pouring, Real2Sim can reconstruct the setup, sensor work can supply wrist images and calibration, localization can estimate the bottle opening, and error detection can check for slippage. A task Skill composes the pieces, and each piece can be contributed independently for future research.
 
-In Python 3.12, install `pip install -r requirements-replay.txt`, then run:
+Contribute Skills, Scenes, or Experience through **fork → verify → pull request**. Publish improvements to an existing approach as new versions and retain earlier releases. Use separate Skill IDs for distinct approaches. Maintainers review the scope and evidence when updating recommendations. [Contribution guide](CONTRIBUTING.en.md)
 
-```text
-python skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py --verify
-```
+## License and attribution
 
-Verification reads archived trajectories from the separate Scene and checks 50 saved endpoints across three tracks. It needs no Isaac Sim, GPU or robot connection. Interactive commands and limits are in the [replay Skill](skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md).
-
-## Cases and collaboration
-
-[Case and media index](docs/CASES.en.md) · [EX001 65 simulation asset inventory](docs/assets/ex001-65-simulation.en.md) · [Asset and code audit](docs/ASSET_AUDIT.md) · [Static site source](docs/site/index.html) · [Agent guide](AGENTS.en.md)
-
-Runtime boundaries: [platform matrix](platforms/README.en.md) · [environments](environments/README.en.md) · [searchable source archive](library/source-assets.en.md). Offline check: `python scripts/verify.py --scope offline`.
-
-The 65 models, scenes, trajectories and replay data are public as an [EX001 technical snapshot Scene](scenes/sim/ex001-tower-65/1.0.0/SCENE.en.md). The Library includes experimental versions for 65 and 85 kinematics, localization, alignment, geometry, and pouring. Each manifest defines the required runtime, dependencies, and verification scope. End-to-end verification on the original simulator or hardware requires separate evidence. [Skill index](library/skills.en.md)
-
-Use a new version within an existing technical route and a new Skill ID for a distinct route. Use a fork for independent studies. Maintainers review pull requests and update recommendations while preserving published versions.
-
-CapSule is independent. Maintainers confirm that all included code and assets are original. Table-1000 inspired early research methods. Code, Skills, models and research assets use PolyForm Noncommercial 1.0.0, with CC BY-NC 4.0 for applicable documents and media. [License](LICENSE) · [Attribution](NOTICE)
+CapSule is developed independently and acknowledges Table-1000 for ideas and methods that informed early research. Source code, Skills, models, and research assets use PolyForm Noncommercial 1.0.0. Applicable documentation, Experience, and media use CC BY-NC 4.0. [License](LICENSE) · [Attribution](NOTICE.en.md) · [Delivery and verified coverage](docs/DELIVERY.en.md)

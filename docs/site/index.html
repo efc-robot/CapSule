@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CapSule — Code-as-Policy Sim–Real Units with Loop-verified Evidence</title>
+<link rel="icon" type="image/png" href="assets/capsule.png" />
 <meta name="description" content="A shared foundation of executable skills for robotics research and engineering." />
 <style>
   :root {
@@ -119,11 +120,9 @@
     text-decoration: none; flex-shrink: 0;
   }
   .brand:hover { text-decoration: none; }
-  .brand-orb {
-    width: 24px; height: 24px; border-radius: 999px;
-    background: conic-gradient(from 210deg, #144fad 0deg 140deg, #0a7b67 140deg 260deg, #c9861f 260deg 360deg);
-    box-shadow: inset 0 2px 4px rgba(255,255,255,0.45);
-  }
+  .brand-mark { width: 36px; height: 36px; flex: none; object-fit: contain; }
+  .cs-side-title .brand-mark { width: 21px; height: 21px; }
+  [data-theme="dark"] .brand-mark { filter: drop-shadow(0 0 1px #fff9); }
   .brand .caps { color: var(--blue); }
   .nav-links {
     display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500;
@@ -679,7 +678,7 @@
     table.clean { display: block; overflow-x: auto; }
     .nav-inner { padding: 0 12px; gap: 8px; }
     .brand { font-size: 16px; gap: 6px; }
-    .brand-orb { width: 20px; height: 20px; }
+    .brand-mark { width: 29px; height: 29px; }
     .nav-right { gap: 4px; }
     .icon-btn { padding: 0 8px; font-size: 11px; }
     .lang-btn { padding: 4px 7px; }
@@ -712,7 +711,7 @@
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="#top">
-      <span class="brand-orb"></span>
+      <img class="brand-mark" src="assets/capsule.png" alt="" />
       <span><span class="caps">Cap</span>Sule</span>
     </a>
     <nav class="nav-links">
@@ -1364,7 +1363,7 @@ function renderConsole() {
   document.getElementById('docSlider').value = consoleIdx;
   document.getElementById('lcdText').textContent = d.code;
   document.getElementById('csSide').innerHTML = `
-    <div class="cs-side-title"><span class="brand-orb" style="width:14px;height:14px;"></span><span>CapSule Docs</span></div>
+    <div class="cs-side-title"><img class="brand-mark" src="assets/capsule.png" alt="" /><span>CapSule Docs</span></div>
     ${CONSOLE_DOCS.map((item, i) => `
       <div class="cs-group">${item.groupZh}</div>
       <button class="cs-item ${i === consoleIdx ? 'active' : ''}" onclick="setConsole(${i})">
